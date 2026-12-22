@@ -1,0 +1,6 @@
+{
+  "name": "JivLaw",
+  "description": "Platform media sosial video pendek futuristik dengan desain Holographic Glass, Aurora Rainbow, feed vertikal 9:16, studio kamera, Live realtime, Inbox, Dompet, dan JivLaw Shop.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

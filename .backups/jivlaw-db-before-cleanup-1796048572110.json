@@ -1,0 +1,3834 @@
+{
+  "sessions": {
+    "832f8559-3e0b-4c14-95da-83cea383bb70": "11111111-1111-4111-8111-111111111111",
+    "64ddb535-4d5f-4f7a-977d-89a95879fbfb": "207862e1-0905-40dc-95ea-dbe9cdc4db50",
+    "fcf16e9c-5e6d-429c-965f-e371f0df6831": "d1957a09-727b-408a-8d44-a62a0e078551",
+    "f5016b74-a2bb-4629-a927-6290908e57ec": "5e5e3dcc-9595-4eec-8318-d8799020b782",
+    "9372ed8f-4577-49ff-b995-2c7cda144285": "8141fa8e-09a3-4557-91cc-580431e23afa",
+    "c445e5de-a182-48cc-860c-04590995d5a1": "296de5a4-f733-4e97-97fe-89585fe1542c",
+    "6aaaea2d-dd17-4808-8a4f-5ec465ee19b4": "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be",
+    "b59e5bea-24c4-40c6-9ed4-415856622bf2": "3dfb709d-9bbd-4cf5-a3b8-a13db9d8a85d",
+    "54b2f525-ffdf-4195-8240-15c339edf8af": "d4a8e94b-3231-4817-891d-dd735b2d278e",
+    "444d8be8-6d7b-43ae-9c91-77410386fffe": "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4",
+    "cc8b9689-4e57-49c3-8a24-d543cc458251": "3a9b6ce4-a970-4407-aa7a-44ab4434d58c",
+    "82d69593-0700-44af-957f-fe54841a474a": "3b986263-df55-4e28-88f3-88833d99f57c",
+    "c3768562-ed47-4f33-a337-3128c89c3b46": "f026ae8b-8b05-44c8-9118-bab0c19d0094",
+    "67dc99d5-ac4b-4da5-8e52-a087832ccde1": "d8565651-48ce-4865-808f-5f1f04091072",
+    "67e2bbd3-734e-40ce-b75d-4f8756c040da": "5e66f5e2-34ca-41e6-a127-d546f9e67c0c",
+    "de27811d-6979-4b35-8b70-dc7bc12c3653": "59c47edf-d3b1-43a6-8123-6174c44e80ec",
+    "a3bc0e24-9b81-44b3-a9f7-63945234e243": "8d218cac-3f6d-41c8-94c4-6a635c23c09e",
+    "1ae4c735-ade6-4e1c-bc25-743e376b6bfb": "245504ee-e68f-47d6-adb3-c976f95ff9d1",
+    "4bd0868e-f493-4f69-b628-1806e687fda3": "546e89b1-9c37-44d3-af03-9f3627441302",
+    "3c81fc6c-5049-43a3-8acc-ffb61bad2764": "3c1b4311-1044-4458-98b1-4fa3d5c93a91",
+    "33833536-0fe7-48d0-a82f-dec5af20e9b5": "af8bec37-f77a-4136-b0a4-a6fa22a4334c",
+    "c66a96cd-a72e-4321-b60c-d13b1c6668b0": "99876dd7-9bb7-4df3-b745-4077f1012ed3",
+    "dd68d097-bacc-4bfb-8ee6-42f5ecce228a": "b2a114de-0402-4507-8cd3-31d42c27d888",
+    "f6e585cd-9c07-4613-8618-e1281cc5b1d4": "50037446-61e0-4fbc-ab29-6141cb565e88",
+    "79ae9741-3543-4d28-9e7f-cd0e238e6996": "050f7685-82e4-4f43-b83b-94e04bad6cf8",
+    "cb21c318-e834-4df9-8ab2-b8f65cd2d3f2": "de918343-620a-4a60-98b2-232fd0c284d0",
+    "d2b54dbc-f4bb-4dc8-912f-c1ff20f333d6": "de918343-620a-4a60-98b2-232fd0c284d0",
+    "3a1590e6-01c1-4a9f-acd1-5c44019729b3": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+    "20092f8e-43f3-4ecf-be94-f419c2ddce30": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+    "ca7e4e59-3963-4eb8-af80-9bb2746719ad": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+    "75c9301b-931f-4965-a89f-50d19e819c1a": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+    "f824cfa3-f7fc-4706-9f41-afc1075ecb85": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+    "ec767309-a6f1-484a-b89c-efe33d32415c": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+    "ca272687-4793-4adf-988c-9b70693d4a25": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+    "d90036a0-2059-447b-a74c-d1933fc950e9": "11111111-1111-4111-8111-111111111111",
+    "3b78b5b9-b798-46a9-97db-7bcf956ccfc4": "11111111-1111-4111-8111-111111111111",
+    "c749fb55-5351-4c85-b8e8-482266f31a1b": "11111111-1111-4111-8111-111111111111",
+    "47657419-5700-45bf-bb1e-7f8124d08a33": "11111111-1111-4111-8111-111111111111",
+    "aedc1049-947a-4a8c-819f-8e090564e960": "11111111-1111-4111-8111-111111111111",
+    "6ed1d2d8-ba97-4379-a523-9c06d2688319": "11111111-1111-4111-8111-111111111111",
+    "ae3d78f4-d56b-457e-96a4-ef014cedb1b5": "11111111-1111-4111-8111-111111111111",
+    "7c2b5c17-2b15-4ba6-a4b0-38739be461a8": "120b20c7-0c02-4b82-bf9d-4957a372a752",
+    "d274cfa0-8e9f-4aac-adf6-e96fc0d34903": "33333333-3333-4333-8333-333333333333",
+    "cc74acbe-ec9d-47cc-a872-65e8d4bdc978": "33333333-3333-4333-8333-333333333333",
+    "33903e8d-060a-4701-9e85-461f42f18560": "33333333-3333-4333-8333-333333333333",
+    "95af41e3-24a4-4549-8295-b335cdf36b13": "33333333-3333-4333-8333-333333333333",
+    "4333bd8a-f4f2-4412-ba34-820b0e41f915": "33333333-3333-4333-8333-333333333333",
+    "ee8c62a3-bd03-44b2-8496-af2c12263df6": "33333333-3333-4333-8333-333333333333",
+    "bc4a6509-04ca-4f40-80a5-8061e60e2b67": "11111111-1111-4111-8111-111111111111",
+    "babc6d91-0761-4f7d-9525-cd1b15044db1": "33333333-3333-4333-8333-333333333333",
+    "79821160-d564-491f-9808-2f382a119aa4": "33333333-3333-4333-8333-333333333333",
+    "98e60619-301f-42c0-967a-c5e30244f395": "33333333-3333-4333-8333-333333333333",
+    "a9d7257c-b57d-49e3-a0d5-3c502a848731": "33333333-3333-4333-8333-333333333333",
+    "62866fb3-ae5e-48e8-9f27-c11b8f06776b": "33333333-3333-4333-8333-333333333333",
+    "c7331b35-161a-451a-8363-6c9bfc09d9f6": "7322038c-0f00-420a-bc0e-fe644a544abc",
+    "c7fde01e-76b4-44bc-a91d-65a6307e88df": "fcad0c91-453e-4bd1-9e86-6d54d92b0cff",
+    "59bbf047-8620-400f-ae64-5ae8be3fc514": "33573ac7-697c-4983-881f-64d53c8bfc29",
+    "88262de7-681c-41f2-9050-9dff30b1f73a": "11111111-1111-4111-8111-111111111111",
+    "242106db-7e4e-4c02-8716-01ac5316f5e2": "11111111-1111-4111-8111-111111111111",
+    "88dd539e-325d-4090-9ef4-efedc511b1cd": "11111111-1111-4111-8111-111111111111",
+    "1a9bdcba-68e0-4498-9201-9c2b6fded978": "11111111-1111-4111-8111-111111111111",
+    "454b0cb3-5436-4da6-bbe7-e0ab59789954": "11111111-1111-4111-8111-111111111111",
+    "a7166d59-71bf-488a-aee5-006fc893ba4c": "f3b9e576-3e45-4dae-826c-3a514827293c",
+    "5bb6da44-d42c-4bfa-a973-7509f2193971": "bd311e29-1bad-49e9-a2a4-8a95700858a2",
+    "b04e067e-7fc5-4262-a0ad-165d8f158424": "03a47885-0f4a-4247-a03e-784523a3135d",
+    "fc858192-9b07-495e-8d76-0970de478715": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+    "6b54b5c5-5e32-4aea-9b3b-4ef6e67e20c8": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+    "370b3966-8a83-4cd2-a5dc-7996cc775fac": "b91d7430-6bbc-42a5-bea7-f1e12c470105",
+    "9f48798d-96b8-400c-87fd-a77687ccaccf": "a07c82f3-b6da-4df0-87fe-0842a407a05e",
+    "0161992a-bbfb-4c3e-a79d-8543e2a49c5c": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+    "d37b9a13-9a04-4114-ba3c-bcac20993c99": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+    "5372ea98-5088-4292-9000-6c0edc78dd42": "11111111-1111-4111-8111-111111111111",
+    "1de6ea28-4da4-4776-b093-4febbef10b14": "11111111-1111-4111-8111-111111111111",
+    "539facdb-fcca-40a7-80c2-1ea7559c93e0": "11111111-1111-4111-8111-111111111111",
+    "a67957c8-70a3-48cf-b9d4-b9a0b13651c8": "11111111-1111-4111-8111-111111111111",
+    "9302bf75-93d1-498f-bfb0-c60c5c971577": "11111111-1111-4111-8111-111111111111",
+    "3c3530bd-4aa8-467e-86a2-24c751f6702f": "11111111-1111-4111-8111-111111111111",
+    "9ac11f7e-9bc1-478f-a058-9384a3f8311a": "11111111-1111-4111-8111-111111111111",
+    "f7c66470-4f93-429b-916f-857a6c31ec91": "11111111-1111-4111-8111-111111111111",
+    "201cde62-ebc6-4e9f-8b94-99dea5c71ee0": "11111111-1111-4111-8111-111111111111",
+    "ffd93616-0656-4fa0-b7b2-f086897f9e0d": "11111111-1111-4111-8111-111111111111",
+    "421007b4-c898-4624-a2a4-9a23d1fd3464": "11111111-1111-4111-8111-111111111111",
+    "8c8ec900-218d-435b-b0d6-645cc6643213": "11111111-1111-4111-8111-111111111111",
+    "9313349a-fafd-4186-bac8-6e7a1e959bcd": "11111111-1111-4111-8111-111111111111",
+    "452e06cc-a073-41e8-998d-4960d73e284a": "11111111-1111-4111-8111-111111111111",
+    "abe58db7-9d7f-40b3-871a-fa71f7dc900d": "11111111-1111-4111-8111-111111111111",
+    "de3103c8-907b-4c5e-acfa-355ba13a5bb5": "d9417054-fa4e-47cc-8506-50f5067dd03e",
+    "1df50b40-a967-45b3-9883-8290c1955578": "d3609d29-4778-465f-a62e-9d9485ac1e4b",
+    "c721f80b-0489-48a6-a713-23206892ca50": "ac2cc37c-f751-48b0-9504-1fccf30e2367",
+    "3976876d-58c9-4571-a703-4eb582a45074": "93ada747-a056-4daa-89de-54f812f095c9",
+    "738d0e3f-8ddb-4b31-9359-8c26cbd9322a": "d8be855a-e83f-4628-af79-88d147990789",
+    "aec630e3-2ac0-4dc2-ab5c-d35d7fdf9e6a": "11111111-1111-4111-8111-111111111111",
+    "5279176b-1671-464f-9020-0670a4b94a8d": "22222222-2222-4222-8222-222222222222",
+    "5e2e93c4-cb08-4808-affd-11d735208eff": "33333333-3333-4333-8333-333333333333",
+    "f39de121-e087-46ac-b69d-4e60fb2042f0": "33333333-3333-4333-8333-333333333333",
+    "33b88053-0fb7-42f6-a671-5f278d4e3428": "33333333-3333-4333-8333-333333333333",
+    "84431693-2c2f-4673-9c8d-e123608cc0d0": "33333333-3333-4333-8333-333333333333",
+    "7a325927-4d60-4d11-990e-03c1c8aaff17": "33333333-3333-4333-8333-333333333333",
+    "fac10b42-77d4-4979-a267-6903385c1757": "33333333-3333-4333-8333-333333333333",
+    "cb9ad317-58cb-49e9-a659-ed5c7c80e6fb": "33333333-3333-4333-8333-333333333333"
+  },
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "email": "aria@jivlaw.app",
+      "passwordHash": "$2b$10$fxhV.exCAJrD05mPRpR51uvX2jugYEjPGpEq.DDFtQhBYjtBW0/He",
+      "username": "aria.prism",
+      "displayName": "Aria Lestari",
+      "bio": "Koreografer cahaya & kreator visual Aurora 9:16 di Jakarta.",
+      "avatarUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+      "isPrivate": false,
+      "emailVerified": true,
+      "followers": [
+        "22222222-2222-4222-8222-222222222222",
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "following": [
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "blockedUsers": [],
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "email": "kael@jivlaw.app",
+      "passwordHash": "$2b$10$fxhV.exCAJrD05mPRpR51uvX2jugYEjPGpEq.DDFtQhBYjtBW0/He",
+      "username": "kael.synth",
+      "displayName": "Kael Pratama",
+      "bio": "Desainer suara modular & produser synth futuristik.",
+      "avatarUrl": "/src/assets/images/creator_kael_avatar_1794529699104.jpg",
+      "isPrivate": false,
+      "emailVerified": true,
+      "followers": [
+        "11111111-1111-4111-8111-111111111111",
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "following": [
+        "11111111-1111-4111-8111-111111111111",
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "blockedUsers": [],
+      "createdAt": "2026-11-02T09:00:00.000Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "email": "studio@jivlaw.app",
+      "passwordHash": "$2b$10$fxhV.exCAJrD05mPRpR51uvX2jugYEjPGpEq.DDFtQhBYjtBW0/He",
+      "username": "jivlaw.atelier",
+      "displayName": "JivLaw Atelier",
+      "bio": "Kurasi arsitektur cahaya, produk kristal, dan seni digital.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": true,
+      "followers": [
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "following": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "blockedUsers": [],
+      "createdAt": "2026-11-03T10:00:00.000Z"
+    },
+    {
+      "id": "207862e1-0905-40dc-95ea-dbe9cdc4db50",
+      "email": "verify_1794661772809@jivlaw.test",
+      "passwordHash": "$2b$10$BbIkwQgQ/jN2XivY52F/zeqBoB/7PSzec3bd60CXpeqeO9.2g6jWq",
+      "username": "verify_1794661772809",
+      "displayName": "Verify Host",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "653982",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-14T13:09:32.936Z"
+    },
+    {
+      "id": "d1957a09-727b-408a-8d44-a62a0e078551",
+      "email": "liveverify_1794761323493@jivlaw.test",
+      "passwordHash": "$2b$10$u6Zi3MQwwxGfR0XNBk1HP.D41xSzleZ2k47qXYYk9DzgLz3FfYlky",
+      "username": "livecheck_23493",
+      "displayName": "Live Verifier",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "290275",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T16:48:43.640Z"
+    },
+    {
+      "id": "5e5e3dcc-9595-4eec-8318-d8799020b782",
+      "email": "hostg_1794762056173@jivlaw.test",
+      "passwordHash": "$2b$10$sy.3JAz26Sq/lMtC7vMemu/V3RhakjNVjjfWuj395tSlHNZ3sy9uK",
+      "username": "hostg_56173",
+      "displayName": "Host Gift",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "458622",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:00:56.312Z"
+    },
+    {
+      "id": "8141fa8e-09a3-4557-91cc-580431e23afa",
+      "email": "sendg_1794762056316@jivlaw.test",
+      "passwordHash": "$2b$10$2gwCJqD8Yl9DweQz3CEQmuN.GXi4kEAGBZ.WEw622ns4wAzeE4J9y",
+      "username": "sendg_56316",
+      "displayName": "Sender Gift",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "735576",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:00:56.453Z"
+    },
+    {
+      "id": "296de5a4-f733-4e97-97fe-89585fe1542c",
+      "email": "host_1794762980015@test.local",
+      "passwordHash": "$2b$10$S3RGW5/uMV70fXauTV1Qbu.4gJJTCoWCTX6H0aZZUQ2GPCsnAXVB.",
+      "username": "host_1794762980015",
+      "displayName": "Host Test",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "861919",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:16:20.243Z"
+    },
+    {
+      "id": "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be",
+      "email": "aud_1794762980257@test.local",
+      "passwordHash": "$2b$10$gZyYqlRZM6BxFX8BmokmseOI1PGPoTlLyQ5vXyFhLvOXWpj72WGG6",
+      "username": "aud_1794762980257",
+      "displayName": "Audiens Test",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "420001",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:16:20.369Z"
+    },
+    {
+      "id": "3dfb709d-9bbd-4cf5-a3b8-a13db9d8a85d",
+      "email": "testhost_1794763384159@test.jivlaw",
+      "passwordHash": "$2b$10$TL/2jjPcYbqOvKWqzmvMoO3DY/aH1jVTY.6anVf64zqAkDIBGJBRe",
+      "username": "testhost_1794763384159",
+      "displayName": "testhost",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "856552",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:23:04.305Z"
+    },
+    {
+      "id": "d4a8e94b-3231-4817-891d-dd735b2d278e",
+      "email": "testsender_1794763384159@test.jivlaw",
+      "passwordHash": "$2b$10$E5qZrwk8fuEp2D9YB8ETa.i4b.yqI/98rEjgFlXQYTWMu85KUJqE.",
+      "username": "testsender_1794763384159",
+      "displayName": "testsender",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "760401",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:23:04.427Z"
+    },
+    {
+      "id": "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4",
+      "email": "testhost_1794763397686@test.jivlaw",
+      "passwordHash": "$2b$10$xmiXHiSfb57uk/GbAJmLU.SuQWQWAW4vfsRsuSyWwwVqVt/VwSQRW",
+      "username": "testhost_1794763397686",
+      "displayName": "testhost",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "708156",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:23:17.795Z"
+    },
+    {
+      "id": "3a9b6ce4-a970-4407-aa7a-44ab4434d58c",
+      "email": "testsender_1794763397686@test.jivlaw",
+      "passwordHash": "$2b$10$iISHYoVurV5xopml0lUmp.KOMiSJE.45F040hRGXmPk9C2kGDeAFO",
+      "username": "testsender_1794763397686",
+      "displayName": "testsender",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "733693",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:23:17.922Z"
+    },
+    {
+      "id": "3b986263-df55-4e28-88f3-88833d99f57c",
+      "email": "testhost_1794763416766@test.jivlaw",
+      "passwordHash": "$2b$10$h7KbjxOqVeDNnXkE85bW3eyFJ7UT1XIy5NdnaisKGZqv9272ZDnYi",
+      "username": "testhost_1794763416766",
+      "displayName": "testhost",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "108727",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:23:36.874Z"
+    },
+    {
+      "id": "f026ae8b-8b05-44c8-9118-bab0c19d0094",
+      "email": "testsender_1794763416766@test.jivlaw",
+      "passwordHash": "$2b$10$LzvTEXDftj.9R6ZIpb.s0.4HNF45TeBJZxJHQjK6qESbHYlcj02ie",
+      "username": "testsender_1794763416766",
+      "displayName": "testsender",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "689861",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-15T17:23:37.016Z"
+    },
+    {
+      "id": "d8565651-48ce-4865-808f-5f1f04091072",
+      "email": "wmtest_25180@example.com",
+      "passwordHash": "$2b$10$tD2RVEYe66jm5LTWeiZn5OI./YL/D./i9l0YApbeAGRz39lIEG9hu",
+      "username": "wmtest_25180",
+      "displayName": "WM Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "114175",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T13:28:03.113Z"
+    },
+    {
+      "id": "5e66f5e2-34ca-41e6-a127-d546f9e67c0c",
+      "email": "aria_test_31733@example.com",
+      "passwordHash": "$2b$10$UsMzJJu0bA56586SenOwwu1TLsQzDoqSfaSG9VIvbK8niPJ0zLJTC",
+      "username": "aria_test_31733",
+      "displayName": "Aria Test",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "817853",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T13:28:32.920Z"
+    },
+    {
+      "id": "59c47edf-d3b1-43a6-8123-6174c44e80ec",
+      "email": "durtest_1871@example.com",
+      "passwordHash": "$2b$10$qrtwVHg43yiHi2lQmyf6eOfbN8mb8vZks/zvlkDEA4d7EaBBUWSIG",
+      "username": "durtest_1871",
+      "displayName": "Dur Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "496117",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T14:32:06.485Z"
+    },
+    {
+      "id": "8d218cac-3f6d-41c8-94c4-6a635c23c09e",
+      "email": "fs_test_25129@example.com",
+      "passwordHash": "$2b$10$WAElM1wH4HzXAeGbJKLuG.BN67.QH8FY3U/UpboHRuo4Qfremfgna",
+      "username": "fs_test_25129",
+      "displayName": "FS Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "413848",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T14:57:14.647Z"
+    },
+    {
+      "id": "245504ee-e68f-47d6-adb3-c976f95ff9d1",
+      "email": "fs_test_22060@example.com",
+      "passwordHash": "$2b$10$F94oTdyoWyuj.meOb42Y7eizO9cwCtod6jYso.68p8V6EiYoUqZj.",
+      "username": "fs_test_22060",
+      "displayName": "FS Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "185987",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T14:57:21.415Z"
+    },
+    {
+      "id": "546e89b1-9c37-44d3-af03-9f3627441302",
+      "email": "fstest17480@example.com",
+      "passwordHash": "$2b$10$pSLVw/pH66GFWnf1Ka5cd.y/3tp90jdcFKWINnhv/gUN.OID9cdce",
+      "username": "fstest17480",
+      "displayName": "FS Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "791811",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T14:57:30.530Z"
+    },
+    {
+      "id": "3c1b4311-1044-4458-98b1-4fa3d5c93a91",
+      "email": "fstest264@example.com",
+      "passwordHash": "$2b$10$2S9JcyJYf3.Ok/jRGkD2KewzvgXLtOBprsgmJ3xaqmIVp/3Uj7IKW",
+      "username": "fstest264",
+      "displayName": "FS Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "693916",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T14:58:19.643Z"
+    },
+    {
+      "id": "af8bec37-f77a-4136-b0a4-a6fa22a4334c",
+      "email": "fulldur28822@example.com",
+      "passwordHash": "$2b$10$jkJ5wSC0hlbLLfoOPt7EXujlJfFMWSvxLILRjMkoScNhpDYhukv0e",
+      "username": "fulldur28822",
+      "displayName": "FullDur",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "689255",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-16T15:21:55.495Z"
+    },
+    {
+      "id": "99876dd7-9bb7-4df3-b745-4077f1012ed3",
+      "email": "verify_fs_1794921182988@example.com",
+      "passwordHash": "$2b$10$j0dF7CZKuJHlV72jZJxaqufd44E.Xyk9OpFNvGS4kZV/6mFErQpaC",
+      "username": "verify_fs_1794921182988",
+      "displayName": "Verify Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "781537",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-17T13:13:03.130Z"
+    },
+    {
+      "id": "b2a114de-0402-4507-8cd3-31d42c27d888",
+      "email": "verify_fs_1794921220523@example.com",
+      "passwordHash": "$2b$10$sCOhA61dIzHcCwqW3ntzYuzeYm5Kga87oznv/iw6HfzF5xpZdcmKi",
+      "username": "verify_fs_1794921220523",
+      "displayName": "Verify Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "261610",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-17T13:13:40.629Z"
+    },
+    {
+      "id": "50037446-61e0-4fbc-ab29-6141cb565e88",
+      "email": "kreator_aurora_1794923036436@example.com",
+      "passwordHash": "$2b$10$wmJI.iVRwIw2hIYwYoeaFe.ModQEYZGqu2xRu4WvW2i9l/su.fFYG",
+      "username": "kreator_aurora",
+      "displayName": "Kreator Aurora",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "960853",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-17T13:43:56.580Z"
+    },
+    {
+      "id": "050f7685-82e4-4f43-b83b-94e04bad6cf8",
+      "email": "pulse4c_1794923560802@example.com",
+      "passwordHash": "$2b$10$mY7XDtsWEj2.WpBkpiGZBec0xOkUfBkiMXGDiVUo60A3O3mUUsckq",
+      "username": "pulse4c_1794923560802",
+      "displayName": "Pulse FourCorner",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "612109",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-17T13:52:40.942Z"
+    },
+    {
+      "id": "de918343-620a-4a60-98b2-232fd0c284d0",
+      "email": "e2e_text_test@jivlaw.local",
+      "passwordHash": "$2b$10$U9/afWUVUXIlZpUsFCeXaeBfvIfIElCnGhda517DxdHLXNEkezzvq",
+      "username": "e2etester",
+      "displayName": "E2E Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "794091",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-17T14:17:46.044Z"
+    },
+    {
+      "id": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+      "email": "e2e_merge_test@jivlaw.local",
+      "passwordHash": "$2b$10$0GRe0FFepUazPCR8SoA.7eLDKlHcCTlaiE26yOVb2FKB28n0a7Js.",
+      "username": "mergetester",
+      "displayName": "Merge Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "839567",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-17T14:39:12.741Z"
+    },
+    {
+      "id": "120b20c7-0c02-4b82-bf9d-4957a372a752",
+      "email": "apitest_1795182432383@example.com",
+      "passwordHash": "$2b$10$g7jplTkRmpqMjM8x6AqAMuV7wFMTV8gYzXeY1vcJw5n9k0FCyQ9KO",
+      "username": "apitest_1795182432383",
+      "displayName": "API Test",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "500082",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-20T13:47:12.514Z"
+    },
+    {
+      "id": "7322038c-0f00-420a-bc0e-fe644a544abc",
+      "email": "audiotest_1795271402853@example.com",
+      "passwordHash": "$2b$10$kPml6h87eGn1RlCN2TehjuYWiu1Xf8zN4C8jPjKU89IK9etFwmMIu",
+      "username": "audiotester02853",
+      "displayName": "Audio Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "117254",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-21T14:30:03.206Z"
+    },
+    {
+      "id": "fcad0c91-453e-4bd1-9e86-6d54d92b0cff",
+      "email": "e2etest_1795271532759@example.com",
+      "passwordHash": "$2b$10$4e5Zpnpns/ZTCiMz0Q0kjeA/IiEfAxkG2AGJs.SEQUuxmmg2fz2YC",
+      "username": "e2etester32759",
+      "displayName": "E2E Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "666943",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-21T14:32:12.891Z"
+    },
+    {
+      "id": "33573ac7-697c-4983-881f-64d53c8bfc29",
+      "email": "e2etest_1795271584891@example.com",
+      "passwordHash": "$2b$10$8rHPyweiFrdBFQS1LJu/jO/EN9KnbAkVJOMbs230tOomeGWZXn3SS",
+      "username": "e2etester84891",
+      "displayName": "E2E Tester",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "799399",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-21T14:33:05.003Z"
+    },
+    {
+      "id": "82fb8fe1-f1be-41db-9001-3ac2bbe221f3",
+      "email": "82fb8fe1-f1be-41db-9001-3ac2bbe221f3@supabase.jivlaw.app",
+      "passwordHash": "",
+      "username": "hajir",
+      "displayName": "Ali",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": true,
+      "supabaseUserId": "82fb8fe1-f1be-41db-9001-3ac2bbe221f3",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-22T13:25:49.013+00:00"
+    },
+    {
+      "id": "a6440f13-f231-4139-afb4-78e839728923",
+      "email": "a6440f13-f231-4139-afb4-78e839728923@supabase.jivlaw.app",
+      "passwordHash": "",
+      "username": "pw_e2e_033392",
+      "displayName": "E2E Mobile Creator",
+      "bio": "",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": true,
+      "supabaseUserId": "a6440f13-f231-4139-afb4-78e839728923",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-22T12:54:00.545+00:00"
+    },
+    {
+      "id": "ac2cc37c-f751-48b0-9504-1fccf30e2367",
+      "email": "creativetest_1795775852062@example.com",
+      "passwordHash": "$2b$10$qXTsw83LKr53S.aoKVgBHOXW7yp5KUX2OKnnHFYrx/f4xBdpM1zEe",
+      "username": "creativetest_1795775852062",
+      "displayName": "Creative Studio Test",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "909649",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-27T10:37:32.210Z"
+    },
+    {
+      "id": "93ada747-a056-4daa-89de-54f812f095c9",
+      "email": "creativetest_1795775886991@example.com",
+      "passwordHash": "$2b$10$hEhNOkkKYaOX5yqnVh9IPulQf8iw4qrDpXb2XFUcRu7OgUNaIhbHu",
+      "username": "creativetest_1795775886991",
+      "displayName": "Creative Studio Test",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "229575",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-27T10:38:07.117Z"
+    },
+    {
+      "id": "d8be855a-e83f-4628-af79-88d147990789",
+      "email": "tpltest_1795777923392@example.com",
+      "passwordHash": "$2b$10$7w6t5b2WW8oOlhZa/9GvEOL3vcHpaM2Sfngo0ZrfpSQW/ExLBR2L.",
+      "username": "tpl_23392",
+      "displayName": "Template Test",
+      "bio": "Kreator baru di JivLaw.",
+      "avatarUrl": "/icon.svg",
+      "isPrivate": false,
+      "emailVerified": false,
+      "verificationCode": "609231",
+      "followers": [],
+      "following": [],
+      "blockedUsers": [],
+      "createdAt": "2026-11-27T11:12:03.658Z"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "s1111111-1111-4111-8111-111111111111",
+      "title": "Aurora Horizon 220Hz",
+      "artist": "Kael Pratama",
+      "audioUrl": "/media/aurora_dance.mp4",
+      "coverUrl": "/src/assets/images/creator_kael_avatar_1794529699104.jpg",
+      "durationSeconds": 15,
+      "usesCount": 1480,
+      "ownerId": "22222222-2222-4222-8222-222222222222"
+    },
+    {
+      "id": "s2222222-2222-4222-8222-222222222222",
+      "title": "Dusk Modular Pulse",
+      "artist": "Kael Pratama",
+      "audioUrl": "/media/sky_synth.mp4",
+      "coverUrl": "/src/assets/images/video_sky_synth_1794529697784.jpg",
+      "durationSeconds": 30,
+      "usesCount": 924,
+      "ownerId": "22222222-2222-4222-8222-222222222222"
+    },
+    {
+      "id": "s3333333-3333-4333-8333-333333333333",
+      "title": "Prism Twilight Drift",
+      "artist": "JivLaw Atelier",
+      "audioUrl": "/media/prism_city.mp4",
+      "coverUrl": "/src/assets/images/video_prism_city_1794529697664.jpg",
+      "durationSeconds": 18,
+      "usesCount": 2150,
+      "ownerId": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "id": "8a8065f2-7956-47d4-a247-ea828487d284",
+      "title": "DJ Viral TikTok",
+      "artist": "GoJir Sound",
+      "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "coverUrl": "",
+      "durationSeconds": 15,
+      "usesCount": 0,
+      "sourceType": "external"
+    },
+    {
+      "id": "446bca8f-be3c-4d40-8602-6cabb865b42c",
+      "title": "Beat Jedag Jedug",
+      "artist": "DJ Indo",
+      "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      "coverUrl": "",
+      "durationSeconds": 15,
+      "usesCount": 0,
+      "sourceType": "external"
+    },
+    {
+      "id": "68292e6c-c9b6-4f63-8657-d7a783cd651e",
+      "title": "Lagu Santai Sore",
+      "artist": "Chill Indo",
+      "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      "coverUrl": "",
+      "durationSeconds": 15,
+      "usesCount": 0,
+      "sourceType": "external"
+    }
+  ],
+  "posts": [
+    {
+      "id": "e45a1f46-5848-4bce-916f-8fc4beda2025",
+      "authorId": "546e89b1-9c37-44d3-af03-9f3627441302",
+      "videoUrl": "/uploads/media-c5df8a98-9fc2-4559-ae06-3be465b69fae.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "16:9 5s full screen test",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — FS Tester",
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "viewsCount": 32,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-16T14:57:31.968Z"
+    },
+    {
+      "id": "543b00f7-2c5f-411a-9d02-f21f2bdc1723",
+      "authorId": "8d218cac-3f6d-41c8-94c4-6a635c23c09e",
+      "videoUrl": "/uploads/media-85c05588-e111-4707-99ea-ca70011f579d.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "16:9 5s full screen test",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — FS Tester",
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-16T14:57:16.076Z"
+    },
+    {
+      "id": "p1111111-1111-4111-8111-111111111111",
+      "authorId": "11111111-1111-4111-8111-111111111111",
+      "videoUrl": "/media/aurora_dance.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Koreografi refleksi kaca di paviliun cahaya malam. Tekan bintang untuk efek aurora.",
+      "hashtags": [
+        "#JivLaw",
+        "#AuroraDance",
+        "#HologramArt",
+        "#TariKontemporer"
+      ],
+      "category": "Tari & Visual",
+      "soundId": "s1111111-1111-4111-8111-111111111111",
+      "soundTitle": "Aurora Horizon 220Hz — Kael Pratama",
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": true,
+      "filterPreset": "aurora",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 6,
+      "viewsCount": 18420,
+      "likes": [
+        "22222222-2222-4222-8222-222222222222",
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "saves": [
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "sharesCount": 342,
+      "createdAt": "2026-11-12T10:15:00.000Z"
+    },
+    {
+      "id": "p2222222-2222-4222-8222-222222222222",
+      "authorId": "22222222-2222-4222-8222-222222222222",
+      "videoUrl": "/media/sky_synth.mp4",
+      "coverUrl": "/src/assets/images/video_sky_synth_1794529697784.jpg",
+      "caption": "Merakit harmoni analog dengan cahaya senja sky-blue & aurora pink di studio.",
+      "hashtags": [
+        "#SynthStudio",
+        "#MusikFuturistik",
+        "#JivLawSound",
+        "#Elektronik"
+      ],
+      "category": "Musik",
+      "soundId": "s2222222-2222-4222-8222-222222222222",
+      "soundTitle": "Dusk Modular Pulse — Kael Pratama",
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "crystal",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 6,
+      "viewsCount": 12950,
+      "likes": [
+        "11111111-1111-4111-8111-111111111111"
+      ],
+      "saves": [
+        "11111111-1111-4111-8111-111111111111",
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "sharesCount": 198,
+      "createdAt": "2026-11-12T08:40:00.000Z"
+    },
+    {
+      "id": "p3333333-3333-4333-8333-333333333333",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "/media/prism_city.mp4",
+      "coverUrl": "/src/assets/images/video_prism_city_1794529697664.jpg",
+      "caption": "Pantulan menara kaca melengkung saat langit aurora menyapa cakrawala kota.",
+      "hashtags": [
+        "#Arsitektur",
+        "#AuroraSky",
+        "#JivLawExplore",
+        "#KotaMasaDepan"
+      ],
+      "category": "Arsitektur & Travel",
+      "soundId": "s3333333-3333-4333-8333-333333333333",
+      "soundTitle": "Prism Twilight Drift — JivLaw Atelier",
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": true,
+      "filterPreset": "prism",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 6,
+      "viewsCount": 24310,
+      "likes": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "saves": [
+        "11111111-1111-4111-8111-111111111111"
+      ],
+      "sharesCount": 519,
+      "createdAt": "2026-11-11T19:20:00.000Z"
+    },
+    {
+      "id": "783f983f-f77e-4779-af3d-15fd57c91a18",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/jiplok_1794585657236_00wg6.mp4",
+      "storagePath": "jiplok_1794585657236_00wg6.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Video kreasi baru #JipLok ✨",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-13T16:01:11.988+00:00"
+    },
+    {
+      "id": "0be260f6-9123-4b32-bbca-eef933d778f1",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/jiplok_1794438013850_oiaf9.mp4",
+      "storagePath": "jiplok_1794438013850_oiaf9.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Video kreasi baru #JipLok ✨",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-11T23:00:15.596+00:00"
+    },
+    {
+      "id": "62d199aa-ca50-4524-858a-f1757fb3d974",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/jiplok_1794288436654_cod89.webm",
+      "storagePath": "jiplok_1794288436654_cod89.webm",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Video kreasi baru #JipLok ✨",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-10T05:27:19.002+00:00"
+    },
+    {
+      "id": "77eece2f-d8e4-4dd7-8e52-a23b037c0372",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/1793966709214_video.mp4",
+      "storagePath": "1793966709214_video.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Video masa depan #GOJIR #FuturisticCity #BeyondSocial",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-06T12:05:35.118+00:00"
+    },
+    {
+      "id": "2c36d132-00e1-4de2-abc4-a86da3c893f4",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/1793922906354_video.mp4",
+      "storagePath": "1793922906354_video.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Video masa depan #GOJIR #FuturisticCity #BeyondSocial",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-05T23:55:29.021+00:00"
+    },
+    {
+      "id": "4e56a1c7-faab-4322-8f16-cb59d93e7b44",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/1793021262633_g7qzf9.mp4",
+      "storagePath": "1793021262633_g7qzf9.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Neon Cyber Dance Party V4 - ASLI VIDEO",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-04T14:04:37.700869+00:00"
+    },
+    {
+      "id": "943f3d9e-bead-4d01-b8d9-27c065542fa5",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/1793021262633_g7qzf9.mp4",
+      "storagePath": "1793021262633_g7qzf9.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Air Terjun Madakaripura & Laguna",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-04T14:04:37.700869+00:00"
+    },
+    {
+      "id": "9598f533-4ae6-43a1-8504-14e43961c705",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/1793021262633_g7qzf9.mp4",
+      "storagePath": "1793021262633_g7qzf9.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Senja Emas di Horison Samudera",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-04T14:04:37.700869+00:00"
+    },
+    {
+      "id": "1a9d07a8-e93d-4719-aa7a-432d66997317",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/1793021262633_g7qzf9.mp4",
+      "storagePath": "1793021262633_g7qzf9.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Hembusan Angin Semilir di Kanopi - FIX",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-04T14:04:37.700869+00:00"
+    },
+    {
+      "id": "5bdaf802-5454-4b07-82e9-6e6dcb6ab1d1",
+      "authorId": "33333333-3333-4333-8333-333333333333",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/1793021262633_g7qzf9.mp4",
+      "storagePath": "1793021262633_g7qzf9.mp4",
+      "coverUrl": "/src/assets/images/video_aurora_dance_1794529697917.jpg",
+      "caption": "Neon Flow Mat V4 resmi hadir!",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — JivLaw Atelier",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-04T14:04:37.700869+00:00"
+    },
+    {
+      "id": "b2577bfb-2379-4be9-a92b-5ab1fd878a66",
+      "authorId": "82fb8fe1-f1be-41db-9001-3ac2bbe221f3",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/6d1d8ce0-7f8f-4552-8b6c-5ea19b3cf91a/1795353946434-c64bda66-c422-4796-9104-af312c881a48.mp4",
+      "storagePath": "6d1d8ce0-7f8f-4552-8b6c-5ea19b3cf91a/1795353946434-c64bda66-c422-4796-9104-af312c881a48.mp4",
+      "coverUrl": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAsICAoIBwsKCQoNDAsNERwSEQ8PESIZGhQcKSQrKigkJyctMkA3LTA9MCcnOEw5PUNFSElIKzZPVU5GVEBHSEX/2wBDAQwNDREPESESEiFFLicuRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUX/wAARCAEAAJADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAME/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AmIDSkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//9k=",
+      "caption": "pemandangan",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — Ali",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 15,
+      "videoSizeBytes": 29569843,
+      "videoDurationSeconds": 15,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 7,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-22T13:25:49.013+00:00"
+    },
+    {
+      "id": "a88c63bd-09d9-4dd6-80fd-4f410257b4f8",
+      "authorId": "a6440f13-f231-4139-afb4-78e839728923",
+      "videoUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/a07c82f3-b6da-4df0-87fe-0842a407a05e/1795352039975-336287a1-3fe9-4c7e-bed8-18da3909dbb1.mp4",
+      "storagePath": "a07c82f3-b6da-4df0-87fe-0842a407a05e/1795352039975-336287a1-3fe9-4c7e-bed8-18da3909dbb1.mp4",
+      "coverUrl": "https://dospwmgglulgsianzoht.supabase.co/storage/v1/object/public/videos/a07c82f3-b6da-4df0-87fe-0842a407a05e/thumb-1795352040213-0592a104-2256-4771-a46d-38e1dd485241.jpg",
+      "caption": "Uji Posting Permanen E2E #033392",
+      "hashtags": [
+        "#JivLaw"
+      ],
+      "category": "Hiburan",
+      "soundTitle": "Suara Asli — E2E Mobile Creator",
+      "audioMix": null,
+      "audience": "public",
+      "status": "published",
+      "allowComments": true,
+      "allowDuet": true,
+      "allowStitch": true,
+      "allowDownload": true,
+      "allowSoundReuse": true,
+      "allowAdAttribution": false,
+      "filterPreset": "none",
+      "textOverlay": null,
+      "trimStart": 0,
+      "trimEnd": 2,
+      "videoSizeBytes": 52429,
+      "videoDurationSeconds": 2,
+      "videoMimeType": "video/mp4",
+      "viewsCount": 0,
+      "likes": [],
+      "saves": [],
+      "sharesCount": 0,
+      "createdAt": "2026-11-22T12:54:00.545+00:00"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c1111111-1111-4111-8111-111111111111",
+      "postId": "p1111111-1111-4111-8111-111111111111",
+      "authorId": "22222222-2222-4222-8222-222222222222",
+      "parentId": null,
+      "content": "Pantulan cahayanya selaras banget sama ketukan bass modularnya!",
+      "likes": [
+        "11111111-1111-4111-8111-111111111111"
+      ],
+      "isReported": false,
+      "createdAt": "2026-11-12T10:30:00.000Z"
+    },
+    {
+      "id": "c2222222-2222-4222-8222-222222222222",
+      "postId": "p1111111-1111-4111-8111-111111111111",
+      "authorId": "11111111-1111-4111-8111-111111111111",
+      "parentId": "c1111111-1111-4111-8111-111111111111",
+      "content": "Terima kasih Kael! Patch audionya bikin gerakan jauh lebih mengalir.",
+      "likes": [
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "isReported": false,
+      "createdAt": "2026-11-12T10:34:00.000Z"
+    },
+    {
+      "id": "c3333333-3333-4333-8333-333333333333",
+      "postId": "p2222222-2222-4222-8222-222222222222",
+      "authorId": "11111111-1111-4111-8111-111111111111",
+      "parentId": null,
+      "content": "Knob kristalnya memantulkan warna aurora dengan detail yang rapi.",
+      "likes": [],
+      "isReported": false,
+      "createdAt": "2026-11-12T09:10:00.000Z"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "30a50bc9-65f2-4801-8d40-68f519ba20f4",
+      "participants": [
+        "7fc7dccb-9502-4d69-81a2-b05ff7490fca",
+        "86fceaf8-7dc2-4bde-b2d8-76fdc412d4b3"
+      ],
+      "lastMessageAt": "2026-11-17T15:13:47.322Z"
+    },
+    {
+      "id": "0ccad546-9a4a-4b6c-a0b1-33acc2ed2f67",
+      "participants": [
+        "b8693c37-3dac-4b54-b084-6cc4301366d2",
+        "b3044971-4146-4d5d-81d4-0fa543349633"
+      ],
+      "lastMessageAt": "2026-11-17T15:13:04.547Z"
+    },
+    {
+      "id": "conv-aria-kael",
+      "participants": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "lastMessageAt": "2026-11-12T11:00:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1",
+      "conversationId": "conv-aria-kael",
+      "senderId": "22222222-2222-4222-8222-222222222222",
+      "messageType": "text",
+      "content": "Halo Aria, audio Aurora Horizon versi master sudah siap untuk video berikutnya.",
+      "status": "read",
+      "createdAt": "2026-11-12T10:55:00.000Z"
+    },
+    {
+      "id": "msg-2",
+      "conversationId": "conv-aria-kael",
+      "senderId": "11111111-1111-4111-8111-111111111111",
+      "replyToId": "msg-1",
+      "messageType": "text",
+      "content": "Keren! Nanti malam kita uji coba sinkronisasi di ruang Live JivLaw.",
+      "status": "delivered",
+      "createdAt": "2026-11-12T11:00:00.000Z"
+    },
+    {
+      "id": "10a7444b-0d49-4109-82f0-bc50c75bd1a5",
+      "conversationId": "0ccad546-9a4a-4b6c-a0b1-33acc2ed2f67",
+      "senderId": "b8693c37-3dac-4b54-b084-6cc4301366d2",
+      "replyToId": null,
+      "messageType": "video",
+      "content": "Cek video ini! http://localhost:3000/?video=30fa7af1-c997-40bf-b9d1-5a9c6e1a8257",
+      "mediaUrl": "/uploads/clip-a0a788fc-94ce-4c9a-99d4-72bdce406b22.mp4",
+      "status": "delivered",
+      "createdAt": "2026-11-17T15:13:04.547Z"
+    },
+    {
+      "id": "8d497625-b926-45e6-b394-2bfb5d2417bb",
+      "conversationId": "30a50bc9-65f2-4801-8d40-68f519ba20f4",
+      "senderId": "7fc7dccb-9502-4d69-81a2-b05ff7490fca",
+      "replyToId": null,
+      "messageType": "video",
+      "content": "Cek video ini! http://localhost:3000/?video=04480777-f40c-4ee7-8935-8ef9e37106ba",
+      "mediaUrl": "/uploads/clip-64deca07-08f9-4bf7-bc39-fb3942aa8549.mp4",
+      "status": "delivered",
+      "createdAt": "2026-11-17T15:13:47.322Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "daf3c425-d4b9-4d23-8939-e635f45a93e7",
+      "userId": "86fceaf8-7dc2-4bde-b2d8-76fdc412d4b3",
+      "actorId": "7fc7dccb-9502-4d69-81a2-b05ff7490fca",
+      "type": "message",
+      "title": "Pesan Baru",
+      "body": "viewer_1794928424648: Cek video ini! http://localhost:3000/?video=04480777-f40c-4ee7-8935-8ef9e37106ba",
+      "referenceId": "30a50bc9-65f2-4801-8d40-68f519ba20f4",
+      "isRead": false,
+      "createdAt": "2026-11-17T15:13:47.322Z"
+    },
+    {
+      "id": "39c5c2d0-3205-4550-acbe-c8589e8bd7a9",
+      "userId": "b3044971-4146-4d5d-81d4-0fa543349633",
+      "actorId": "b8693c37-3dac-4b54-b084-6cc4301366d2",
+      "type": "message",
+      "title": "Pesan Baru",
+      "body": "viewer_1794928382605: Cek video ini! http://localhost:3000/?video=30fa7af1-c997-40bf-b9d1-5a9c6e1a8257",
+      "referenceId": "0ccad546-9a4a-4b6c-a0b1-33acc2ed2f67",
+      "isRead": false,
+      "createdAt": "2026-11-17T15:13:04.547Z"
+    },
+    {
+      "id": "37ef40fd-122b-443a-a368-e1604f3b51d5",
+      "userId": "3b986263-df55-4e28-88f3-88833d99f57c",
+      "actorId": "f026ae8b-8b05-44c8-9118-bab0c19d0094",
+      "type": "gift",
+      "title": "Hadiah Magic Lex: Love Aurora",
+      "body": "testsender mengirim 1x Love Aurora (+5 koin).",
+      "referenceId": "2d94b394-c1a5-44f5-8492-20a64bd2c60b",
+      "isRead": false,
+      "createdAt": "2026-11-15T17:23:37.204Z"
+    },
+    {
+      "id": "97ef1d7d-a8de-4a5e-9761-a517a7768e22",
+      "userId": "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4",
+      "actorId": "3a9b6ce4-a970-4407-aa7a-44ab4434d58c",
+      "type": "gift",
+      "title": "Hadiah Magic Lex: Love Aurora",
+      "body": "testsender mengirim 1x Love Aurora (+5 koin).",
+      "referenceId": "dd2c0627-8b0c-447b-9a61-f7c9d12b5354",
+      "isRead": false,
+      "createdAt": "2026-11-15T17:23:18.112Z"
+    },
+    {
+      "id": "ab8bc9d9-17e1-4550-a737-69f8a25f7054",
+      "userId": "296de5a4-f733-4e97-97fe-89585fe1542c",
+      "actorId": "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be",
+      "type": "gift",
+      "title": "Hadiah Magic Lex: Magic Star",
+      "body": "Audiens Test mengirim 1x Magic Star (+100 koin).",
+      "referenceId": "7233c540-5ec0-4139-bd2e-425460306942",
+      "isRead": false,
+      "createdAt": "2026-11-15T17:16:20.864Z"
+    },
+    {
+      "id": "9bd436fb-22ad-4267-94a1-f3884c2721f0",
+      "userId": "5e5e3dcc-9595-4eec-8318-d8799020b782",
+      "actorId": "8141fa8e-09a3-4557-91cc-580431e23afa",
+      "type": "gift",
+      "title": "Hadiah Magic Lex: Magic Star",
+      "body": "Sender Gift mengirim 2x Magic Star (+200 koin).",
+      "referenceId": "cf096dc7-4991-4322-b130-bc3c450971b4",
+      "isRead": false,
+      "createdAt": "2026-11-15T17:00:56.480Z"
+    },
+    {
+      "id": "notif-1",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "actorId": "22222222-2222-4222-8222-222222222222",
+      "type": "star",
+      "title": "Bintang Baru",
+      "body": "kael.synth memberi bintang pada video Aurora Dance kamu.",
+      "referenceId": "p1111111-1111-4111-8111-111111111111",
+      "isRead": false,
+      "createdAt": "2026-11-12T10:30:00.000Z"
+    },
+    {
+      "id": "notif-2",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "actorId": "33333333-3333-4333-8333-333333333333",
+      "type": "follow",
+      "title": "Pengikut Baru",
+      "body": "jivlaw.atelier mulai mengikuti kamu.",
+      "referenceId": "33333333-3333-4333-8333-333333333333",
+      "isRead": false,
+      "createdAt": "2026-11-12T09:15:00.000Z"
+    }
+  ],
+  "liveStreams": [
+    {
+      "id": "2d94b394-c1a5-44f5-8492-20a64bd2c60b",
+      "hostId": "3b986263-df55-4e28-88f3-88833d99f57c",
+      "title": "E2E Aurora Gift Verify",
+      "category": "Musik",
+      "coverUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+      "privacy": "public",
+      "allowComments": true,
+      "allowGuests": true,
+      "filterPreset": "aurora",
+      "effectPreset": "none",
+      "virtualBg": "none",
+      "beautyEnabled": true,
+      "status": "ended",
+      "viewerIds": [
+        "3b986263-df55-4e28-88f3-88833d99f57c"
+      ],
+      "viewerPeak": 2,
+      "totalLikes": 100,
+      "totalGiftsCoins": 5,
+      "giftsCount": 1,
+      "blockedUserIds": [],
+      "guests": [],
+      "guestRequests": [],
+      "pkState": null,
+      "comments": [],
+      "startedAt": "2026-11-15T17:23:37.028Z",
+      "endedAt": "2026-11-15T17:23:37.376Z"
+    },
+    {
+      "id": "dd2c0627-8b0c-447b-9a61-f7c9d12b5354",
+      "hostId": "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4",
+      "title": "E2E Aurora Gift Verify",
+      "category": "Musik",
+      "coverUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+      "privacy": "public",
+      "allowComments": true,
+      "allowGuests": true,
+      "filterPreset": "aurora",
+      "effectPreset": "none",
+      "virtualBg": "none",
+      "beautyEnabled": true,
+      "status": "ended",
+      "viewerIds": [
+        "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4"
+      ],
+      "viewerPeak": 2,
+      "totalLikes": 100,
+      "totalGiftsCoins": 5,
+      "giftsCount": 1,
+      "blockedUserIds": [],
+      "guests": [],
+      "guestRequests": [],
+      "pkState": null,
+      "comments": [],
+      "startedAt": "2026-11-15T17:23:17.934Z",
+      "endedAt": "2026-11-15T17:23:18.314Z"
+    },
+    {
+      "id": "7233c540-5ec0-4139-bd2e-425460306942",
+      "hostId": "296de5a4-f733-4e97-97fe-89585fe1542c",
+      "title": "WS Schema Test",
+      "category": "Musik",
+      "coverUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+      "privacy": "public",
+      "allowComments": true,
+      "allowGuests": true,
+      "filterPreset": "aurora",
+      "effectPreset": "none",
+      "virtualBg": "none",
+      "beautyEnabled": true,
+      "status": "ended",
+      "viewerIds": [],
+      "viewerPeak": 2,
+      "totalLikes": 0,
+      "totalGiftsCoins": 100,
+      "giftsCount": 1,
+      "blockedUserIds": [],
+      "guests": [],
+      "guestRequests": [],
+      "pkState": null,
+      "comments": [
+        {
+          "id": "56fa8133-2297-4c23-8b3f-2d0e8350889d",
+          "streamId": "7233c540-5ec0-4139-bd2e-425460306942",
+          "userId": "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be",
+          "username": "aud_1794762980257",
+          "avatarUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+          "replyToUsername": null,
+          "content": "Halo host dari audiens!",
+          "createdAt": "2026-11-15T17:16:20.858Z"
+        }
+      ],
+      "startedAt": "2026-11-15T17:16:20.379Z",
+      "endedAt": "2026-11-15T17:16:21.242Z"
+    },
+    {
+      "id": "cf096dc7-4991-4322-b130-bc3c450971b4",
+      "hostId": "5e5e3dcc-9595-4eec-8318-d8799020b782",
+      "title": "Magic Lex Gift Test",
+      "category": "LIVE Populer",
+      "coverUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+      "privacy": "public",
+      "allowComments": true,
+      "allowGuests": true,
+      "filterPreset": "aurora",
+      "effectPreset": "none",
+      "virtualBg": "none",
+      "beautyEnabled": true,
+      "status": "ended",
+      "viewerIds": [
+        "5e5e3dcc-9595-4eec-8318-d8799020b782"
+      ],
+      "viewerPeak": 1,
+      "totalLikes": 0,
+      "totalGiftsCoins": 200,
+      "giftsCount": 2,
+      "blockedUserIds": [],
+      "guests": [],
+      "guestRequests": [],
+      "pkState": null,
+      "comments": [],
+      "startedAt": "2026-11-15T17:00:56.471Z",
+      "endedAt": "2026-11-15T17:00:56.517Z"
+    },
+    {
+      "id": "65d4995e-ec4f-4eba-a054-cd86c4dd5ca8",
+      "hostId": "d1957a09-727b-408a-8d44-a62a0e078551",
+      "title": "Verify Live Room",
+      "category": "Musik",
+      "coverUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+      "privacy": "public",
+      "allowComments": true,
+      "allowGuests": true,
+      "filterPreset": "crystal",
+      "effectPreset": "prism3d",
+      "virtualBg": "nebula",
+      "beautyEnabled": true,
+      "status": "ended",
+      "viewerIds": [
+        "d1957a09-727b-408a-8d44-a62a0e078551"
+      ],
+      "viewerPeak": 1,
+      "totalLikes": 5,
+      "totalGiftsCoins": 50,
+      "giftsCount": 2,
+      "blockedUserIds": [],
+      "guests": [],
+      "guestRequests": [],
+      "pkState": {
+        "active": false,
+        "opponentName": "Kael Pratama",
+        "opponentAvatar": "/src/assets/images/creator_kael_avatar_1794529699104.jpg",
+        "hostScore": 0,
+        "opponentScore": 30,
+        "endsAt": "2026-11-15T16:51:43.888Z",
+        "durationSeconds": 180,
+        "winner": "opponent"
+      },
+      "comments": [
+        {
+          "id": "f7976b19-6c30-4cc2-a395-6de69eb526c9",
+          "streamId": "65d4995e-ec4f-4eba-a054-cd86c4dd5ca8",
+          "userId": "d1957a09-727b-408a-8d44-a62a0e078551",
+          "username": "livecheck_23493",
+          "avatarUrl": "/src/assets/images/creator_aria_avatar_1794529697955.jpg",
+          "replyToUsername": null,
+          "content": "Halo JivLaw Live!",
+          "createdAt": "2026-11-15T16:48:43.675Z"
+        }
+      ],
+      "startedAt": "2026-11-15T16:48:43.656Z",
+      "endedAt": "2026-11-15T16:48:43.942Z"
+    },
+    {
+      "id": "2d639df7-8fbb-4085-8ca7-ff803dd641dc",
+      "hostId": "207862e1-0905-40dc-95ea-dbe9cdc4db50",
+      "title": "Test Live Tap",
+      "filterPreset": "aurora",
+      "beautyEnabled": true,
+      "status": "ended",
+      "viewerIds": [
+        "207862e1-0905-40dc-95ea-dbe9cdc4db50"
+      ],
+      "totalLikes": 101,
+      "totalGiftsCoins": 0,
+      "guests": [],
+      "comments": [],
+      "startedAt": "2026-11-14T13:09:32.945Z",
+      "endedAt": "2026-11-14T13:09:32.990Z"
+    }
+  ],
+  "wallets": {
+    "11111111-1111-4111-8111-111111111111": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "coinsBalance": 2450,
+      "creatorEarningsCoins": 1200,
+      "adEarningsCoins": 450,
+      "liveEarningsCoins": 800,
+      "transactions": [
+        {
+          "id": "tx-1",
+          "type": "creator_reward",
+          "amountCoins": 1200,
+          "description": "Bonus Kreator Aurora (Simulasi DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-11T12:00:00.000Z"
+        },
+        {
+          "id": "tx-2",
+          "type": "live_income",
+          "amountCoins": 800,
+          "description": "Hadiah Siaran Langsung (Simulasi DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-12T09:00:00.000Z"
+        }
+      ]
+    },
+    "22222222-2222-4222-8222-222222222222": {
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "coinsBalance": 1800,
+      "creatorEarningsCoins": 950,
+      "adEarningsCoins": 350,
+      "liveEarningsCoins": 500,
+      "transactions": []
+    },
+    "33333333-3333-4333-8333-333333333333": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "coinsBalance": 5000,
+      "creatorEarningsCoins": 2000,
+      "adEarningsCoins": 1500,
+      "liveEarningsCoins": 1500,
+      "transactions": []
+    },
+    "207862e1-0905-40dc-95ea-dbe9cdc4db50": {
+      "userId": "207862e1-0905-40dc-95ea-dbe9cdc4db50",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "aea71ab4-e18a-47d9-94bc-8fb10ea63c2e",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-14T13:09:32.936Z"
+        }
+      ]
+    },
+    "d1957a09-727b-408a-8d44-a62a0e078551": {
+      "userId": "d1957a09-727b-408a-8d44-a62a0e078551",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 50,
+      "transactions": [
+        {
+          "id": "824d4708-0fb6-429c-ad06-404534d2cc89",
+          "type": "gift_received",
+          "amountCoins": 50,
+          "description": "Menerima 2x Bintang dari livecheck_23493 (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T16:48:43.726Z"
+        },
+        {
+          "id": "37ee46b7-54ae-4678-bbee-f78c58e7aa05",
+          "type": "gift_sent",
+          "amountCoins": -50,
+          "description": "Mengirim 2x Bintang di Live (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T16:48:43.726Z"
+        },
+        {
+          "id": "0cb96ec5-7d82-4053-af70-7d04b249fff0",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T16:48:43.640Z"
+        }
+      ]
+    },
+    "5e5e3dcc-9595-4eec-8318-d8799020b782": {
+      "userId": "5e5e3dcc-9595-4eec-8318-d8799020b782",
+      "coinsBalance": 1200,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 200,
+      "transactions": [
+        {
+          "id": "3b9d8013-42bc-4d9f-a13f-58dd988ae606",
+          "type": "gift_received",
+          "amountCoins": 200,
+          "description": "Menerima 2x Magic Star dari @sendg_56316 di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:00:56.480Z"
+        },
+        {
+          "id": "8f375d7d-99bc-427a-a7bb-719ca5e322db",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:00:56.312Z"
+        }
+      ]
+    },
+    "8141fa8e-09a3-4557-91cc-580431e23afa": {
+      "userId": "8141fa8e-09a3-4557-91cc-580431e23afa",
+      "coinsBalance": 800,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "98140ad9-ac56-4329-86e6-1b9fa4a076dc",
+          "type": "gift_sent",
+          "amountCoins": -200,
+          "description": "Mengirim 2x Magic Star ke Host Gift di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:00:56.479Z"
+        },
+        {
+          "id": "5767e97b-cab4-4896-8884-476edb8cc20c",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:00:56.453Z"
+        }
+      ]
+    },
+    "296de5a4-f733-4e97-97fe-89585fe1542c": {
+      "userId": "296de5a4-f733-4e97-97fe-89585fe1542c",
+      "coinsBalance": 1100,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 100,
+      "transactions": [
+        {
+          "id": "aa35e1ec-10d1-4a05-bd95-db1eca06ae7e",
+          "type": "gift_received",
+          "amountCoins": 100,
+          "description": "Menerima 1x Magic Star dari @aud_1794762980257 di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:16:20.864Z"
+        },
+        {
+          "id": "c16df067-245b-4de7-b992-47c19b08b088",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:16:20.243Z"
+        }
+      ]
+    },
+    "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be": {
+      "userId": "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be",
+      "coinsBalance": 900,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "51f324fd-6a1c-4dd6-a13c-99cd749a8073",
+          "type": "gift_sent",
+          "amountCoins": -100,
+          "description": "Mengirim 1x Magic Star ke Host Test di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:16:20.864Z"
+        },
+        {
+          "id": "66e315d6-18df-4828-972f-b33bca1e8ba3",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:16:20.369Z"
+        }
+      ]
+    },
+    "3dfb709d-9bbd-4cf5-a3b8-a13db9d8a85d": {
+      "userId": "3dfb709d-9bbd-4cf5-a3b8-a13db9d8a85d",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "6e0f1e96-72d8-4baa-b1ca-d658a117cfc5",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:04.305Z"
+        }
+      ]
+    },
+    "d4a8e94b-3231-4817-891d-dd735b2d278e": {
+      "userId": "d4a8e94b-3231-4817-891d-dd735b2d278e",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "ca4b4e51-21a2-480e-afd8-d2aaadd1d640",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:04.427Z"
+        }
+      ]
+    },
+    "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4": {
+      "userId": "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4",
+      "coinsBalance": 1005,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 5,
+      "transactions": [
+        {
+          "id": "dead38e1-8ec8-43aa-8046-4a99533b4bc8",
+          "type": "gift_received",
+          "amountCoins": 5,
+          "description": "Menerima 1x Love Aurora dari @testsender_1794763397686 di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:18.112Z"
+        },
+        {
+          "id": "e89586b4-c942-4e66-9aba-87084f14073f",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:17.795Z"
+        }
+      ]
+    },
+    "3a9b6ce4-a970-4407-aa7a-44ab4434d58c": {
+      "userId": "3a9b6ce4-a970-4407-aa7a-44ab4434d58c",
+      "coinsBalance": 995,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "4ab6b570-2207-42c1-944a-a52e6e9df9f8",
+          "type": "gift_sent",
+          "amountCoins": -5,
+          "description": "Mengirim 1x Love Aurora ke testhost di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:18.112Z"
+        },
+        {
+          "id": "eef581f5-e7e9-4257-ae8b-971f03877308",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:17.922Z"
+        }
+      ]
+    },
+    "3b986263-df55-4e28-88f3-88833d99f57c": {
+      "userId": "3b986263-df55-4e28-88f3-88833d99f57c",
+      "coinsBalance": 1005,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 5,
+      "transactions": [
+        {
+          "id": "ed32164e-138d-4325-8f07-65785804fc43",
+          "type": "gift_received",
+          "amountCoins": 5,
+          "description": "Menerima 1x Love Aurora dari @testsender_1794763416766 di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:37.204Z"
+        },
+        {
+          "id": "977cf78d-adfa-449e-9267-5644056375c7",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:36.874Z"
+        }
+      ]
+    },
+    "f026ae8b-8b05-44c8-9118-bab0c19d0094": {
+      "userId": "f026ae8b-8b05-44c8-9118-bab0c19d0094",
+      "coinsBalance": 995,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "4dfcc9eb-9a60-426f-b582-a62c32306480",
+          "type": "gift_sent",
+          "amountCoins": -5,
+          "description": "Mengirim 1x Love Aurora ke testhost di Live",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:37.204Z"
+        },
+        {
+          "id": "3d26fda1-2b49-4913-8643-161689e90614",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-15T17:23:37.016Z"
+        }
+      ]
+    },
+    "d8565651-48ce-4865-808f-5f1f04091072": {
+      "userId": "d8565651-48ce-4865-808f-5f1f04091072",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "78650e8b-7aee-4855-93ec-89b710694d66",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T13:28:03.113Z"
+        }
+      ]
+    },
+    "5e66f5e2-34ca-41e6-a127-d546f9e67c0c": {
+      "userId": "5e66f5e2-34ca-41e6-a127-d546f9e67c0c",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "6f79e0fd-01df-4fc1-ac69-bb0f7ebb8d99",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T13:28:32.921Z"
+        }
+      ]
+    },
+    "59c47edf-d3b1-43a6-8123-6174c44e80ec": {
+      "userId": "59c47edf-d3b1-43a6-8123-6174c44e80ec",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "ffa83e52-ed0a-4e03-8163-9c8ad0ad4c48",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T14:32:06.486Z"
+        }
+      ]
+    },
+    "8d218cac-3f6d-41c8-94c4-6a635c23c09e": {
+      "userId": "8d218cac-3f6d-41c8-94c4-6a635c23c09e",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "9adb04fe-6804-455e-8853-a17bfba47b15",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T14:57:14.648Z"
+        }
+      ]
+    },
+    "245504ee-e68f-47d6-adb3-c976f95ff9d1": {
+      "userId": "245504ee-e68f-47d6-adb3-c976f95ff9d1",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "7aa7e392-6dd7-4c08-9d5a-fba3cd2e35ca",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T14:57:21.415Z"
+        }
+      ]
+    },
+    "546e89b1-9c37-44d3-af03-9f3627441302": {
+      "userId": "546e89b1-9c37-44d3-af03-9f3627441302",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "6adc98cc-afe5-4758-a05e-7ba730cf2398",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T14:57:30.530Z"
+        }
+      ]
+    },
+    "3c1b4311-1044-4458-98b1-4fa3d5c93a91": {
+      "userId": "3c1b4311-1044-4458-98b1-4fa3d5c93a91",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "aea71b38-318f-4f1b-8b56-f2b56784623b",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T14:58:19.644Z"
+        }
+      ]
+    },
+    "af8bec37-f77a-4136-b0a4-a6fa22a4334c": {
+      "userId": "af8bec37-f77a-4136-b0a4-a6fa22a4334c",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "354b432d-ec7e-472f-87e2-0a598e5106bc",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-16T15:21:55.496Z"
+        }
+      ]
+    },
+    "99876dd7-9bb7-4df3-b745-4077f1012ed3": {
+      "userId": "99876dd7-9bb7-4df3-b745-4077f1012ed3",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "6a41a33c-b85e-4b57-a4c3-a745beb65a0a",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T13:13:03.131Z"
+        }
+      ]
+    },
+    "b2a114de-0402-4507-8cd3-31d42c27d888": {
+      "userId": "b2a114de-0402-4507-8cd3-31d42c27d888",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "27f321a6-c18e-43a7-8811-2164b021a8d5",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T13:13:40.629Z"
+        }
+      ]
+    },
+    "50037446-61e0-4fbc-ab29-6141cb565e88": {
+      "userId": "50037446-61e0-4fbc-ab29-6141cb565e88",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "bd242ea7-f5d5-48ff-bdb0-6a1f139dbe9c",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T13:43:56.580Z"
+        }
+      ]
+    },
+    "050f7685-82e4-4f43-b83b-94e04bad6cf8": {
+      "userId": "050f7685-82e4-4f43-b83b-94e04bad6cf8",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "7821dcf4-e48b-471e-9017-9972df457b57",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T13:52:40.942Z"
+        }
+      ]
+    },
+    "de918343-620a-4a60-98b2-232fd0c284d0": {
+      "userId": "de918343-620a-4a60-98b2-232fd0c284d0",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "c529a4a7-cebb-45db-a491-504cf47a1abf",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T14:17:46.044Z"
+        }
+      ]
+    },
+    "f8fa67c1-0a5c-4531-ad40-5433400d312a": {
+      "userId": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "f6ef01ac-8ac5-41c5-8ca2-d156d2ee44c2",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T14:39:12.742Z"
+        }
+      ]
+    },
+    "b3044971-4146-4d5d-81d4-0fa543349633": {
+      "userId": "b3044971-4146-4d5d-81d4-0fa543349633",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "4a12705a-1e1e-45f3-ab1e-b36a781aee84",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T15:13:02.853Z"
+        }
+      ]
+    },
+    "b8693c37-3dac-4b54-b084-6cc4301366d2": {
+      "userId": "b8693c37-3dac-4b54-b084-6cc4301366d2",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "f806b19a-f422-4ac5-9c61-edaf62335b48",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T15:13:02.972Z"
+        }
+      ]
+    },
+    "86fceaf8-7dc2-4bde-b2d8-76fdc412d4b3": {
+      "userId": "86fceaf8-7dc2-4bde-b2d8-76fdc412d4b3",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "6c457574-20ea-4bea-991d-b631109fb67c",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T15:13:44.964Z"
+        }
+      ]
+    },
+    "7fc7dccb-9502-4d69-81a2-b05ff7490fca": {
+      "userId": "7fc7dccb-9502-4d69-81a2-b05ff7490fca",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "56107fb7-d428-45a8-af32-0aa7595ab21d",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-17T15:13:45.137Z"
+        }
+      ]
+    },
+    "120b20c7-0c02-4b82-bf9d-4957a372a752": {
+      "userId": "120b20c7-0c02-4b82-bf9d-4957a372a752",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "6141855a-2688-4f16-87bd-24865c529b4b",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-20T13:47:12.514Z"
+        }
+      ]
+    },
+    "7322038c-0f00-420a-bc0e-fe644a544abc": {
+      "userId": "7322038c-0f00-420a-bc0e-fe644a544abc",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "4eec6d00-0b70-43f3-9117-5c7457185b05",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-21T14:30:03.208Z"
+        }
+      ]
+    },
+    "fcad0c91-453e-4bd1-9e86-6d54d92b0cff": {
+      "userId": "fcad0c91-453e-4bd1-9e86-6d54d92b0cff",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "1ea5b6c8-1fc9-4298-9e14-5b7694023ed2",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-21T14:32:12.891Z"
+        }
+      ]
+    },
+    "33573ac7-697c-4983-881f-64d53c8bfc29": {
+      "userId": "33573ac7-697c-4983-881f-64d53c8bfc29",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "d2803ca1-3414-4d0e-b9aa-c1e91e73a816",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-21T14:33:05.003Z"
+        }
+      ]
+    },
+    "f3b9e576-3e45-4dae-826c-3a514827293c": {
+      "userId": "f3b9e576-3e45-4dae-826c-3a514827293c",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "abba5dc5-65e0-4159-8211-28d9032f4a5f",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-22T12:48:20.265Z"
+        }
+      ]
+    },
+    "bd311e29-1bad-49e9-a2a4-8a95700858a2": {
+      "userId": "bd311e29-1bad-49e9-a2a4-8a95700858a2",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "df66ccc6-3d5e-45f9-b30e-da5e611cec4e",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-22T12:48:22.628Z"
+        }
+      ]
+    },
+    "03a47885-0f4a-4247-a03e-784523a3135d": {
+      "userId": "03a47885-0f4a-4247-a03e-784523a3135d",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "a2df536f-67b3-403b-9aa8-c6a523074a71",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-22T12:48:47.071Z"
+        }
+      ]
+    },
+    "d9f9a892-e014-4d45-9569-3bf074dee4ae": {
+      "userId": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "e2093084-3ff8-41a0-8707-01f5756db128",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-22T12:49:47.861Z"
+        }
+      ]
+    },
+    "b91d7430-6bbc-42a5-bea7-f1e12c470105": {
+      "userId": "b91d7430-6bbc-42a5-bea7-f1e12c470105",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "7ebcf373-d4d0-4547-97ed-b1fce88316e9",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-22T12:52:42.220Z"
+        }
+      ]
+    },
+    "a07c82f3-b6da-4df0-87fe-0842a407a05e": {
+      "userId": "a07c82f3-b6da-4df0-87fe-0842a407a05e",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "678d649c-da32-4cab-836b-aaad0d2cf0d3",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-22T12:53:58.183Z"
+        }
+      ]
+    },
+    "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e": {
+      "userId": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "fff89f91-2de5-4f3d-b30f-54b7d5bf4778",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-22T12:54:28.191Z"
+        }
+      ]
+    },
+    "d9417054-fa4e-47cc-8506-50f5067dd03e": {
+      "userId": "d9417054-fa4e-47cc-8506-50f5067dd03e",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "9c85e1a9-5bd5-41f3-8124-e15eddb63571",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-27T10:00:47.609Z"
+        }
+      ]
+    },
+    "d3609d29-4778-465f-a62e-9d9485ac1e4b": {
+      "userId": "d3609d29-4778-465f-a62e-9d9485ac1e4b",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "19e77e2b-52bb-4be0-b149-22cf24e312d1",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-27T10:00:47.736Z"
+        }
+      ]
+    },
+    "ac2cc37c-f751-48b0-9504-1fccf30e2367": {
+      "userId": "ac2cc37c-f751-48b0-9504-1fccf30e2367",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "29fd91d8-79dc-4a59-ae86-942f95694708",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-27T10:37:32.211Z"
+        }
+      ]
+    },
+    "93ada747-a056-4daa-89de-54f812f095c9": {
+      "userId": "93ada747-a056-4daa-89de-54f812f095c9",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "955a5a2c-4733-4b1b-951a-6dce2ebcc77d",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-27T10:38:07.118Z"
+        }
+      ]
+    },
+    "d8be855a-e83f-4628-af79-88d147990789": {
+      "userId": "d8be855a-e83f-4628-af79-88d147990789",
+      "coinsBalance": 1000,
+      "creatorEarningsCoins": 0,
+      "adEarningsCoins": 0,
+      "liveEarningsCoins": 0,
+      "transactions": [
+        {
+          "id": "43861ea2-43db-4adb-96a1-82cfbc7eb010",
+          "type": "creator_reward",
+          "amountCoins": 1000,
+          "description": "Saldo Awal Selamat Datang (DEMO)",
+          "status": "demo_completed",
+          "createdAt": "2026-11-27T11:12:03.659Z"
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "prod-1",
+      "sellerId": "33333333-3333-4333-8333-333333333333",
+      "title": "Crystal Pearl Earbuds Series-X",
+      "description": "Audio nirkabel transparan mutiara dengan aksen cyan metalik dan peredam bising aktif untuk kreator.",
+      "category": "Audio",
+      "priceIdr": 1490000,
+      "imageUrl": "/src/assets/images/shop_crystal_earbuds_1794529699273.jpg",
+      "stock": 18,
+      "rating": 4.9
+    },
+    {
+      "id": "prod-2",
+      "sellerId": "33333333-3333-4333-8333-333333333333",
+      "title": "Aurora Prism Desk Lamp 3D",
+      "description": "Lampu meja kristal optik yang membiaskan spektrum sky-blue dan aurora pink lembut untuk latar video.",
+      "category": "Pencahayaan",
+      "priceIdr": 890000,
+      "imageUrl": "/src/assets/images/shop_prism_lamp_1794529698982.jpg",
+      "stock": 12,
+      "rating": 4.8
+    }
+  ],
+  "orders": [],
+  "settings": {
+    "11111111-1111-4111-8111-111111111111": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "207862e1-0905-40dc-95ea-dbe9cdc4db50": {
+      "userId": "207862e1-0905-40dc-95ea-dbe9cdc4db50",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "d1957a09-727b-408a-8d44-a62a0e078551": {
+      "userId": "d1957a09-727b-408a-8d44-a62a0e078551",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "5e5e3dcc-9595-4eec-8318-d8799020b782": {
+      "userId": "5e5e3dcc-9595-4eec-8318-d8799020b782",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "8141fa8e-09a3-4557-91cc-580431e23afa": {
+      "userId": "8141fa8e-09a3-4557-91cc-580431e23afa",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "296de5a4-f733-4e97-97fe-89585fe1542c": {
+      "userId": "296de5a4-f733-4e97-97fe-89585fe1542c",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be": {
+      "userId": "ec7a3fa8-c10c-4aa6-85c3-fe366386b4be",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "3dfb709d-9bbd-4cf5-a3b8-a13db9d8a85d": {
+      "userId": "3dfb709d-9bbd-4cf5-a3b8-a13db9d8a85d",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "d4a8e94b-3231-4817-891d-dd735b2d278e": {
+      "userId": "d4a8e94b-3231-4817-891d-dd735b2d278e",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4": {
+      "userId": "bcdd8216-1771-4c93-a1ca-2d2ca1f58ed4",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "3a9b6ce4-a970-4407-aa7a-44ab4434d58c": {
+      "userId": "3a9b6ce4-a970-4407-aa7a-44ab4434d58c",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "3b986263-df55-4e28-88f3-88833d99f57c": {
+      "userId": "3b986263-df55-4e28-88f3-88833d99f57c",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "f026ae8b-8b05-44c8-9118-bab0c19d0094": {
+      "userId": "f026ae8b-8b05-44c8-9118-bab0c19d0094",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "d8565651-48ce-4865-808f-5f1f04091072": {
+      "userId": "d8565651-48ce-4865-808f-5f1f04091072",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "5e66f5e2-34ca-41e6-a127-d546f9e67c0c": {
+      "userId": "5e66f5e2-34ca-41e6-a127-d546f9e67c0c",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "59c47edf-d3b1-43a6-8123-6174c44e80ec": {
+      "userId": "59c47edf-d3b1-43a6-8123-6174c44e80ec",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "8d218cac-3f6d-41c8-94c4-6a635c23c09e": {
+      "userId": "8d218cac-3f6d-41c8-94c4-6a635c23c09e",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "245504ee-e68f-47d6-adb3-c976f95ff9d1": {
+      "userId": "245504ee-e68f-47d6-adb3-c976f95ff9d1",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "546e89b1-9c37-44d3-af03-9f3627441302": {
+      "userId": "546e89b1-9c37-44d3-af03-9f3627441302",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "3c1b4311-1044-4458-98b1-4fa3d5c93a91": {
+      "userId": "3c1b4311-1044-4458-98b1-4fa3d5c93a91",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "af8bec37-f77a-4136-b0a4-a6fa22a4334c": {
+      "userId": "af8bec37-f77a-4136-b0a4-a6fa22a4334c",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "99876dd7-9bb7-4df3-b745-4077f1012ed3": {
+      "userId": "99876dd7-9bb7-4df3-b745-4077f1012ed3",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "b2a114de-0402-4507-8cd3-31d42c27d888": {
+      "userId": "b2a114de-0402-4507-8cd3-31d42c27d888",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "50037446-61e0-4fbc-ab29-6141cb565e88": {
+      "userId": "50037446-61e0-4fbc-ab29-6141cb565e88",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "050f7685-82e4-4f43-b83b-94e04bad6cf8": {
+      "userId": "050f7685-82e4-4f43-b83b-94e04bad6cf8",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "de918343-620a-4a60-98b2-232fd0c284d0": {
+      "userId": "de918343-620a-4a60-98b2-232fd0c284d0",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "f8fa67c1-0a5c-4531-ad40-5433400d312a": {
+      "userId": "f8fa67c1-0a5c-4531-ad40-5433400d312a",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "b3044971-4146-4d5d-81d4-0fa543349633": {
+      "userId": "b3044971-4146-4d5d-81d4-0fa543349633",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "b8693c37-3dac-4b54-b084-6cc4301366d2": {
+      "userId": "b8693c37-3dac-4b54-b084-6cc4301366d2",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "86fceaf8-7dc2-4bde-b2d8-76fdc412d4b3": {
+      "userId": "86fceaf8-7dc2-4bde-b2d8-76fdc412d4b3",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "7fc7dccb-9502-4d69-81a2-b05ff7490fca": {
+      "userId": "7fc7dccb-9502-4d69-81a2-b05ff7490fca",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "120b20c7-0c02-4b82-bf9d-4957a372a752": {
+      "userId": "120b20c7-0c02-4b82-bf9d-4957a372a752",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "33333333-3333-4333-8333-333333333333": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "7322038c-0f00-420a-bc0e-fe644a544abc": {
+      "userId": "7322038c-0f00-420a-bc0e-fe644a544abc",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "fcad0c91-453e-4bd1-9e86-6d54d92b0cff": {
+      "userId": "fcad0c91-453e-4bd1-9e86-6d54d92b0cff",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "33573ac7-697c-4983-881f-64d53c8bfc29": {
+      "userId": "33573ac7-697c-4983-881f-64d53c8bfc29",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "f3b9e576-3e45-4dae-826c-3a514827293c": {
+      "userId": "f3b9e576-3e45-4dae-826c-3a514827293c",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "bd311e29-1bad-49e9-a2a4-8a95700858a2": {
+      "userId": "bd311e29-1bad-49e9-a2a4-8a95700858a2",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "03a47885-0f4a-4247-a03e-784523a3135d": {
+      "userId": "03a47885-0f4a-4247-a03e-784523a3135d",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "d9f9a892-e014-4d45-9569-3bf074dee4ae": {
+      "userId": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "b91d7430-6bbc-42a5-bea7-f1e12c470105": {
+      "userId": "b91d7430-6bbc-42a5-bea7-f1e12c470105",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "a07c82f3-b6da-4df0-87fe-0842a407a05e": {
+      "userId": "a07c82f3-b6da-4df0-87fe-0842a407a05e",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e": {
+      "userId": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "d9417054-fa4e-47cc-8506-50f5067dd03e": {
+      "userId": "d9417054-fa4e-47cc-8506-50f5067dd03e",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "d3609d29-4778-465f-a62e-9d9485ac1e4b": {
+      "userId": "d3609d29-4778-465f-a62e-9d9485ac1e4b",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "ac2cc37c-f751-48b0-9504-1fccf30e2367": {
+      "userId": "ac2cc37c-f751-48b0-9504-1fccf30e2367",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "93ada747-a056-4daa-89de-54f812f095c9": {
+      "userId": "93ada747-a056-4daa-89de-54f812f095c9",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "d8be855a-e83f-4628-af79-88d147990789": {
+      "userId": "d8be855a-e83f-4628-af79-88d147990789",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    },
+    "22222222-2222-4222-8222-222222222222": {
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "language": "id",
+      "theme": "aurora-dark",
+      "autoplayFeed": true,
+      "defaultMuted": false,
+      "allowWatermarkDownload": true,
+      "pushNotifications": true,
+      "privateAccount": false
+    }
+  },
+  "searchHistory": {
+    "11111111-1111-4111-8111-111111111111": [
+      "Aurora",
+      "#JivLaw",
+      "kael.synth"
+    ]
+  },
+  "watchHistory": {
+    "11111111-1111-4111-8111-111111111111": [
+      {
+        "postId": "e45a1f46-5848-4bce-916f-8fc4beda2025",
+        "watchedAt": "2026-11-22T12:09:24.684Z"
+      }
+    ],
+    "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e": [
+      {
+        "postId": "ad54c208-81c1-4b92-9101-a4b9994f439b",
+        "watchedAt": "2026-11-22T12:54:31.669Z"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "id": "8a0dc09d-3c11-4586-925d-c9486dac06a5",
+      "reporterId": "guest",
+      "targetType": "post",
+      "targetId": "30fa7af1-c997-40bf-b9d1-5a9c6e1a8257",
+      "reason": "Spam atau tautan menyesatkan",
+      "details": "Guest check",
+      "createdAt": "2026-11-17T15:13:04.552Z"
+    },
+    {
+      "id": "092d5497-c881-45f9-8557-e2a2ad8f92c4",
+      "reporterId": "guest",
+      "targetType": "post",
+      "targetId": "04480777-f40c-4ee7-8935-8ef9e37106ba",
+      "reason": "Spam atau tautan menyesatkan",
+      "details": "Guest check",
+      "createdAt": "2026-11-17T15:13:47.327Z"
+    }
+  ],
+  "collections": [],
+  "notInterestedPosts": {},
+  "notInterestedTags": {},
+  "apiKeys": {
+    "11111111-1111-4111-8111-111111111111": {
+      "fonnteToken": "",
+      "translatorApiKey": "",
+      "updatedAt": "2026-11-19T13:38:30.455Z"
+    }
+  },
+  "envVars": {},
+  "sessionMeta": {
+    "88262de7-681c-41f2-9050-9dff30b1f73a": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "14d90b2107579fc625b4082f884d51d2feec9a34cb439275fdb7f84afd7cf259",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:07:18.141Z",
+      "expiresAt": "2026-12-22T12:07:18.141Z"
+    },
+    "242106db-7e4e-4c02-8716-01ac5316f5e2": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "3fef4831f16a562e0f5e5ca04f9b37cc1fc29b27d76d78e24d8182fbfaefa347",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:08:41.044Z",
+      "expiresAt": "2026-12-22T12:08:41.044Z"
+    },
+    "88dd539e-325d-4090-9ef4-efedc511b1cd": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "b5f32887b90edd37c78efd8274b1876a6dcbf23d0b4f6a8fbe8de368316d01ee",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:08:47.166Z",
+      "expiresAt": "2026-12-22T12:08:47.166Z"
+    },
+    "1a9bdcba-68e0-4498-9201-9c2b6fded978": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "48e1b5cb91746fcafd81958b100a9a6afb972e1f7db20c584a26c260f08d5cfb",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:09:18.583Z",
+      "expiresAt": "2026-12-22T12:09:18.583Z"
+    },
+    "454b0cb3-5436-4da6-bbe7-e0ab59789954": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "f307d3cf6752300b8fc572ba7ba692ecb1a0871c94570a349c6f969543ee83bb",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:39:40.465Z",
+      "expiresAt": "2026-12-22T12:39:40.465Z"
+    },
+    "a7166d59-71bf-488a-aee5-006fc893ba4c": {
+      "userId": "f3b9e576-3e45-4dae-826c-3a514827293c",
+      "refreshToken": "3820e10c412033a3bf5b147156995326a5a50539b4520e22a8a0c3d3fe630917",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:48:20.265Z",
+      "expiresAt": "2026-12-22T12:48:20.265Z"
+    },
+    "5bb6da44-d42c-4bfa-a973-7509f2193971": {
+      "userId": "bd311e29-1bad-49e9-a2a4-8a95700858a2",
+      "refreshToken": "b95321800ca1b60e22c2bbf16d7dd47e8d30171894e1177b0f01f81a84cc7cd6",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:48:22.628Z",
+      "expiresAt": "2026-12-22T12:48:22.628Z"
+    },
+    "b04e067e-7fc5-4262-a0ad-165d8f158424": {
+      "userId": "03a47885-0f4a-4247-a03e-784523a3135d",
+      "refreshToken": "8bdc97a20becd86178c88b9dd2047ccea27bd7022c31ff86c70fe7f87f2e76ec",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:48:47.070Z",
+      "expiresAt": "2026-12-22T12:48:47.070Z"
+    },
+    "fc858192-9b07-495e-8d76-0970de478715": {
+      "userId": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+      "refreshToken": "e76f6101e1b24ae228cc8d5f8afc05a2f4d0577e86d60f3d7a57bed4726f480d",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:49:47.861Z",
+      "expiresAt": "2026-12-22T12:49:47.861Z"
+    },
+    "6b54b5c5-5e32-4aea-9b3b-4ef6e67e20c8": {
+      "userId": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+      "refreshToken": "d255b19339e4f7d7a319bbd8027b38709e3322c436282bf92b5ac2d349186f3e",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:49:53.104Z",
+      "expiresAt": "2026-12-22T12:49:53.104Z"
+    },
+    "370b3966-8a83-4cd2-a5dc-7996cc775fac": {
+      "userId": "b91d7430-6bbc-42a5-bea7-f1e12c470105",
+      "refreshToken": "42ee900fe052c6671ff03a91646eaa7f95a73b151e9357bec1da2e34fc38dbc1",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:52:42.220Z",
+      "expiresAt": "2026-12-22T12:52:42.220Z"
+    },
+    "9f48798d-96b8-400c-87fd-a77687ccaccf": {
+      "userId": "a07c82f3-b6da-4df0-87fe-0842a407a05e",
+      "refreshToken": "17c99ca35d76061d88deae4cbf5cfa0199d4c4f2d81a82773287c244ced6e809",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:53:58.183Z",
+      "expiresAt": "2026-12-22T12:53:58.183Z"
+    },
+    "0161992a-bbfb-4c3e-a79d-8543e2a49c5c": {
+      "userId": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+      "refreshToken": "5e8b5c8b13e60858fe7b8e663acb27d4fb7b3086cf1143e7350e23e10a65932f",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:54:28.191Z",
+      "expiresAt": "2026-12-22T12:54:28.191Z"
+    },
+    "d37b9a13-9a04-4114-ba3c-bcac20993c99": {
+      "userId": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+      "refreshToken": "39e06458771f87a55e3eafeed96f7a341274531af535c8958fb4026c10963f95",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:54:37.279Z",
+      "expiresAt": "2026-12-22T12:54:37.279Z"
+    },
+    "5372ea98-5088-4292-9000-6c0edc78dd42": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "5bcbe889c0133f99e8d1a5562191b80a7ade084cb8ef3e1cc40f785627f16960",
+      "provider": "email",
+      "createdAt": "2026-11-23T11:56:50.311Z",
+      "expiresAt": "2026-12-23T11:56:50.311Z"
+    },
+    "1de6ea28-4da4-4776-b093-4febbef10b14": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "0ba25df1c519faa6a7c832b2863192cca06f1918dc8eb313e6879cc5d832ebf5",
+      "provider": "email",
+      "createdAt": "2026-11-23T12:11:27.156Z",
+      "expiresAt": "2026-12-23T12:11:27.156Z"
+    },
+    "539facdb-fcca-40a7-80c2-1ea7559c93e0": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "5f9e4e1389ed3effc6d6323c838282fa0f8bcd043d6c2bcb453398b254068cd0",
+      "provider": "email",
+      "createdAt": "2026-11-24T11:18:58.139Z",
+      "expiresAt": "2026-12-24T11:18:58.139Z"
+    },
+    "a67957c8-70a3-48cf-b9d4-b9a0b13651c8": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "aed482b44661fdaf8df8101ba76f44e1aa54f8a2323bc01ae8d64443ddd06a9a",
+      "provider": "email",
+      "createdAt": "2026-11-24T11:19:13.179Z",
+      "expiresAt": "2026-12-24T11:19:13.179Z"
+    },
+    "9302bf75-93d1-498f-bfb0-c60c5c971577": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "da801931e909742bd033862542f869547534eac3f04788886bcfbc2832b6a0bd",
+      "provider": "email",
+      "createdAt": "2026-11-24T11:33:18.401Z",
+      "expiresAt": "2026-12-24T11:33:18.401Z"
+    },
+    "3c3530bd-4aa8-467e-86a2-24c751f6702f": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "0561db7ce1a77a0b8f887f3aa702dd2e7f790312232202d4d2a2266293b8bfbf",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:11:21.307Z",
+      "expiresAt": "2026-12-24T12:11:21.307Z"
+    },
+    "9ac11f7e-9bc1-478f-a058-9384a3f8311a": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "5e404401ff4284e6b784ad7783350c4056d84ce93c3feb27b4db2ac70f2d628f",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:18:48.641Z",
+      "expiresAt": "2026-12-24T12:18:48.641Z"
+    },
+    "f7c66470-4f93-429b-916f-857a6c31ec91": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "0a72b7547255b6666b86dab358869e784d368b46a4bd9711632be6045cd626d5",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:18:58.053Z",
+      "expiresAt": "2026-12-24T12:18:58.053Z"
+    },
+    "201cde62-ebc6-4e9f-8b94-99dea5c71ee0": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "bbad30e558cf70942d34565a5a1c8c2b52e88f32ccfe2400642beecee19f1a35",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:24:51.070Z",
+      "expiresAt": "2026-12-24T12:24:51.070Z"
+    },
+    "ffd93616-0656-4fa0-b7b2-f086897f9e0d": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "f92335d71c55b447f0b630d7aabaeab694a47e2d468e828b152f86355e50ac2e",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:32:59.523Z",
+      "expiresAt": "2026-12-24T12:32:59.523Z"
+    },
+    "421007b4-c898-4624-a2a4-9a23d1fd3464": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "9f39bcc14850ce64340b1a3887b380a70bc6af6fb68eaebfe8a123ab10474106",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:32:59.664Z",
+      "expiresAt": "2026-12-24T12:32:59.664Z"
+    },
+    "8c8ec900-218d-435b-b0d6-645cc6643213": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "648754ca8465ee01525ea3555611e1514cc767da10bb7ece577b7d301008cd69",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:41:42.814Z",
+      "expiresAt": "2026-12-24T12:41:42.814Z"
+    },
+    "9313349a-fafd-4186-bac8-6e7a1e959bcd": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "bc3eeea518c85fab9096ddb4e8e2dd401724c829c43ea82efe0f796606b0642a",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:42:00.542Z",
+      "expiresAt": "2026-12-24T12:42:00.542Z"
+    },
+    "452e06cc-a073-41e8-998d-4960d73e284a": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "3685dc312ec27f3063240967f20d8a0cef14792bc536cb5c883eebd272620859",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:42:00.690Z",
+      "expiresAt": "2026-12-24T12:42:00.690Z"
+    },
+    "abe58db7-9d7f-40b3-871a-fa71f7dc900d": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "7cda7d1d104bad7c6360aadcf59111dd52d5cb56c1c988937f2ab220506d065c",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:42:07.285Z",
+      "expiresAt": "2026-12-24T12:42:07.285Z"
+    },
+    "de3103c8-907b-4c5e-acfa-355ba13a5bb5": {
+      "userId": "d9417054-fa4e-47cc-8506-50f5067dd03e",
+      "refreshToken": "4011f46ea2a47bbc35319226f7de1072880dff75d34c8e2da2de5535633af811",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:00:47.608Z",
+      "expiresAt": "2026-12-27T10:00:47.608Z"
+    },
+    "1df50b40-a967-45b3-9883-8290c1955578": {
+      "userId": "d3609d29-4778-465f-a62e-9d9485ac1e4b",
+      "refreshToken": "0e2242606cadaf082d09f74b8a214e37af4a3076914cabc12792a07c4b7aa297",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:00:47.736Z",
+      "expiresAt": "2026-12-27T10:00:47.736Z"
+    },
+    "c721f80b-0489-48a6-a713-23206892ca50": {
+      "userId": "ac2cc37c-f751-48b0-9504-1fccf30e2367",
+      "refreshToken": "3798d990cf065bf406a50a5b327ccb11c7a8c43f15785009ecc0564fe43fc3a6",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:37:32.210Z",
+      "expiresAt": "2026-12-27T10:37:32.210Z"
+    },
+    "3976876d-58c9-4571-a703-4eb582a45074": {
+      "userId": "93ada747-a056-4daa-89de-54f812f095c9",
+      "refreshToken": "12d80a2b6e5beb41dc4cd74daab2278ac2199d33d872bf6d37ed9a5516aae6f7",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:38:07.117Z",
+      "expiresAt": "2026-12-27T10:38:07.117Z"
+    },
+    "738d0e3f-8ddb-4b31-9359-8c26cbd9322a": {
+      "userId": "d8be855a-e83f-4628-af79-88d147990789",
+      "refreshToken": "5465adfbeeb9381f30b9a9e54366698247c431671a07fba005b51c3b4c1c1002",
+      "provider": "email",
+      "createdAt": "2026-11-27T11:12:03.659Z",
+      "expiresAt": "2026-12-27T11:12:03.659Z"
+    },
+    "aec630e3-2ac0-4dc2-ab5c-d35d7fdf9e6a": {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "refreshToken": "8b3a07ade482141d4e240b1e17be810da59823c0813277ecb73ddb0b40e3948f",
+      "provider": "email",
+      "createdAt": "2026-11-28T08:58:31.270Z",
+      "expiresAt": "2026-12-28T08:58:31.270Z"
+    },
+    "5279176b-1671-464f-9020-0670a4b94a8d": {
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "refreshToken": "35925abd27355eaed3b941c5bf5a51efc3b046d64ccb290dc82124e5a91d5b97",
+      "provider": "email",
+      "createdAt": "2026-11-28T08:58:31.395Z",
+      "expiresAt": "2026-12-28T08:58:31.395Z"
+    },
+    "5e2e93c4-cb08-4808-affd-11d735208eff": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "refreshToken": "44c9106c786aa40b9cb9a69b7b837ada4ed527391f8243ec2b449263d1b6729e",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:01.061Z",
+      "expiresAt": "2026-12-30T14:20:01.061Z"
+    },
+    "f39de121-e087-46ac-b69d-4e60fb2042f0": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "refreshToken": "9bc8e3c5ce3f104176178bfe442ee6e3d2adc5190d77169a0f9961d0faec5ff9",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:16.255Z",
+      "expiresAt": "2026-12-30T14:20:16.255Z"
+    },
+    "33b88053-0fb7-42f6-a671-5f278d4e3428": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "refreshToken": "a49d70470a0ea049f64441a8f0d201fb5198cf92bb4f5f1a7e5ff3ac7789eed8",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:37.047Z",
+      "expiresAt": "2026-12-30T14:20:37.047Z"
+    },
+    "84431693-2c2f-4673-9c8d-e123608cc0d0": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "refreshToken": "d3e1abd1be2714c68bd95d4d99ad913d9b15639b17c1feb127e2639cc149ebb2",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:54.563Z",
+      "expiresAt": "2026-12-30T14:20:54.563Z"
+    },
+    "7a325927-4d60-4d11-990e-03c1c8aaff17": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "refreshToken": "b18e959c1c3e6e64787402bfc11f77d006ba7374b45fe63802fe0c75d45249f1",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:21:33.836Z",
+      "expiresAt": "2026-12-30T14:21:33.836Z"
+    },
+    "fac10b42-77d4-4979-a267-6903385c1757": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "refreshToken": "6eb7800e3dd843dc0afcdbb15db6d6f41e4fe2037c90b12c6d85f224a571c010",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:21:56.617Z",
+      "expiresAt": "2026-12-30T14:21:56.617Z"
+    },
+    "cb9ad317-58cb-49e9-a659-ed5c7c80e6fb": {
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "refreshToken": "102cd3c8eebd54aa1f813b824c2d71ac568f1746b897983b7a1611fdf5004e6b",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:22:52.088Z",
+      "expiresAt": "2026-12-30T14:22:52.088Z"
+    }
+  },
+  "refreshTokens": {
+    "b5f32887b90edd37c78efd8274b1876a6dcbf23d0b4f6a8fbe8de368316d01ee": {
+      "token": "b5f32887b90edd37c78efd8274b1876a6dcbf23d0b4f6a8fbe8de368316d01ee",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:08:47.166Z",
+      "lastUsedAt": "2026-11-22T12:08:47.166Z",
+      "expiresAt": "2027-11-22T12:08:47.166Z"
+    },
+    "f307d3cf6752300b8fc572ba7ba692ecb1a0871c94570a349c6f969543ee83bb": {
+      "token": "f307d3cf6752300b8fc572ba7ba692ecb1a0871c94570a349c6f969543ee83bb",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:39:40.465Z",
+      "lastUsedAt": "2026-11-22T12:39:40.465Z",
+      "expiresAt": "2027-11-22T12:39:40.465Z"
+    },
+    "3820e10c412033a3bf5b147156995326a5a50539b4520e22a8a0c3d3fe630917": {
+      "token": "3820e10c412033a3bf5b147156995326a5a50539b4520e22a8a0c3d3fe630917",
+      "userId": "f3b9e576-3e45-4dae-826c-3a514827293c",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:48:20.265Z",
+      "lastUsedAt": "2026-11-22T12:48:20.265Z",
+      "expiresAt": "2027-11-22T12:48:20.265Z"
+    },
+    "b95321800ca1b60e22c2bbf16d7dd47e8d30171894e1177b0f01f81a84cc7cd6": {
+      "token": "b95321800ca1b60e22c2bbf16d7dd47e8d30171894e1177b0f01f81a84cc7cd6",
+      "userId": "bd311e29-1bad-49e9-a2a4-8a95700858a2",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:48:22.628Z",
+      "lastUsedAt": "2026-11-22T12:48:22.628Z",
+      "expiresAt": "2027-11-22T12:48:22.628Z"
+    },
+    "8bdc97a20becd86178c88b9dd2047ccea27bd7022c31ff86c70fe7f87f2e76ec": {
+      "token": "8bdc97a20becd86178c88b9dd2047ccea27bd7022c31ff86c70fe7f87f2e76ec",
+      "userId": "03a47885-0f4a-4247-a03e-784523a3135d",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:48:47.070Z",
+      "lastUsedAt": "2026-11-22T12:48:47.070Z",
+      "expiresAt": "2027-11-22T12:48:47.070Z"
+    },
+    "e76f6101e1b24ae228cc8d5f8afc05a2f4d0577e86d60f3d7a57bed4726f480d": {
+      "token": "e76f6101e1b24ae228cc8d5f8afc05a2f4d0577e86d60f3d7a57bed4726f480d",
+      "userId": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:49:47.861Z",
+      "lastUsedAt": "2026-11-22T12:49:47.861Z",
+      "expiresAt": "2027-11-22T12:49:47.861Z"
+    },
+    "d255b19339e4f7d7a319bbd8027b38709e3322c436282bf92b5ac2d349186f3e": {
+      "token": "d255b19339e4f7d7a319bbd8027b38709e3322c436282bf92b5ac2d349186f3e",
+      "userId": "d9f9a892-e014-4d45-9569-3bf074dee4ae",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:49:53.104Z",
+      "lastUsedAt": "2026-11-22T12:49:53.104Z",
+      "expiresAt": "2027-11-22T12:49:53.104Z"
+    },
+    "42ee900fe052c6671ff03a91646eaa7f95a73b151e9357bec1da2e34fc38dbc1": {
+      "token": "42ee900fe052c6671ff03a91646eaa7f95a73b151e9357bec1da2e34fc38dbc1",
+      "userId": "b91d7430-6bbc-42a5-bea7-f1e12c470105",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:52:42.220Z",
+      "lastUsedAt": "2026-11-22T12:52:42.220Z",
+      "expiresAt": "2027-11-22T12:52:42.220Z"
+    },
+    "17c99ca35d76061d88deae4cbf5cfa0199d4c4f2d81a82773287c244ced6e809": {
+      "token": "17c99ca35d76061d88deae4cbf5cfa0199d4c4f2d81a82773287c244ced6e809",
+      "userId": "a07c82f3-b6da-4df0-87fe-0842a407a05e",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:53:58.183Z",
+      "lastUsedAt": "2026-11-22T12:53:58.183Z",
+      "expiresAt": "2027-11-22T12:53:58.183Z"
+    },
+    "5e8b5c8b13e60858fe7b8e663acb27d4fb7b3086cf1143e7350e23e10a65932f": {
+      "token": "5e8b5c8b13e60858fe7b8e663acb27d4fb7b3086cf1143e7350e23e10a65932f",
+      "userId": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:54:28.191Z",
+      "lastUsedAt": "2026-11-22T12:54:28.191Z",
+      "expiresAt": "2027-11-22T12:54:28.191Z"
+    },
+    "39e06458771f87a55e3eafeed96f7a341274531af535c8958fb4026c10963f95": {
+      "token": "39e06458771f87a55e3eafeed96f7a341274531af535c8958fb4026c10963f95",
+      "userId": "2fb31bc1-6e5c-46c4-a4c6-eefbf6da697e",
+      "provider": "email",
+      "createdAt": "2026-11-22T12:54:37.279Z",
+      "lastUsedAt": "2026-11-22T12:54:37.279Z",
+      "expiresAt": "2027-11-22T12:54:37.279Z"
+    },
+    "5bcbe889c0133f99e8d1a5562191b80a7ade084cb8ef3e1cc40f785627f16960": {
+      "token": "5bcbe889c0133f99e8d1a5562191b80a7ade084cb8ef3e1cc40f785627f16960",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-23T11:56:50.311Z",
+      "lastUsedAt": "2026-11-23T11:56:50.311Z",
+      "expiresAt": "2027-11-23T11:56:50.311Z"
+    },
+    "0ba25df1c519faa6a7c832b2863192cca06f1918dc8eb313e6879cc5d832ebf5": {
+      "token": "0ba25df1c519faa6a7c832b2863192cca06f1918dc8eb313e6879cc5d832ebf5",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-23T12:11:27.156Z",
+      "lastUsedAt": "2026-11-23T12:11:27.156Z",
+      "expiresAt": "2027-11-23T12:11:27.156Z"
+    },
+    "5f9e4e1389ed3effc6d6323c838282fa0f8bcd043d6c2bcb453398b254068cd0": {
+      "token": "5f9e4e1389ed3effc6d6323c838282fa0f8bcd043d6c2bcb453398b254068cd0",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T11:18:58.139Z",
+      "lastUsedAt": "2026-11-24T11:18:58.139Z",
+      "expiresAt": "2027-11-24T11:18:58.139Z"
+    },
+    "aed482b44661fdaf8df8101ba76f44e1aa54f8a2323bc01ae8d64443ddd06a9a": {
+      "token": "aed482b44661fdaf8df8101ba76f44e1aa54f8a2323bc01ae8d64443ddd06a9a",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T11:19:13.179Z",
+      "lastUsedAt": "2026-11-24T11:19:13.179Z",
+      "expiresAt": "2027-11-24T11:19:13.179Z"
+    },
+    "da801931e909742bd033862542f869547534eac3f04788886bcfbc2832b6a0bd": {
+      "token": "da801931e909742bd033862542f869547534eac3f04788886bcfbc2832b6a0bd",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T11:33:18.401Z",
+      "lastUsedAt": "2026-11-24T11:33:18.401Z",
+      "expiresAt": "2027-11-24T11:33:18.401Z"
+    },
+    "0561db7ce1a77a0b8f887f3aa702dd2e7f790312232202d4d2a2266293b8bfbf": {
+      "token": "0561db7ce1a77a0b8f887f3aa702dd2e7f790312232202d4d2a2266293b8bfbf",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:11:21.307Z",
+      "lastUsedAt": "2026-11-24T12:11:21.307Z",
+      "expiresAt": "2027-11-24T12:11:21.307Z"
+    },
+    "5e404401ff4284e6b784ad7783350c4056d84ce93c3feb27b4db2ac70f2d628f": {
+      "token": "5e404401ff4284e6b784ad7783350c4056d84ce93c3feb27b4db2ac70f2d628f",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:18:48.641Z",
+      "lastUsedAt": "2026-11-24T12:18:48.641Z",
+      "expiresAt": "2027-11-24T12:18:48.641Z"
+    },
+    "0a72b7547255b6666b86dab358869e784d368b46a4bd9711632be6045cd626d5": {
+      "token": "0a72b7547255b6666b86dab358869e784d368b46a4bd9711632be6045cd626d5",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:18:58.053Z",
+      "lastUsedAt": "2026-11-24T12:18:58.053Z",
+      "expiresAt": "2027-11-24T12:18:58.053Z"
+    },
+    "bbad30e558cf70942d34565a5a1c8c2b52e88f32ccfe2400642beecee19f1a35": {
+      "token": "bbad30e558cf70942d34565a5a1c8c2b52e88f32ccfe2400642beecee19f1a35",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:24:51.070Z",
+      "lastUsedAt": "2026-11-24T12:24:51.070Z",
+      "expiresAt": "2027-11-24T12:24:51.070Z"
+    },
+    "f92335d71c55b447f0b630d7aabaeab694a47e2d468e828b152f86355e50ac2e": {
+      "token": "f92335d71c55b447f0b630d7aabaeab694a47e2d468e828b152f86355e50ac2e",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:32:59.523Z",
+      "lastUsedAt": "2026-11-24T12:32:59.523Z",
+      "expiresAt": "2027-11-24T12:32:59.523Z"
+    },
+    "9f39bcc14850ce64340b1a3887b380a70bc6af6fb68eaebfe8a123ab10474106": {
+      "token": "9f39bcc14850ce64340b1a3887b380a70bc6af6fb68eaebfe8a123ab10474106",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:32:59.664Z",
+      "lastUsedAt": "2026-11-24T12:32:59.664Z",
+      "expiresAt": "2027-11-24T12:32:59.664Z"
+    },
+    "648754ca8465ee01525ea3555611e1514cc767da10bb7ece577b7d301008cd69": {
+      "token": "648754ca8465ee01525ea3555611e1514cc767da10bb7ece577b7d301008cd69",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:41:42.814Z",
+      "lastUsedAt": "2026-11-24T12:41:42.814Z",
+      "expiresAt": "2027-11-24T12:41:42.814Z"
+    },
+    "bc3eeea518c85fab9096ddb4e8e2dd401724c829c43ea82efe0f796606b0642a": {
+      "token": "bc3eeea518c85fab9096ddb4e8e2dd401724c829c43ea82efe0f796606b0642a",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:42:00.542Z",
+      "lastUsedAt": "2026-11-24T12:42:00.542Z",
+      "expiresAt": "2027-11-24T12:42:00.542Z"
+    },
+    "3685dc312ec27f3063240967f20d8a0cef14792bc536cb5c883eebd272620859": {
+      "token": "3685dc312ec27f3063240967f20d8a0cef14792bc536cb5c883eebd272620859",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:42:00.690Z",
+      "lastUsedAt": "2026-11-24T12:42:00.690Z",
+      "expiresAt": "2027-11-24T12:42:00.690Z"
+    },
+    "7cda7d1d104bad7c6360aadcf59111dd52d5cb56c1c988937f2ab220506d065c": {
+      "token": "7cda7d1d104bad7c6360aadcf59111dd52d5cb56c1c988937f2ab220506d065c",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-24T12:42:07.285Z",
+      "lastUsedAt": "2026-11-24T12:42:07.285Z",
+      "expiresAt": "2027-11-24T12:42:07.285Z"
+    },
+    "4011f46ea2a47bbc35319226f7de1072880dff75d34c8e2da2de5535633af811": {
+      "token": "4011f46ea2a47bbc35319226f7de1072880dff75d34c8e2da2de5535633af811",
+      "userId": "d9417054-fa4e-47cc-8506-50f5067dd03e",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:00:47.608Z",
+      "lastUsedAt": "2026-11-27T10:00:47.608Z",
+      "expiresAt": "2027-11-27T10:00:47.608Z"
+    },
+    "0e2242606cadaf082d09f74b8a214e37af4a3076914cabc12792a07c4b7aa297": {
+      "token": "0e2242606cadaf082d09f74b8a214e37af4a3076914cabc12792a07c4b7aa297",
+      "userId": "d3609d29-4778-465f-a62e-9d9485ac1e4b",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:00:47.736Z",
+      "lastUsedAt": "2026-11-27T10:00:47.736Z",
+      "expiresAt": "2027-11-27T10:00:47.736Z"
+    },
+    "3798d990cf065bf406a50a5b327ccb11c7a8c43f15785009ecc0564fe43fc3a6": {
+      "token": "3798d990cf065bf406a50a5b327ccb11c7a8c43f15785009ecc0564fe43fc3a6",
+      "userId": "ac2cc37c-f751-48b0-9504-1fccf30e2367",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:37:32.210Z",
+      "lastUsedAt": "2026-11-27T10:37:32.210Z",
+      "expiresAt": "2027-11-27T10:37:32.210Z"
+    },
+    "12d80a2b6e5beb41dc4cd74daab2278ac2199d33d872bf6d37ed9a5516aae6f7": {
+      "token": "12d80a2b6e5beb41dc4cd74daab2278ac2199d33d872bf6d37ed9a5516aae6f7",
+      "userId": "93ada747-a056-4daa-89de-54f812f095c9",
+      "provider": "email",
+      "createdAt": "2026-11-27T10:38:07.117Z",
+      "lastUsedAt": "2026-11-27T10:38:07.117Z",
+      "expiresAt": "2027-11-27T10:38:07.117Z"
+    },
+    "5465adfbeeb9381f30b9a9e54366698247c431671a07fba005b51c3b4c1c1002": {
+      "token": "5465adfbeeb9381f30b9a9e54366698247c431671a07fba005b51c3b4c1c1002",
+      "userId": "d8be855a-e83f-4628-af79-88d147990789",
+      "provider": "email",
+      "createdAt": "2026-11-27T11:12:03.659Z",
+      "lastUsedAt": "2026-11-27T11:12:03.659Z",
+      "expiresAt": "2027-11-27T11:12:03.659Z"
+    },
+    "8b3a07ade482141d4e240b1e17be810da59823c0813277ecb73ddb0b40e3948f": {
+      "token": "8b3a07ade482141d4e240b1e17be810da59823c0813277ecb73ddb0b40e3948f",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "provider": "email",
+      "createdAt": "2026-11-28T08:58:31.270Z",
+      "lastUsedAt": "2026-11-28T08:58:31.270Z",
+      "expiresAt": "2027-11-28T08:58:31.270Z"
+    },
+    "35925abd27355eaed3b941c5bf5a51efc3b046d64ccb290dc82124e5a91d5b97": {
+      "token": "35925abd27355eaed3b941c5bf5a51efc3b046d64ccb290dc82124e5a91d5b97",
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "provider": "email",
+      "createdAt": "2026-11-28T08:58:31.395Z",
+      "lastUsedAt": "2026-11-28T08:58:31.395Z",
+      "expiresAt": "2027-11-28T08:58:31.395Z"
+    },
+    "44c9106c786aa40b9cb9a69b7b837ada4ed527391f8243ec2b449263d1b6729e": {
+      "token": "44c9106c786aa40b9cb9a69b7b837ada4ed527391f8243ec2b449263d1b6729e",
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:01.061Z",
+      "lastUsedAt": "2026-11-30T14:20:01.061Z",
+      "expiresAt": "2027-11-30T14:20:01.061Z"
+    },
+    "9bc8e3c5ce3f104176178bfe442ee6e3d2adc5190d77169a0f9961d0faec5ff9": {
+      "token": "9bc8e3c5ce3f104176178bfe442ee6e3d2adc5190d77169a0f9961d0faec5ff9",
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:16.255Z",
+      "lastUsedAt": "2026-11-30T14:20:16.255Z",
+      "expiresAt": "2027-11-30T14:20:16.255Z"
+    },
+    "a49d70470a0ea049f64441a8f0d201fb5198cf92bb4f5f1a7e5ff3ac7789eed8": {
+      "token": "a49d70470a0ea049f64441a8f0d201fb5198cf92bb4f5f1a7e5ff3ac7789eed8",
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:37.047Z",
+      "lastUsedAt": "2026-11-30T14:20:37.047Z",
+      "expiresAt": "2027-11-30T14:20:37.047Z"
+    },
+    "d3e1abd1be2714c68bd95d4d99ad913d9b15639b17c1feb127e2639cc149ebb2": {
+      "token": "d3e1abd1be2714c68bd95d4d99ad913d9b15639b17c1feb127e2639cc149ebb2",
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:20:54.563Z",
+      "lastUsedAt": "2026-11-30T14:20:54.563Z",
+      "expiresAt": "2027-11-30T14:20:54.563Z"
+    },
+    "b18e959c1c3e6e64787402bfc11f77d006ba7374b45fe63802fe0c75d45249f1": {
+      "token": "b18e959c1c3e6e64787402bfc11f77d006ba7374b45fe63802fe0c75d45249f1",
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:21:33.836Z",
+      "lastUsedAt": "2026-11-30T14:21:33.836Z",
+      "expiresAt": "2027-11-30T14:21:33.836Z"
+    },
+    "6eb7800e3dd843dc0afcdbb15db6d6f41e4fe2037c90b12c6d85f224a571c010": {
+      "token": "6eb7800e3dd843dc0afcdbb15db6d6f41e4fe2037c90b12c6d85f224a571c010",
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:21:56.617Z",
+      "lastUsedAt": "2026-11-30T14:21:56.617Z",
+      "expiresAt": "2027-11-30T14:21:56.617Z"
+    },
+    "102cd3c8eebd54aa1f813b824c2d71ac568f1746b897983b7a1611fdf5004e6b": {
+      "token": "102cd3c8eebd54aa1f813b824c2d71ac568f1746b897983b7a1611fdf5004e6b",
+      "userId": "33333333-3333-4333-8333-333333333333",
+      "provider": "email",
+      "createdAt": "2026-11-30T14:22:52.088Z",
+      "lastUsedAt": "2026-11-30T14:22:52.088Z",
+      "expiresAt": "2027-11-30T14:22:52.088Z"
+    }
+  },
+  "marketListings": []
+}

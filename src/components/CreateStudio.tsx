@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Aperture,
   Camera,
@@ -22,38 +22,19 @@ import {
 } from 'lucide-react';
 import { apiFetch, authFetch, parseResponseErrorBody } from '../lib/api';
 import type {
-  BeautyFilterId,
   DraftVideoPayload,
-  FaceEffectConfig,
   PersonalAudioTrack,
   SoundTrack,
   StudioCollabContext,
   UserProfile,
 } from '../types/jivlaw';
 import { useI18n } from '../i18n';
-import {
-  CAMERA_BEAUTY_PRESETS,
-  DEFAULT_FACE_EFFECTS,
-  FACE_TRACKING_STYLES,
-  encodeFilterPreset,
-  findBeautyFilter,
-  getBeautyFilterCss,
-  getBeautyOverlayTintCss,
-  hasActiveFaceEffects,
-} from '../data/creativeStudio';
-import {
-  LightweightFaceTracker,
-  drawBeautyOverlayTintOnCanvas,
-  drawBeautyPresetOnCanvas,
-  drawFaceEffectsOnCanvas,
-  preloadFaceLandmarker,
-} from '../utils/faceDetector';
-import { BeautyPresetThumbnail } from './BeautyPresetThumbnail';
+import { DEFAULT_FACE_EFFECTS } from '../data/creativeStudio';
 import {
   enterImmersiveFullscreen,
   getBestRecorderOptions,
-  useStudioCamera,
 } from '../utils/camera';
+import CameraBaru, { type CameraBaruFacing } from './CameraBaru';
 import {
   SUPPORTED_PERSONAL_AUDIO_ACCEPT,
   deletePersonalAudioTrack,
@@ -78,28 +59,6 @@ interface CreateStudioProps {
 
 const DURATIONS = [15, 30, 60, 300] as const;
 
-const STUDIO_EFFECTS = [
-  { id: 'none', label: 'Tanpa Efek', overlayClass: '' },
-  {
-    id: 'aurora-halo',
-    label: 'Aurora Halo',
-    overlayClass:
-      'bg-[radial-gradient(circle_at_20%_15%,rgba(34,211,238,0.22),transparent_48%),radial-gradient(circle_at_82%_85%,rgba(244,114,182,0.22),transparent_50%)]',
-  },
-  {
-    id: 'starlight',
-    label: 'Starlight',
-    overlayClass:
-      'bg-[radial-gradient(circle_at_50%_20%,rgba(168,85,247,0.20),transparent_55%),linear-gradient(180deg,rgba(56,189,248,0.08)_0%,transparent_45%,rgba(244,114,182,0.14)_100%)]',
-  },
-  {
-    id: 'prism-edge',
-    label: 'Prism Edge',
-    overlayClass:
-      'ring-1 ring-inset ring-cyan-300/35 bg-[linear-gradient(135deg,rgba(34,211,238,0.14)_0%,transparent_35%,transparent_65%,rgba(168,85,247,0.18)_100%)]',
-  },
-] as const;
-
 export const CreateStudio: React.FC<CreateStudioProps> = ({
   sounds,
   initialSound = null,
@@ -112,19 +71,13 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   onOpenLive,
   onCancel,
 }) => {
-  const { t, fmt, translateFilterLabel, translateError } = useI18n();
+  const { t, fmt, translateError } = useI18n();
   const [studioTab, setStudioTab] = useState<'story' | 'foto' | 'camera'>('camera');
   const [durationLimit, setDurationLimit] = useState<number>(15);
   const [timerDelay, setTimerDelay] = useState<0 | 3 | 10 | 15>(0);
   const [countdown, setCountdown] = useState<number>(0);
 
-  const [beautyFilterId, setBeautyFilterId] = useState<BeautyFilterId>('none');
-  const [beautyIntensity, setBeautyIntensity] = useState<number>(75);
-  const [faceEffects, setFaceEffects] = useState<FaceEffectConfig>(DEFAULT_FACE_EFFECTS);
-  const [effectPreset, setEffectPreset] = useState<(typeof STUDIO_EFFECTS)[number]['id']>('none');
-
-  const [activeTray, setActiveTray] = useState<'none' | 'beauty' | 'effect' | 'subtitle'>('beauty');
-  const [showArDetails, setShowArDetails] = useState(false);
+  const [activeTray, setActiveTray] = useState<'none' | 'subtitle'>('none');
   const [subtitleText, setSubtitleText] = useState('');
   const [selectedSound, setSelectedSound] = useState<SoundTrack | null>(initialSound);
   const [selectedPersonalAudio, setSelectedPersonalAudio] = useState<PersonalAudioTrack | null>(null);
@@ -142,7 +95,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const [recordedDurationSec, setRecordedDurationSec] = useState<number>(0);
   const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
-  const [bakedOnRecord, setBakedOnRecord] = useState(false);
   const [capturedPhotoUrl, setCapturedPhotoUrl] = useState<string | null>(null);
   const [photoFlashPulse, setPhotoFlashPulse] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -150,8 +102,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const [showUploadMenu, setShowUploadMenu] = useState(false);
   const [collabBusy, setCollabBusy] = useState(false);
   const [collabStatus, setCollabStatus] = useState<string | null>(null);
-  const [stageSize, setStageSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
-  const [recordedSize, setRecordedSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const recordedVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -169,12 +119,9 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const videoFrameCbIdRef = useRef<number | null>(null);
   const canvasStreamRef = useRef<MediaStream | null>(null);
   const lastElapsedSecRef = useRef<number>(-1);
-  const bakedOnRecordRef = useRef<boolean>(false);
   const attemptedFullscreenRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const multiFileInputRef = useRef<HTMLInputElement | null>(null);
-  const faceOverlayCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const faceTrackerRef = useRef<LightweightFaceTracker | null>(null);
 
   const cleanupRecordingPipeline = useCallback(() => {
     if (canvasRafRef.current !== null) {
@@ -202,7 +149,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
 
   const handleBeforeCameraStop = useCallback(() => {
     cleanupRecordingPipeline();
-    faceTrackerRef.current?.reset();
     if (duetVideoRef.current) {
       try {
         duetVideoRef.current.pause();
@@ -219,108 +165,118 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     }
   }, [cleanupRecordingPipeline]);
 
-  const isStudioCameraEnabled = Boolean(!recordedUrl && !capturedPhotoUrl);
+  const [facingMode, setFacingMode] = useState<CameraBaruFacing>('user');
+  const [permissionState, setPermissionState] = useState<'requesting' | 'granted' | 'denied'>('requesting');
+  const [rawCameraError, setRawCameraError] = useState<string | null>(null);
+  const [isStreamPlaying, setIsStreamPlaying] = useState(false);
+  const [torchSupported, setTorchSupported] = useState(false);
+  const [torchEnabled, setTorchEnabled] = useState(false);
+  const [cameraRetryKey, setCameraRetryKey] = useState(0);
 
-  const {
-    facingMode,
-    actualFacingMode,
-    flipCamera,
-    permissionState,
-    permissionError: rawCameraError,
-    isStreamPlaying,
-    isSwitchingCamera,
-    torchSupported,
-    torchEnabled,
-    toggleTorch,
-    resolution,
-    videoRef: videoPreviewRef,
-    streamRef,
-    streamFpsRef,
-    initCamera,
-    stopCamera,
-    attachStreamToVideo,
-    updateAutoFraming,
-    handleVideoLoadedMetadata,
-    markStreamPlaying,
-  } = useStudioCamera({
-    enabled: isStudioCameraEnabled,
-    micMuted: false,
-    fallbackError: t.create.cameraPermDefaultError,
-    onBeforeStopStream: handleBeforeCameraStop,
-  });
+  const videoPreviewRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const micStreamRef = useRef<MediaStream | null>(null);
+  const streamFpsRef = useRef<number>(30);
+  const actualFacingMode: CameraBaruFacing = facingMode;
+
+  const stopMicStream = useCallback(() => {
+    if (micStreamRef.current) {
+      micStreamRef.current.getTracks().forEach((tr) => tr.stop());
+      micStreamRef.current = null;
+    }
+  }, []);
+
+  const stopCamera = useCallback(() => {
+    handleBeforeCameraStop();
+    stopMicStream();
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((tr) => tr.stop());
+      streamRef.current = null;
+    }
+    setTorchEnabled(false);
+    setTorchSupported(false);
+  }, [handleBeforeCameraStop, stopMicStream]);
+
+  const handleCameraStreamChange = useCallback((st: MediaStream | null) => {
+    streamRef.current = st;
+    if (st) {
+      const tr = st.getVideoTracks()[0];
+      const settings = tr?.getSettings?.();
+      if (settings?.frameRate && Number.isFinite(settings.frameRate)) {
+        streamFpsRef.current = settings.frameRate;
+      }
+      const caps = tr?.getCapabilities?.() as
+        | (MediaTrackCapabilities & { torch?: boolean })
+        | undefined;
+      setTorchSupported(Boolean(caps?.torch));
+      setTorchEnabled(false);
+      setRawCameraError(null);
+      setPermissionState('granted');
+      setIsStreamPlaying(true);
+    } else {
+      setTorchSupported(false);
+      setTorchEnabled(false);
+    }
+  }, []);
+
+  const handleCameraError = useCallback(
+    (err: unknown) => {
+      setPermissionState('denied');
+      setIsStreamPlaying(false);
+      const msg = err instanceof Error && err.message ? err.message : t.create.cameraPermDefaultError;
+      setRawCameraError(msg);
+    },
+    [t.create.cameraPermDefaultError]
+  );
+
+  const initCamera = useCallback((nextFacing?: CameraBaruFacing) => {
+    if (nextFacing) setFacingMode(nextFacing);
+    setRawCameraError(null);
+    setPermissionState('requesting');
+    setIsStreamPlaying(false);
+    setCameraRetryKey((k) => k + 1);
+  }, []);
+
+  const toggleTorch = useCallback(async (): Promise<boolean> => {
+    const tr = streamRef.current?.getVideoTracks()[0];
+    if (!tr) return false;
+    const caps = tr.getCapabilities?.() as
+      | (MediaTrackCapabilities & { torch?: boolean })
+      | undefined;
+    if (!caps?.torch) return false;
+    const next = !torchEnabled;
+    try {
+      await tr.applyConstraints({
+        advanced: [{ torch: next } as unknown as MediaTrackConstraintSet],
+      });
+      setTorchEnabled(next);
+      return true;
+    } catch {
+      return false;
+    }
+  }, [torchEnabled]);
+
+  const markStreamPlaying = useCallback(() => {
+    setIsStreamPlaying(true);
+  }, []);
 
   const permissionError = rawCameraError ? translateError(rawCameraError) : null;
 
-  const computeCoverFrameStyle = useCallback(
-    (vw: number, vh: number): React.CSSProperties => {
-      if (!vw || !vh || !stageSize.width || !stageSize.height) {
-        return { width: '100%', height: '100%' };
-      }
-      const scale = Math.max(stageSize.width / vw, stageSize.height / vh);
-      return {
-        width: `${Math.max(stageSize.width, Math.round(vw * scale))}px`,
-        height: `${Math.max(stageSize.height, Math.round(vh * scale))}px`,
-        flexShrink: 0,
-      };
-    },
-    [stageSize.width, stageSize.height]
-  );
-
-  const liveFrameStyle = useMemo(
-    () => computeCoverFrameStyle(resolution.width, resolution.height),
-    [computeCoverFrameStyle, resolution.width, resolution.height]
-  );
-
-  const recordedFrameStyle = useMemo(
-    () =>
-      computeCoverFrameStyle(
-        recordedSize.width || resolution.width,
-        recordedSize.height || resolution.height
-      ),
-    [computeCoverFrameStyle, recordedSize.width, recordedSize.height, resolution.width, resolution.height]
-  );
+  // Fullscreen natural 100% x 100dvh container
+  const recordedFrameStyle: React.CSSProperties = { width: '100%', height: '100dvh' };
 
   const handleFlipCamera = useCallback(() => {
-    if (isRecording || countdown > 0 || isSwitchingCamera) return;
-    flipCamera();
-  }, [isRecording, countdown, isSwitchingCamera, flipCamera]);
+    if (isRecording || countdown > 0) return;
+    setFacingMode((x) => (x === 'user' ? 'environment' : 'user'));
+  }, [isRecording, countdown]);
 
   useEffect(() => {
-    const stageEl = stageRef.current;
-    const syncStage = () => {
-      const rect = stageEl?.getBoundingClientRect();
-      const nextW = rect && rect.width > 0 ? Math.round(rect.width) : window.innerWidth;
-      const nextH = rect && rect.height > 0 ? Math.round(rect.height) : window.innerHeight;
-      if (nextW > 0 && nextH > 0) {
-        setStageSize((prev) =>
-          prev.width === nextW && prev.height === nextH ? prev : { width: nextW, height: nextH }
-        );
-      }
-    };
-    syncStage();
-    let obs: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && stageEl) {
-      obs = new ResizeObserver(syncStage);
-      obs.observe(stageEl);
-    }
-    const onResize = () => {
-      syncStage();
-      updateAutoFraming();
-    };
-    window.addEventListener('resize', onResize);
     return () => {
-      obs?.disconnect();
-      window.removeEventListener('resize', onResize);
       if (timerIntervalRef.current) window.clearInterval(timerIntervalRef.current);
       if (countdownIntervalRef.current) window.clearInterval(countdownIntervalRef.current);
+      stopMicStream();
     };
-  }, [updateAutoFraming]);
-
-  useEffect(() => {
-    if (permissionState === 'granted' && isStudioCameraEnabled && videoPreviewRef.current) {
-      attachStreamToVideo(videoPreviewRef.current);
-    }
-  }, [permissionState, isStudioCameraEnabled, collab?.mode, attachStreamToVideo, videoPreviewRef]);
+  }, [stopMicStream]);
 
   const ownerKey = currentUser?.id || 'guest';
 
@@ -448,8 +404,8 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     }
   };
 
-  const handleVideoMetadata = (e: React.SyntheticEvent<HTMLVideoElement>) => {
-    handleVideoLoadedMetadata(e);
+  const handleVideoMetadata = (_e: React.SyntheticEvent<HTMLVideoElement>) => {
+    markStreamPlaying();
   };
 
   const toggleFlash = async () => {
@@ -473,135 +429,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
       recorderRef.current.stop();
     }
   };
-
-  const beautyActive = hasActiveFaceEffects(faceEffects);
-  const beautyPresetActive = beautyFilterId !== 'none' && beautyIntensity > 0;
-  const anyBeautyRunning = beautyActive || beautyPresetActive;
-  const effectiveFilterPreset = encodeFilterPreset(beautyFilterId, beautyIntensity);
-  const combinedFilterCss = getBeautyFilterCss(effectiveFilterPreset);
-  const beautyOverlayTint = getBeautyOverlayTintCss(effectiveFilterPreset);
-  const activeBeautyDef = findBeautyFilter(beautyFilterId);
-
-  const handleResetToOriginal = () => {
-    setBeautyFilterId('none');
-    setFaceEffects(DEFAULT_FACE_EFFECTS);
-    setShowArDetails(false);
-  };
-
-  useEffect(() => {
-    if (!anyBeautyRunning || permissionState !== 'granted' || !isStreamPlaying || recordedUrl || capturedPhotoUrl) return;
-    const vid = videoPreviewRef.current;
-    if (!vid) return;
-    const timer = window.setTimeout(() => {
-      preloadFaceLandmarker();
-      if (!faceTrackerRef.current) {
-        faceTrackerRef.current = new LightweightFaceTracker();
-      }
-      if (videoPreviewRef.current && videoPreviewRef.current.readyState >= 2) {
-        faceTrackerRef.current.warmup(videoPreviewRef.current);
-      }
-    }, 150);
-    return () => window.clearTimeout(timer);
-  }, [anyBeautyRunning, permissionState, isStreamPlaying, recordedUrl, capturedPhotoUrl, videoPreviewRef]);
-
-  // Live MediaPipe 478-landmark face tracking & beauty overlay loop (0% CPU when Original is active)
-  useEffect(() => {
-    const canvas = faceOverlayCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    if (!anyBeautyRunning || permissionState !== 'granted' || capturedPhotoUrl || (recordedUrl && bakedOnRecord)) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      return;
-    }
-
-    const syncCanvasSize = () => {
-      const parent = canvas.parentElement || stageRef.current;
-      const rect = parent?.getBoundingClientRect() || canvas.getBoundingClientRect();
-      if (rect.width > 16 && rect.height > 16) {
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        const targetW = Math.max(320, Math.min(720, Math.round(rect.width * dpr)));
-        const targetH = Math.max(320, Math.round(targetW * (rect.height / rect.width)));
-        if (Math.abs(canvas.width - targetW) > 2 || Math.abs(canvas.height - targetH) > 2) {
-          canvas.width = targetW;
-          canvas.height = targetH;
-        }
-      }
-    };
-    syncCanvasSize();
-
-    let resizeObs: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && (canvas.parentElement || stageRef.current)) {
-      resizeObs = new ResizeObserver(() => syncCanvasSize());
-      resizeObs.observe(canvas.parentElement || stageRef.current!);
-    }
-
-    if (!faceTrackerRef.current) {
-      faceTrackerRef.current = new LightweightFaceTracker();
-    }
-    const tracker = faceTrackerRef.current;
-    let rafId = 0;
-    const started = performance.now();
-
-    const tick = (now: number) => {
-      rafId = window.requestAnimationFrame(tick);
-
-      const activeSource = recordedUrl ? recordedVideoRef.current : videoPreviewRef.current;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (activeSource && !activeSource.paused && activeSource.readyState >= 2 && activeSource.videoWidth > 0) {
-        const isMirrored = !recordedUrl && actualFacingMode === 'user';
-        // Run MediaPipe Face Landmarker at up to 60Hz for zero-lag tracking across live & recorded frames
-        const box = tracker.detectFromSource(activeSource, isMirrored, 14, canvas.width, canvas.height);
-        const tSec = (now - started) / 1000;
-        const effectiveInt = beautyIntensity > 0 ? beautyIntensity : 75;
-        if (beautyPresetActive) {
-          drawBeautyPresetOnCanvas(
-            ctx,
-            canvas.width,
-            canvas.height,
-            box,
-            beautyFilterId,
-            effectiveInt,
-            tSec,
-            activeSource,
-            isMirrored
-          );
-        }
-        if (beautyActive) {
-          drawFaceEffectsOnCanvas(
-            ctx,
-            canvas.width,
-            canvas.height,
-            box,
-            faceEffects,
-            effectiveInt,
-            tSec,
-            activeSource,
-            isMirrored
-          );
-        }
-      }
-    };
-    rafId = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      resizeObs?.disconnect();
-    };
-  }, [
-    anyBeautyRunning,
-    beautyActive,
-    beautyPresetActive,
-    beautyFilterId,
-    faceEffects,
-    beautyIntensity,
-    actualFacingMode,
-    permissionState,
-    recordedUrl,
-    capturedPhotoUrl,
-    bakedOnRecord,
-    collab?.mode,
-  ]);
 
   const drawHalfCover = (
     ctx: CanvasRenderingContext2D,
@@ -648,43 +475,15 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     if (!ctx) return rawStream;
 
     const mirrorCam = actualFacingMode === 'user';
-    const filterCss = combinedFilterCss || 'none';
     const targetFps = streamFpsRef.current >= 50 ? 60 : 30;
     const minFrameMs = 1000 / targetFps;
     let lastDrawTs = 0;
-    const recStartMs = performance.now();
-    const duetTracker = anyBeautyRunning ? new LightweightFaceTracker() : null;
-    let duetFirstFrame = true;
-    bakedOnRecordRef.current = anyBeautyRunning;
 
     const renderDuet = () => {
       ctx.fillStyle = '#070b18';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      drawHalfCover(ctx, camEl, 0, 360, 1280, mirrorCam, filterCss);
-
-      if (anyBeautyRunning) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, 360, 1280);
-        ctx.clip();
-        if (beautyPresetActive) {
-          drawBeautyOverlayTintOnCanvas(ctx, 360, 1280, effectiveFilterPreset);
-        }
-        const box = duetTracker
-          ? duetTracker.detectFromSource(camEl, mirrorCam, duetFirstFrame ? 0 : 14, 360, 1280)
-          : null;
-        duetFirstFrame = false;
-        const tSec = (performance.now() - recStartMs) / 1000;
-        const effectiveInt = beautyIntensity > 0 ? beautyIntensity : 75;
-        if (beautyPresetActive) {
-          drawBeautyPresetOnCanvas(ctx, 360, 1280, box, beautyFilterId, effectiveInt, tSec, camEl, mirrorCam);
-        }
-        if (beautyActive) {
-          drawFaceEffectsOnCanvas(ctx, 360, 1280, box, faceEffects, effectiveInt, tSec, camEl, mirrorCam);
-        }
-        ctx.restore();
-      }
+      drawHalfCover(ctx, camEl, 0, 360, 1280, mirrorCam, 'none');
 
       drawHalfCover(ctx, duetEl, 360, 360, 1280, false, 'none');
 
@@ -757,116 +556,8 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
       return buildDuetRecordStream(rawStream);
     }
 
-    const videoEl = videoPreviewRef.current;
-    const needEffectBake = anyBeautyRunning;
-    // Pass native uncropped hardware stream directly unless live Beauty/AR overlays need canvas compositing
-    if (!videoEl || !needEffectBake || !videoEl.videoWidth || !videoEl.videoHeight) {
-      bakedOnRecordRef.current = false;
-      return rawStream;
-    }
-
-    const vw = videoEl.videoWidth;
-    const vh = videoEl.videoHeight;
-    const maxDim = 1280;
-    const downScale = Math.min(1, maxDim / Math.max(vw, vh));
-    const evenW = Math.max(2, Math.round((vw * downScale) / 2) * 2);
-    const evenH = Math.max(2, Math.round((vh * downScale) / 2) * 2);
-
-    bakedOnRecordRef.current = needEffectBake;
-    const canvas = document.createElement('canvas');
-    canvas.width = evenW;
-    canvas.height = evenH;
-    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
-    if (!ctx) {
-      bakedOnRecordRef.current = false;
-      return rawStream;
-    }
-
-    const mirror = actualFacingMode === 'user';
-    const filterCss = combinedFilterCss;
-    const targetFps = streamFpsRef.current >= 50 ? 60 : 30;
-    const minFrameMs = 1000 / targetFps;
-    let lastDrawTs = 0;
-    const recStartMs = performance.now();
-    const recTracker = needEffectBake ? new LightweightFaceTracker() : null;
-    let recFirstFrame = true;
-
-    const renderNativeFrame = () => {
-      ctx.save();
-      if (filterCss) {
-        ctx.filter = filterCss;
-      }
-      if (mirror) {
-        ctx.translate(canvas.width, 0);
-        ctx.scale(-1, 1);
-      }
-      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-      ctx.restore();
-
-      if (beautyPresetActive) {
-        drawBeautyOverlayTintOnCanvas(ctx, canvas.width, canvas.height, effectiveFilterPreset);
-      }
-
-      if (needEffectBake && recTracker) {
-        const box = recTracker.detectFromSource(videoEl, mirror, recFirstFrame ? 0 : 14, canvas.width, canvas.height);
-        recFirstFrame = false;
-        const tSec = (performance.now() - recStartMs) / 1000;
-        const effectiveInt = beautyIntensity > 0 ? beautyIntensity : 75;
-        if (beautyPresetActive) {
-          drawBeautyPresetOnCanvas(
-            ctx,
-            canvas.width,
-            canvas.height,
-            box,
-            beautyFilterId,
-            effectiveInt,
-            tSec,
-            videoEl,
-            mirror
-          );
-        }
-        if (beautyActive) {
-          drawFaceEffectsOnCanvas(
-            ctx,
-            canvas.width,
-            canvas.height,
-            box,
-            faceEffects,
-            effectiveInt,
-            tSec,
-            videoEl,
-            mirror
-          );
-        }
-      }
-    };
-
-    const vidWithFrameCb = videoEl as HTMLVideoElement & {
-      requestVideoFrameCallback?: (cb: () => void) => number;
-    };
-    if (typeof vidWithFrameCb.requestVideoFrameCallback === 'function') {
-      const onVideoFrame = () => {
-        renderNativeFrame();
-        videoFrameCbIdRef.current = vidWithFrameCb.requestVideoFrameCallback!(onVideoFrame);
-      };
-      renderNativeFrame();
-      videoFrameCbIdRef.current = vidWithFrameCb.requestVideoFrameCallback(onVideoFrame);
-    } else {
-      const drawFrame = (now: number) => {
-        if (now - lastDrawTs >= minFrameMs - 2) {
-          lastDrawTs = now;
-          renderNativeFrame();
-        }
-        canvasRafRef.current = requestAnimationFrame(drawFrame);
-      };
-      renderNativeFrame();
-      canvasRafRef.current = requestAnimationFrame(drawFrame);
-    }
-
-    const composed = canvas.captureStream(targetFps);
-    canvasStreamRef.current = composed;
-    const tracks = [...composed.getVideoTracks(), ...rawStream.getAudioTracks()];
-    return new MediaStream(tracks);
+    // Always pass raw native uncropped hardware camera stream straight through (zero re-encoding delay, zero filters)
+    return rawStream;
   };
 
   const capturePhotoWithEffects = (keepCameraRunning = false) => {
@@ -888,45 +579,12 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     const mirror = actualFacingMode === 'user';
 
     ctx.save();
-    if (combinedFilterCss) {
-      ctx.filter = combinedFilterCss;
-    }
     if (mirror) {
       ctx.translate(targetW, 0);
       ctx.scale(-1, 1);
     }
     ctx.drawImage(videoEl, 0, 0, targetW, targetH);
     ctx.restore();
-
-    if (beautyPresetActive) {
-      drawBeautyOverlayTintOnCanvas(ctx, targetW, targetH, effectiveFilterPreset);
-    }
-
-    if (anyBeautyRunning) {
-      const tracker = faceTrackerRef.current || new LightweightFaceTracker();
-      const box = tracker.detectFromSource(videoEl, mirror, 0, targetW, targetH);
-      const effectiveInt = beautyIntensity > 0 ? beautyIntensity : 75;
-      if (beautyPresetActive) {
-        drawBeautyPresetOnCanvas(ctx, targetW, targetH, box, beautyFilterId, effectiveInt, 0.4, videoEl, mirror);
-      }
-      if (beautyActive) {
-        drawFaceEffectsOnCanvas(ctx, targetW, targetH, box, faceEffects, effectiveInt, 0.4, videoEl, mirror);
-      }
-    }
-
-    if (effectPreset === 'aurora-halo') {
-      const g = ctx.createRadialGradient(targetW * 0.2, targetH * 0.15, 0, targetW * 0.2, targetH * 0.15, targetW * 0.7);
-      g.addColorStop(0, 'rgba(34,211,238,0.22)');
-      g.addColorStop(1, 'rgba(34,211,238,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, targetW, targetH);
-    } else if (effectPreset === 'starlight') {
-      const g = ctx.createRadialGradient(targetW * 0.5, targetH * 0.2, 0, targetW * 0.5, targetH * 0.2, targetW * 0.75);
-      g.addColorStop(0, 'rgba(168,85,247,0.20)');
-      g.addColorStop(1, 'rgba(168,85,247,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, targetW, targetH);
-    }
 
     setPhotoFlashPulse(true);
     window.setTimeout(() => setPhotoFlashPulse(false), 160);
@@ -939,7 +597,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           // Quick mid-recording snapshot downloads directly without interrupting active video recording
           const a = document.createElement('a');
           a.href = url;
-          a.download = `JivLaw_Foto_${beautyFilterId}_${Date.now()}.jpg`;
+          a.download = `JivLaw_Foto_${Date.now()}.jpg`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -960,7 +618,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     if (!capturedPhotoUrl) return;
     const a = document.createElement('a');
     a.href = capturedPhotoUrl;
-    a.download = `JivLaw_Foto_${beautyFilterId}_${Date.now()}.jpg`;
+    a.download = `JivLaw_Foto_${Date.now()}.jpg`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1042,7 +700,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
         coverUrl: capturedPhotoUrl,
         durationSeconds: 4,
         filterPreset: 'none',
-        beautyIntensity,
+        beautyIntensity: 0,
         faceEffects: DEFAULT_FACE_EFFECTS,
         trimStart: 0,
         trimEnd: 4,
@@ -1085,7 +743,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     }
   };
 
-  const beginActualRecording = () => {
+  const beginActualRecording = async () => {
     if (!streamRef.current) return;
     setActiveTray('none');
     setShowSoundPicker(false);
@@ -1096,7 +754,22 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
       duetVideoRef.current.muted = false;
       void duetVideoRef.current.play().catch(() => undefined);
     }
-    const targetStream = buildVerticalRecordStream(streamRef.current);
+
+    let sourceStream: MediaStream = streamRef.current;
+    if (sourceStream.getAudioTracks().length === 0 && navigator.mediaDevices?.getUserMedia) {
+      try {
+        const micSt = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micStreamRef.current = micSt;
+        sourceStream = new MediaStream([
+          ...sourceStream.getVideoTracks(),
+          ...micSt.getAudioTracks(),
+        ]);
+      } catch {
+        // Record video-only if microphone permission is unavailable
+      }
+    }
+
+    const targetStream = buildVerticalRecordStream(sourceStream);
     const options = getBestRecorderOptions(streamFpsRef.current);
     let recorder: MediaRecorder;
     try {
@@ -1112,11 +785,11 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
 
     recorder.onstop = () => {
       cleanupRecordingPipeline();
+      stopMicStream();
       const mime = recorder.mimeType || options.mimeType || 'video/webm';
       const blob = new Blob(chunksRef.current, { type: mime });
       chunksRef.current = [];
       const url = URL.createObjectURL(blob);
-      setBakedOnRecord(bakedOnRecordRef.current);
       setRecordedBlob(blob);
       setRecordedUrl(url);
       setIsRecording(false);
@@ -1125,6 +798,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
 
     recorder.onerror = () => {
       cleanupRecordingPipeline();
+      stopMicStream();
       if (timerIntervalRef.current) {
         window.clearInterval(timerIntervalRef.current);
         timerIntervalRef.current = null;
@@ -1204,11 +878,11 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
             window.clearInterval(countdownIntervalRef.current);
             countdownIntervalRef.current = null;
           }
-          beginActualRecording();
+          void beginActualRecording();
         }
       }, 1000);
     } else {
-      beginActualRecording();
+      void beginActualRecording();
     }
   };
 
@@ -1222,7 +896,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
       return;
     }
     const url = URL.createObjectURL(file);
-    setBakedOnRecord(false);
     setRecordedBlob(file);
     setRecordedUrl(url);
     stopCamera();
@@ -1242,10 +915,8 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const handleDiscard = () => {
     stopStandaloneAudioPreview();
     if (recordedUrl) URL.revokeObjectURL(recordedUrl);
-    setBakedOnRecord(false);
     setRecordedUrl(null);
     setRecordedBlob(null);
-    setRecordedSize({ width: 0, height: 0 });
     setRecordedDurationSec(0);
     setElapsedSec(0);
   };
@@ -1346,9 +1017,9 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           sourceVideoUrl: finalMergedUrl,
           coverUrl: collab.sourcePost.coverUrl,
           durationSeconds: stitchDur,
-          filterPreset: effectiveFilterPreset,
-          beautyIntensity,
-          faceEffects,
+          filterPreset: 'none',
+          beautyIntensity: 0,
+          faceEffects: DEFAULT_FACE_EFFECTS,
           trimStart: 0,
           trimEnd: stitchDur,
           textOverlay: trimmedSub
@@ -1411,9 +1082,9 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
       coverUrl:
         collab?.sourcePost.coverUrl || '/src/assets/images/video_aurora_dance_1794529697917.jpg',
       durationSeconds: effectiveDur,
-      filterPreset: bakedOnRecord ? 'none' : effectiveFilterPreset,
-      beautyIntensity,
-      faceEffects: bakedOnRecord ? DEFAULT_FACE_EFFECTS : faceEffects,
+      filterPreset: 'none',
+      beautyIntensity: 0,
+      faceEffects: DEFAULT_FACE_EFFECTS,
       trimStart: 0,
       trimEnd: effectiveDur,
       textOverlay: trimmedSub
@@ -1460,7 +1131,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     });
   };
 
-  const activeEffectOverlay = STUDIO_EFFECTS.find((ef) => ef.id === effectPreset)?.overlayClass || '';
   const flashActive = torchEnabled || screenFlashEnabled;
   const progressRatio = Math.min(1, elapsedSec / Math.max(1, durationLimit));
   const ringCircumference = 2 * Math.PI * 35;
@@ -1473,7 +1143,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           void enterImmersiveFullscreen();
         }
       }}
-      className="fixed inset-0 z-40 w-[100vw] h-[100dvh] m-0 p-0 flex items-center justify-center aurora-canvas-dark overflow-hidden select-none touch-manipulation"
+      className="fixed inset-0 z-40 w-full h-[100dvh] m-0 p-0 flex items-center justify-center bg-black overflow-hidden select-none touch-manipulation"
     >
       {/* Fullscreen 100vw × 100dvh edge-to-edge camera stage across all mobile screen sizes */}
       <div
@@ -1507,11 +1177,11 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
 
         {/* LIVE / RECORDED VIDEO OR PHOTO STAGE */}
         {capturedPhotoUrl ? (
-          <div className="relative w-full h-full m-0 p-0 flex items-center justify-center overflow-hidden">
+          <div className="absolute inset-0 w-full h-[100dvh] m-0 p-0 overflow-hidden bg-black">
             <img
               src={capturedPhotoUrl}
               alt="Hasil Foto JivLaw"
-              className="w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-[100dvh] object-cover object-center"
             />
             {photoSavedNotice && (
               <div className="absolute top-20 left-1/2 -translate-x-1/2 z-30 rounded-full bg-slate-950/80 border border-cyan-300/60 px-4 py-1.5 text-xs font-semibold text-cyan-200 shadow-lg">
@@ -1520,7 +1190,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
             )}
           </div>
         ) : recordedUrl ? (
-          <div className="relative z-[1] flex items-center justify-center overflow-hidden" style={recordedFrameStyle}>
+          <div className="absolute inset-0 z-[1] w-full h-[100dvh] overflow-hidden bg-black" style={recordedFrameStyle}>
             <video
               ref={recordedVideoRef}
               src={recordedUrl}
@@ -1533,12 +1203,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 const dur = e.currentTarget.duration;
                 if (Number.isFinite(dur) && dur > 0) {
                   setRecordedDurationSec(Math.round(dur));
-                }
-                if (e.currentTarget.videoWidth > 0 && e.currentTarget.videoHeight > 0) {
-                  setRecordedSize({
-                    width: e.currentTarget.videoWidth,
-                    height: e.currentTarget.videoHeight,
-                  });
                 }
                 handleVideoMetadata(e);
               }}
@@ -1567,25 +1231,8 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                   );
                 }
               }}
-              style={{
-                filter: !bakedOnRecord && combinedFilterCss ? combinedFilterCss : undefined,
-              }}
-              className="w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-[100dvh] object-cover object-center"
             />
-            {!bakedOnRecord && beautyOverlayTint && (
-              <div className="absolute inset-0 z-[2] pointer-events-none" style={beautyOverlayTint} />
-            )}
-            {!bakedOnRecord && (
-              <canvas
-                ref={faceOverlayCanvasRef}
-                width={360}
-                height={640}
-                className="absolute inset-0 z-[2] w-full h-full pointer-events-none"
-              />
-            )}
-            {activeEffectOverlay && (
-              <div className={`absolute inset-0 z-[2] pointer-events-none ${activeEffectOverlay}`} />
-            )}
           </div>
         ) : permissionState === 'denied' ? (
           <div className="p-6 text-center space-y-3 max-w-sm z-10">
@@ -1622,43 +1269,28 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
             {/* DUET 50/50 SPLIT-SCREEN STAGE */}
             <div className="absolute inset-0 z-[1] grid grid-cols-2 w-full h-full">
               <div className="relative w-full h-full overflow-hidden border-r border-cyan-300/60">
-                <video
-                  ref={videoPreviewRef}
-                  autoPlay
-                  muted
-                  playsInline
-                  disablePictureInPicture
-                  disableRemotePlayback
-                  onLoadedMetadata={handleVideoMetadata}
-                  onLoadedData={markStreamPlaying}
-                  onCanPlay={markStreamPlaying}
-                  onPlaying={markStreamPlaying}
-                  onDoubleClick={handleFlipCamera}
-                  style={{
-                    filter: combinedFilterCss || undefined,
-                    transform: actualFacingMode === 'user' ? 'scaleX(-1)' : undefined,
-                    backfaceVisibility: 'hidden',
+                <CameraBaru
+                  embedded
+                  facing={facingMode}
+                  onToggleFacing={handleFlipCamera}
+                  hideDefaultFlipButton
+                  retryKey={cameraRetryKey}
+                  onVideoRef={(el) => {
+                    videoPreviewRef.current = el;
                   }}
-                  className="w-full h-full object-cover object-center"
-                />
-                {beautyOverlayTint && (
-                  <div className="absolute inset-0 z-[2] pointer-events-none" style={beautyOverlayTint} />
-                )}
-                <canvas
-                  ref={faceOverlayCanvasRef}
-                  width={360}
-                  height={640}
-                  className="absolute inset-0 z-[2] w-full h-full pointer-events-none"
+                  onStreamChange={handleCameraStreamChange}
+                  onError={handleCameraError}
+                  onDoubleClick={handleFlipCamera}
                 />
               </div>
-              <div className="relative w-full h-full overflow-hidden bg-slate-950">
+              <div className="relative w-full h-full overflow-hidden bg-black">
                 <video
                   ref={duetVideoRef}
                   src={collab.sourcePost.videoUrl}
                   crossOrigin="anonymous"
                   loop
                   playsInline
-                  className="w-full h-full object-cover object-center"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
                 />
                 <span className="pointer-events-none absolute top-16 right-3 rounded-lg bg-slate-950/65 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 border border-cyan-300/35">
                   @{collab.sourcePost.author.username}
@@ -1666,7 +1298,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
               </div>
             </div>
 
-            {(!isStreamPlaying || permissionState === 'requesting' || isSwitchingCamera) && (
+            {(!isStreamPlaying || permissionState === 'requesting') && (
               <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 pointer-events-none">
                 <div className="w-12 h-12 rounded-full aurora-studio-ring flex items-center justify-center animate-spin">
                   <Aperture className="w-6 h-6 text-cyan-300" />
@@ -1674,64 +1306,28 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 <span className="text-xs font-medium text-white/85 drop-shadow">{t.create.preparingDuet}</span>
               </div>
             )}
-
-            {activeEffectOverlay && (
-              <div className={`absolute inset-0 z-[2] pointer-events-none transition-opacity duration-200 ${activeEffectOverlay}`} />
-            )}
           </>
         ) : (
           <>
-            {/* Primary fullscreen 100vw × 100dvh stage with object-cover & aligned Beauty/AR canvas */}
-            <div
-              className="relative z-[1] flex items-center justify-center overflow-hidden"
-              style={liveFrameStyle}
+            <CameraBaru
+              facing={facingMode}
+              onToggleFacing={handleFlipCamera}
+              hideDefaultFlipButton
+              retryKey={cameraRetryKey}
+              onVideoRef={(el) => {
+                videoPreviewRef.current = el;
+              }}
+              onStreamChange={handleCameraStreamChange}
+              onError={handleCameraError}
               onClick={() => {
                 if (activeTray !== 'none') setActiveTray('none');
                 if (showSoundPicker) setShowSoundPicker(false);
               }}
               onDoubleClick={handleFlipCamera}
-            >
-              <video
-                ref={videoPreviewRef}
-                autoPlay
-                muted
-                playsInline
-                disablePictureInPicture
-                disableRemotePlayback
-                onLoadedMetadata={handleVideoMetadata}
-                onLoadedData={markStreamPlaying}
-                onCanPlay={markStreamPlaying}
-                onPlaying={markStreamPlaying}
-                style={{
-                  filter: combinedFilterCss || undefined,
-                  transform: actualFacingMode === 'user' ? 'scaleX(-1)' : undefined,
-                  backfaceVisibility: 'hidden',
-                }}
-                className="w-full h-full object-cover object-center"
-              />
-
-              {/* Beauty Tint Glaze + Live Face Effects Canvas Overlay (exact 1:1 with video frame) */}
-              {beautyOverlayTint && (
-                <div
-                  className="absolute inset-0 z-[2] pointer-events-none"
-                  style={beautyOverlayTint}
-                />
-              )}
-              <canvas
-                ref={faceOverlayCanvasRef}
-                width={360}
-                height={640}
-                className="absolute inset-0 z-[2] w-full h-full pointer-events-none"
-              />
-
-              {/* Optional AR Studio Effect Overlay */}
-              {activeEffectOverlay && (
-                <div className={`absolute inset-0 z-[2] pointer-events-none transition-opacity duration-200 ${activeEffectOverlay}`} />
-              )}
-            </div>
+            />
 
             {/* Smooth startup readiness indicator while camera hardware initializes */}
-            {(!isStreamPlaying || permissionState === 'requesting' || isSwitchingCamera) && (
+            {(!isStreamPlaying || permissionState === 'requesting') && (
               <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 pointer-events-none">
                 <div className="w-12 h-12 rounded-full aurora-studio-ring flex items-center justify-center animate-spin">
                   <Aperture className="w-6 h-6 text-cyan-300" />
@@ -2028,7 +1624,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
         {/* Live Recording Timer Pill */}
         {isRecording && (
           <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20 rounded-full bg-rose-600/90 border border-white/25 px-3.5 py-1 text-xs font-mono font-semibold text-white tabular-nums shadow-lg">
-            REC {elapsedSec}{t.common.secondsShort} / {durationLimit === 300 ? `5${t.common.minutesShort}` : `${durationLimit}${t.common.secondsShort}`}
+            REC {elapsedSec}d / {durationLimit === 300 ? '5 Menit' : `${durationLimit}d`}
           </div>
         )}
 
@@ -2048,52 +1644,26 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           </div>
         )}
 
-        {/* RIGHT VERTICAL STUDIO RAIL (6 Circular Aurora Glass Buttons: Balik, Filter, Timer, Efek, Kecantikan, Flash) */}
+        {/* RIGHT VERTICAL STUDIO RAIL (Balik, Timer, Flash) */}
         {!recordedUrl && !capturedPhotoUrl && permissionState === 'granted' && (
           <div className="absolute right-2 top-[58px] mt-safe z-20 flex flex-col items-center gap-1 sm:gap-1.5">
             {/* 1. Balik */}
             <button
               type="button"
               onClick={handleFlipCamera}
-              disabled={isSwitchingCamera || isRecording || countdown > 0}
-              aria-busy={isSwitchingCamera}
+              disabled={isRecording || countdown > 0}
               aria-label={t.create.flipCamAria}
               className="min-w-[44px] min-h-[40px] flex flex-col items-center justify-center group active:scale-95 transition disabled:opacity-65"
             >
               <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full aurora-studio-ring flex items-center justify-center text-white group-hover:brightness-110">
-                <RefreshCw className={`w-[18px] h-[18px] sm:w-5 sm:h-5 ${isSwitchingCamera ? 'animate-spin' : ''}`} />
+                <RefreshCw className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
               </span>
               <span className="text-[10px] sm:text-[11px] mt-0.5 font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
                 {t.create.flipLabel}
               </span>
             </button>
 
-            {/* 2. Filter / Beauty */}
-            <button
-              type="button"
-              onClick={() => setActiveTray((cur) => (cur === 'beauty' ? 'none' : 'beauty'))}
-              aria-label={t.create.filterAria}
-              className="min-w-[48px] min-h-[44px] flex flex-col items-center justify-center group active:scale-95 transition"
-            >
-              <span
-                className={`w-10 h-10 rounded-full aurora-studio-ring flex items-center justify-center transition ${
-                  activeTray === 'beauty' || beautyFilterId !== 'none'
-                    ? 'text-cyan-200 ring-2 ring-cyan-300/70'
-                    : 'text-white'
-                }`}
-              >
-                <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" aria-hidden="true">
-                  <circle cx="12" cy="8.5" r="4.2" stroke="currentColor" strokeWidth="1.7" />
-                  <circle cx="9.2" cy="13.8" r="4.2" stroke="currentColor" strokeWidth="1.7" />
-                  <circle cx="14.8" cy="13.8" r="4.2" stroke="currentColor" strokeWidth="1.7" />
-                </svg>
-              </span>
-              <span className="text-[11px] mt-0.5 font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
-                {t.create.filterLabel}
-              </span>
-            </button>
-
-            {/* 3. Timer */}
+            {/* 2. Timer */}
             <button
               type="button"
               onClick={() =>
@@ -2128,66 +1698,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
               </span>
             </button>
 
-            {/* 4. Efek */}
-            <button
-              type="button"
-              onClick={() => setActiveTray((t) => (t === 'effect' ? 'none' : 'effect'))}
-              aria-label={t.create.effectAria}
-              className="min-w-[48px] min-h-[44px] flex flex-col items-center justify-center group active:scale-95 transition"
-            >
-              <span
-                className={`w-10 h-10 rounded-full aurora-studio-ring flex items-center justify-center transition ${
-                  activeTray === 'effect' || effectPreset !== 'none'
-                    ? 'text-fuchsia-200 ring-2 ring-fuchsia-300/70'
-                    : 'text-white'
-                }`}
-              >
-                <Wand2 className="w-[19px] h-[19px]" />
-              </span>
-              <span className="text-[11px] mt-0.5 font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
-                {t.create.effectLabel}
-              </span>
-            </button>
-
-            {/* 5. Kecantikan */}
-            <button
-              type="button"
-              onClick={() => setActiveTray((cur) => (cur === 'beauty' ? 'none' : 'beauty'))}
-              aria-label={t.create.beautyAria}
-              className="min-w-[48px] min-h-[44px] flex flex-col items-center justify-center group active:scale-95 transition"
-            >
-              <span
-                className={`w-10 h-10 rounded-full aurora-studio-ring flex items-center justify-center transition ${
-                  activeTray === 'beauty' || beautyActive ? 'text-pink-200 ring-2 ring-pink-300/75' : 'text-white'
-                }`}
-              >
-                <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" aria-hidden="true">
-                  <path
-                    d="M18.5 11.5a6.8 6.8 0 1 1-6.5-6.5"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M9.5 14.2c.65.9 1.55 1.35 2.5 1.35s1.85-.45 2.5-1.35"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="9.8" cy="11.2" r="0.9" fill="currentColor" />
-                  <circle cx="14.2" cy="11.2" r="0.9" fill="currentColor" />
-                  <path
-                    d="M17.5 3.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </span>
-              <span className="text-[11px] mt-0.5 font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
-                {t.create.beautyLabel}
-              </span>
-            </button>
-
-            {/* 6. Flash */}
+            {/* 3. Flash */}
             <button
               type="button"
               onClick={toggleFlash}
@@ -2268,231 +1779,6 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           </div>
         ) : (
           <div className="absolute bottom-0 left-0 right-0 z-20 pb-safe px-3 pb-2 flex flex-col items-center gap-1.5 sm:gap-2">
-            {/* Collapsible 15 Beauty Effects & Face Filters Bottom Horizontal Panel */}
-            {activeTray === 'beauty' && (
-              <div
-                data-testid="beauty-effects-panel"
-                className="w-full max-w-lg rounded-2xl aurora-studio-ring border border-cyan-300/30 p-2.5 space-y-2 backdrop-blur-md bg-slate-950/60 shadow-[0_8px_32px_rgba(6,182,212,0.18)]"
-              >
-                {/* Header + Intensity Slider + Original Button */}
-                <div className="flex items-center justify-between gap-2 px-0.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-[11px] font-bold bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent truncate">
-                      {beautyFilterId === 'none'
-                        ? (t.create.beautyCameraOriginalLabel || 'Beauty Kamera · Original')
-                        : `${t.create.beautyPrefixLabel || 'Beauty'} · ${activeBeautyDef.label}`}
-                    </span>
-                    <span className="text-[10px] font-semibold text-cyan-200/90 tabular-nums shrink-0">
-                      {beautyFilterId === 'none' && !beautyActive ? '0%' : `${beautyIntensity}%`}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={handleResetToOriginal}
-                      className={`min-h-[28px] px-2.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 transition ${
-                        !anyBeautyRunning
-                          ? 'bg-white/25 text-white border border-cyan-300/60'
-                          : 'bg-white/10 text-slate-200 hover:bg-white/20 border border-white/15'
-                      }`}
-                    >
-                      <RotateCcw className="w-3 h-3" />
-                      Original
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setShowArDetails((v) => !v)}
-                      className={`min-h-[28px] px-2 rounded-full text-[10px] font-semibold transition ${
-                        showArDetails || beautyActive
-                          ? 'bg-pink-500/30 text-pink-200 border border-pink-300/50'
-                          : 'bg-white/10 text-slate-300 border border-white/15'
-                      }`}
-                    >
-                      AR+
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTray('none')}
-                      aria-label={t.create.closeBeautyTrayAria || 'Tutup panel efek kecantikan'}
-                      className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/85"
-                    >
-                      <ChevronDown className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Intensity Slider (0–100%) */}
-                <div className="flex items-center gap-2.5 px-1">
-                  <span className="text-[10px] font-medium text-slate-300 shrink-0">
-                    {t.create.intensityLabel || 'Intensitas'}
-                  </span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={beautyIntensity}
-                    onChange={(e) => setBeautyIntensity(Number(e.target.value))}
-                    aria-label={
-                      t.create.beautyIntensityAria || 'Pengaturan intensitas efek wajah'
-                    }
-                    className="flex-1 h-1.5 accent-cyan-300 cursor-pointer"
-                  />
-                  <span className="text-[11px] font-bold text-cyan-200 tabular-nums w-8 text-end">
-                    {beautyIntensity}%
-                  </span>
-                </div>
-
-                {/* Horizontal Scrollable Strip: Original + Exact 15 Real-Time Beauty Presets */}
-                <div className="w-full flex items-start gap-2.5 overflow-x-auto no-scrollbar py-0.5 px-0.5 snap-x">
-                  {/* Original Button Thumbnail */}
-                  <button
-                    type="button"
-                    onClick={handleResetToOriginal}
-                    className="flex flex-col items-center gap-1 min-w-[56px] shrink-0 snap-start active:scale-95 transition"
-                  >
-                    <BeautyPresetThumbnail
-                      motif="original"
-                      swatchGradient="none"
-                      active={beautyFilterId === 'none' && !beautyActive}
-                    />
-                    <span
-                      className={`text-[10px] leading-tight text-center font-semibold truncate max-w-[60px] ${
-                        beautyFilterId === 'none' && !beautyActive ? 'text-cyan-200' : 'text-white/85'
-                      }`}
-                    >
-                      {t.editor.filterOriginal || 'Original'}
-                    </span>
-                  </button>
-
-                  {/* Exact 15 Camera Beauty Presets */}
-                  {CAMERA_BEAUTY_PRESETS.map((preset) => {
-                    const isSelected = beautyFilterId === preset.id;
-                    return (
-                      <button
-                        key={preset.id}
-                        type="button"
-                        onClick={() => {
-                          setBeautyFilterId(preset.id);
-                          if (beautyIntensity === 0) setBeautyIntensity(75);
-                        }}
-                        className="flex flex-col items-center gap-1 min-w-[58px] shrink-0 snap-start active:scale-95 transition"
-                      >
-                        <BeautyPresetThumbnail
-                          motif={preset.thumbnailMotif}
-                          thumbnailUrl={preset.thumbnailUrl}
-                          label={translateFilterLabel(preset.label)}
-                          swatchGradient={preset.swatchGradient}
-                          active={isSelected}
-                        />
-                        <span
-                          className={`text-[10px] leading-tight text-center font-semibold truncate max-w-[64px] ${
-                            isSelected ? 'text-cyan-200' : 'text-white/90'
-                          }`}
-                        >
-                          {translateFilterLabel(preset.label)}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Optional AR Face Tracking Detail Controls */}
-                {showArDetails && (
-                  <div className="pt-1.5 border-t border-white/10 space-y-1.5">
-                    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                      {(
-                        [
-                          { key: 'softLighting', label: 'Soft Lighting' },
-                          { key: 'faceGlow', label: 'Face Glow' },
-                          { key: 'skinSmoothing', label: 'Skin Smooth' },
-                          { key: 'naturalMakeup', label: 'Makeup' },
-                        ] as const
-                      ).map((item) => {
-                        const active = faceEffects[item.key];
-                        return (
-                          <button
-                            key={item.key}
-                            type="button"
-                            onClick={() =>
-                              setFaceEffects((prev) => ({ ...prev, [item.key]: !prev[item.key] }))
-                            }
-                            className={`min-h-[30px] px-2.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 transition ${
-                              active
-                                ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white'
-                                : 'bg-slate-950/60 border border-white/20 text-white/90'
-                            }`}
-                          >
-                            {translateFilterLabel(item.label)}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                      {FACE_TRACKING_STYLES.map((st) => (
-                        <button
-                          key={st.id}
-                          type="button"
-                          onClick={() => setFaceEffects((prev) => ({ ...prev, faceTracking: st.id }))}
-                          className={`min-h-[28px] px-2.5 rounded-full text-[10px] font-semibold whitespace-nowrap shrink-0 transition ${
-                            faceEffects.faceTracking === st.id
-                              ? 'bg-cyan-400 text-slate-950 font-bold'
-                              : 'bg-white/10 text-slate-200'
-                          }`}
-                        >
-                          {translateFilterLabel(st.label)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {activeTray === 'effect' && (
-              <div className="w-full max-w-md rounded-2xl aurora-studio-ring p-2 space-y-1.5">
-                <div className="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                  {FACE_TRACKING_STYLES.map((st) => {
-                    const active = faceEffects.faceTracking === st.id;
-                    return (
-                      <button
-                        key={st.id}
-                        type="button"
-                        onClick={() =>
-                          setFaceEffects((prev) => ({
-                            ...prev,
-                            faceTracking: active && st.id !== 'none' ? 'none' : st.id,
-                          }))
-                        }
-                        className={`min-h-[32px] px-3 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 transition ${
-                          active
-                            ? 'bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 text-white shadow-[0_0_12px_rgba(34,211,238,0.55)]'
-                            : 'bg-slate-950/60 border border-white/20 text-white/90'
-                        }`}
-                      >
-                        {translateFilterLabel(st.label)}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-white/10">
-                  {STUDIO_EFFECTS.map((ef) => (
-                    <button
-                      key={ef.id}
-                      type="button"
-                      onClick={() => setEffectPreset(ef.id)}
-                      className={`min-h-[30px] px-3 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 transition ${
-                        effectPreset === ef.id
-                          ? 'bg-white/25 border border-cyan-300/70 text-cyan-200'
-                          : 'bg-white/10 text-white/85'
-                      }`}
-                    >
-                      {translateFilterLabel(ef.label)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {activeTray === 'subtitle' && (
               <div className="w-full max-w-sm rounded-2xl aurora-studio-ring p-2.5 flex items-center gap-2">
                 <input
@@ -2529,7 +1815,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                           : 'text-white/90 hover:text-white'
                       }`}
                     >
-                      {d === 300 ? `5${t.common.minutesShort}` : `${d}${t.common.secondsShort}`}
+                      {d === 300 ? '5 Menit' : `${d}d`}
                     </button>
                   );
                 })}
@@ -2618,7 +1904,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 </span>
               </button>
 
-              {/* Right slot: Quick Photo Snapshot during video recording OR Efek Star */}
+              {/* Right slot: Quick Photo Snapshot during video recording (empty spacer when idle so shutter stays centered) */}
               {isRecording ? (
                 <button
                   type="button"
@@ -2634,38 +1920,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                   </span>
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setActiveTray((cur) => (cur === 'beauty' ? 'none' : 'beauty'))}
-                  aria-label={t.create.pickStarEffectAria}
-                  className="min-w-[56px] min-h-[48px] flex flex-col items-center justify-center active:scale-95 transition"
-                >
-                  <span
-                    className={`w-[48px] h-[48px] rounded-2xl aurora-studio-ring flex items-center justify-center ${
-                      activeTray === 'beauty' || anyBeautyRunning ? 'ring-2 ring-cyan-300/75' : ''
-                    }`}
-                  >
-                    <svg viewBox="0 0 24 24" className="w-7 h-7" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="efek-star-grad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stopColor="#67E8F9" />
-                          <stop offset="52%" stopColor="#C084FC" />
-                          <stop offset="100%" stopColor="#F472B6" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M12 2.8l2.75 5.65 6.2.88-4.5 4.35 1.08 6.18L12 16.9l-5.53 2.96 1.08-6.18-4.5-4.35 6.2-.88L12 2.8Z"
-                        fill="url(#efek-star-grad)"
-                        stroke="#E0F2FE"
-                        strokeWidth="1.2"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="text-xs mt-1 font-medium text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)]">
-                    {t.create.effectLabel}
-                  </span>
-                </button>
+                <div className="min-w-[56px] min-h-[48px]" aria-hidden="true" />
               )}
             </div>
 

@@ -427,7 +427,7 @@
   }
 }
 .animate-magic-lex-y {
-  animation: magic-lex-fly-y var(--ml-dur, 2400ms) linear forwards;
+  animation: magic-lex-fly-y var(--ml-dur, 800ms) linear forwards;
 }
 
 @keyframes magic-lex-sway-x {
@@ -442,7 +442,7 @@
   }
 }
 .animate-magic-lex-sway {
-  animation: magic-lex-sway-x var(--ml-dur, 2400ms) ease-in-out forwards;
+  animation: magic-lex-sway-x var(--ml-dur, 800ms) ease-in-out forwards;
 }
 
 @keyframes magic-lex-crystal-flash {
@@ -456,7 +456,7 @@
   }
 }
 .animate-magic-lex-flash {
-  animation: magic-lex-crystal-flash 460ms cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+  animation: magic-lex-crystal-flash 155ms cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
 }
 
 /* LIVE Gift Left-Edge Horizontal Slide Notification (Slide In -> Hold -> Slide Out + Light Fade) */

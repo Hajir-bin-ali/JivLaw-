@@ -250,17 +250,6 @@ const EXPLICIT_GIFT_CONFIGS: Record<string, GiftEffectConfig> = {
     usesShaders: false,
     notes: 'Level 1 Simple Slide — Royal Coffee smooth Amount Slide + Fast Tap Combo.',
   },
-  crystal_palace: {
-    giftCode: 'crystal_palace',
-    level: GiftEffectLevel.LEGENDARY_CINEMATIC,
-    preserveLegacyAnimation: false,
-    visualKey: 'crystal_palace',
-    durationMs: 5000,
-    usesAudio: true,
-    uses3D: false,
-    usesShaders: false,
-    notes: 'Level 4 Legendary Cinematic — Full-screen 9:16 5s Crystal Palace with synchronized orchestral audio.',
-  },
   legendary_lion_demo: {
     giftCode: 'legendary_lion_demo',
     level: GiftEffectLevel.LEGENDARY_CINEMATIC,

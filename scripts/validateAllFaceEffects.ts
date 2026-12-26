@@ -19,16 +19,11 @@ import {
   drawBeautyPresetOnCanvas,
   drawFaceEffectsOnCanvas,
 } from '../src/utils/faceDetector';
-import { setFunnyClownScratchFactory } from '../src/utils/funnyClownRenderer';
 import {
   BEAUTY_FILTERS,
   DEFAULT_FACE_EFFECTS,
   FACE_TRACKING_STYLES,
 } from '../src/data/creativeStudio';
-
-setFunnyClownScratchFactory(
-  (w, h) => createCanvas(w, h) as unknown as HTMLCanvasElement
-);
 
 interface FullFaceRigParams {
   srcW?: number;

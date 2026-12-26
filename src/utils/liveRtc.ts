@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { apiFetch, jivlawSocket } from '../lib/api';
-import { openClearCameraStream } from './camera';
 import type {
   LiveGuestParticipant,
   LiveRtcSignalPayload,
@@ -329,54 +328,35 @@ export function useLiveMultiGuestRtc({
     [currentUserId, ensurePeerConnection, isGuest, isHost, streamId]
   );
 
-  // Acquire built-in 1.0x uncropped camera + mic when current user becomes an on-stage guest
+  // Audio-only guest media while CameraBaru is being tested standalone
   const openGuestMedia = useCallback(
-    async (targetFacing: 'user' | 'environment' = guestFacingMode) => {
+    async (_targetFacing: 'user' | 'environment' = guestFacingMode) => {
       if (!isGuest || !navigator.mediaDevices?.getUserMedia) return null;
       setGuestMediaError(null);
       try {
-        stopLocalGuestMedia();
-        const result = await openClearCameraStream(targetFacing, {
-          includeAudio: true,
-          requireAudio: false,
+        const audioOnly = await navigator.mediaDevices.getUserMedia({
+          video: false,
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+            channelCount: 1,
+          },
         });
-        const stream = result.stream;
-        stream.getAudioTracks().forEach((t) => {
+        stopLocalGuestMedia();
+        audioOnly.getAudioTracks().forEach((t) => {
           t.enabled = !guestMicMuted;
         });
-        stream.getVideoTracks().forEach((t) => {
-          t.enabled = !guestCamOff;
-        });
-        localGuestStreamRef.current = stream;
-        setLocalGuestStream(stream);
-        return stream;
-      } catch {
-        // Graceful audio-only fallback so guest can still speak in real time
-        try {
-          const audioOnly = await navigator.mediaDevices.getUserMedia({
-            video: false,
-            audio: {
-              echoCancellation: true,
-              noiseSuppression: true,
-              autoGainControl: true,
-              channelCount: 1,
-            },
-          });
-          stopLocalGuestMedia();
-          audioOnly.getAudioTracks().forEach((t) => {
-            t.enabled = !guestMicMuted;
-          });
-          localGuestStreamRef.current = audioOnly;
-          setLocalGuestStream(audioOnly);
-          setGuestCamOff(true);
-          return audioOnly;
-        } catch (err) {
-          setGuestMediaError((err as Error)?.message || 'Kamera/Mikrofon tidak tersedia');
-          return null;
-        }
+        localGuestStreamRef.current = audioOnly;
+        setLocalGuestStream(audioOnly);
+        setGuestCamOff(true);
+        return audioOnly;
+      } catch (err) {
+        setGuestMediaError((err as Error)?.message || 'Mikrofon tidak tersedia');
+        return null;
       }
     },
-    [guestCamOff, guestFacingMode, guestMicMuted, isGuest, stopLocalGuestMedia]
+    [guestFacingMode, guestMicMuted, isGuest, stopLocalGuestMedia]
   );
 
   useEffect(() => {

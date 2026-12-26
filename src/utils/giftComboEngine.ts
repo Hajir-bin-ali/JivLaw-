@@ -103,7 +103,7 @@ export function mergeIncomingGiftIntoCombo(
   incomingGift: LiveGiftEvent
 ): { mode: 'merge' | 'start'; gift: LiveGiftEvent } {
   const incomingCode = normalizeComboGiftCode(incomingGift.giftCode);
-  if (!incomingCode || incomingCode === 'crystal_palace') {
+  if (!incomingCode) {
     return { mode: 'start', gift: incomingGift };
   }
 

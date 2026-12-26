@@ -778,7 +778,6 @@ export type BeautyFilterId =
 
 export type FaceTrackingEffectStyle =
   | 'none'
-  | 'funny-clown'
   | 'aurora-crown'
   | 'cyber-glasses'
   | 'cat-ears'

@@ -598,11 +598,6 @@ export const FACE_TRACKING_STYLES: {
   desc: string;
 }[] = [
   { id: 'none', label: 'Nonaktif', desc: 'Tanpa efek pelacakan AR' },
-  {
-    id: 'funny-clown',
-    label: 'Funny Clown',
-    desc: 'Riasan badut fotorealistis & hidung merah mengikuti ekspresi wajah',
-  },
   { id: 'aurora-crown', label: 'Mahkota Aurora', desc: 'Mahkota kristal aurora mengikuti kepala' },
   { id: 'cyber-glasses', label: 'Kacamata Aurora', desc: 'Kacamata futuristik menempel di mata' },
   { id: 'cat-ears', label: 'Telinga Kucing', desc: 'Telinga & kumis lucu mengikuti posisi kepala' },

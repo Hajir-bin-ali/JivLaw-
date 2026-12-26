@@ -12,7 +12,6 @@ import {
   History,
   Image as ImageIcon,
   Lock,
-  Maximize2,
   MessageSquare,
   MessageSquareOff,
   Mic,
@@ -34,7 +33,6 @@ import {
   Users,
   Video,
   VideoOff,
-  Wand2,
   X,
 } from 'lucide-react';
 import {
@@ -86,8 +84,8 @@ import {
   enterImmersiveFullscreen,
   getBestRecorderOptions,
   isEmbeddedIframeContext,
-  useStudioCamera,
 } from '../utils/camera';
+import CameraBaru, { type CameraBaruFacing } from './CameraBaru';
 import { useLiveMultiGuestRtc } from '../utils/liveRtc';
 import {
   buildGiftComboKey,
@@ -123,10 +121,7 @@ import {
 import { FanClubHeartVIcon } from './FanClubHeartVIcon';
 import { JivloAuroraStarIcon } from './JivloAuroraStarIcon';
 import { LiveCommentItemRow } from './LiveCommentItemRow';
-import {
-  LiveGiftStageOverlay,
-  preloadCrystalPalaceStage,
-} from './LiveGiftStageOverlay';
+import { LiveGiftStageOverlay } from './LiveGiftStageOverlay';
 import { MagicLexGiftIcon } from './MagicLexGiftIcon';
 import {
   MagicLexTapLayer,
@@ -166,29 +161,6 @@ interface LiveSummary {
   giftsCount: number;
   commentsCount: number;
 }
-
-// Crisp GPU-safe filters — zero blur so face & subject stay sharp
-const LIVE_FILTERS: Record<string, { label: string; css: string }> = {
-  none: { label: 'Normal', css: '' },
-  aurora: { label: 'Aurora', css: 'saturate(1.22) contrast(1.06)' },
-  crystal: { label: 'Crystal', css: 'brightness(1.07) contrast(1.08) saturate(1.1)' },
-  pearl: { label: 'Pearl', css: 'brightness(1.06) saturate(0.95) contrast(1.04)' },
-};
-
-const HOLO_EFFECTS = [
-  { id: 'none', label: 'Tanpa Efek' },
-  { id: 'halo', label: 'Aurora Halo' },
-  { id: 'prism3d', label: 'Prism 3D' },
-  { id: 'starlight', label: 'Starlight' },
-  { id: 'hologrid', label: 'Holo Frame' },
-] as const;
-
-const VIRTUAL_BACKGROUNDS = [
-  { id: 'none', label: 'Asli' },
-  { id: 'nebula', label: 'Nebula Aurora' },
-  { id: 'crystal', label: 'Crystal Rim' },
-  { id: 'prism', label: 'Rainbow Prism' },
-] as const;
 
 const LIVE_CATEGORIES = ['LIVE Populer', 'Musik', 'Aurora Talk', 'Gaming', 'Kreatif'] as const;
 
@@ -285,7 +257,6 @@ export const LivePage: React.FC<LivePageProps> = ({
     translateGiftCategory,
     translateGiftName,
     translateGiftBracket,
-    translateFilterLabel,
     translateTransaction,
     translateError,
   } = useI18n();
@@ -305,18 +276,13 @@ export const LivePage: React.FC<LivePageProps> = ({
   const [guestInviteActionPending, setGuestInviteActionPending] = useState(false);
   const [targetInviteSlotIndex, setTargetInviteSlotIndex] = useState<number | null>(null);
   const rtcSignalHandlerRef = useRef<(signal: LiveRtcSignalPayload) => void>(() => undefined);
-  const [filterPreset, setFilterPreset] = useState<string>('none');
-  const [effectPreset, setEffectPreset] = useState<string>('none');
-  const [virtualBg, setVirtualBg] = useState<string>('none');
-  const [beautyEnabled, setBeautyEnabled] = useState(true);
   const [coverIndex, setCoverIndex] = useState(0);
-  const [prepStudioTab, setPrepStudioTab] = useState<'filter' | 'efek' | 'latar'>('filter');
   const [recordLiveEnabled, setRecordLiveEnabled] = useState(true);
 
   // Camera & Audio States (Shared Creative Video Engine — Fullscreen 100vw x 100dvh Zero-Bar)
   const [micMuted, setMicMuted] = useState(false);
   const [hostCamOff, setHostCamOff] = useState(false);
-  const [liveFitMode, setLiveFitMode] = useState<'contain' | 'cover'>('cover');
+  const liveFitMode: 'cover' = 'cover';
 
   // Realtime LIVE Interactive States
   const [comments, setComments] = useState<LiveCommentItem[]>([]);
@@ -432,7 +398,6 @@ export const LivePage: React.FC<LivePageProps> = ({
   const [showViewersSheet, setShowViewersSheet] = useState(false);
   const [showGuestsSheet, setShowGuestsSheet] = useState(false);
   const [showPkSheet, setShowPkSheet] = useState(false);
-  const [showEffectsSheet, setShowEffectsSheet] = useState(false);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showDiscoverRooms, setShowDiscoverRooms] = useState(false);
 
@@ -505,31 +470,72 @@ export const LivePage: React.FC<LivePageProps> = ({
 
   const isHostCameraActive = Boolean(!summary && (!activeStream || currentUser?.id === activeStream.hostId));
 
-  const {
-    facingMode,
-    actualFacingMode,
-    flipCamera,
-    permissionState: cameraPermissionState,
-    permissionError: rawCameraError,
-    failureReason: cameraFailureReason,
-    isStreamPlaying,
-    isSwitchingCamera,
-    videoRef,
-    streamRef,
-    streamFpsRef,
-    initCamera: startCamera,
-    stopCamera,
-    attachStreamToVideo,
-    updateAutoFraming,
-    handleVideoLoadedMetadata,
-    markStreamPlaying,
-  } = useStudioCamera({
-    enabled: isHostCameraActive,
-    micMuted,
-    requireAudio: true,
-    fallbackError: t.live.cameraPermFallback,
-    onBeforeStopStream: stopRecorderBeforeTrackRelease,
-  });
+  const [facingMode, setFacingMode] = useState<CameraBaruFacing>('user');
+  const [cameraPermissionState, setCameraPermissionState] = useState<'requesting' | 'granted' | 'denied'>('requesting');
+  const [rawCameraError, setRawCameraError] = useState<string | null>(null);
+  const [isStreamPlaying, setIsStreamPlaying] = useState(false);
+  const [cameraRetryKey, setCameraRetryKey] = useState(0);
+  const isSwitchingCamera = false;
+  const cameraFailureReason: string | null = null;
+  const actualFacingMode: CameraBaruFacing = facingMode;
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const streamFpsRef = useRef<number>(30);
+
+  const stopCamera = useCallback(() => {
+    stopRecorderBeforeTrackRelease();
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((tr) => tr.stop());
+      streamRef.current = null;
+    }
+    setIsStreamPlaying(false);
+  }, [stopRecorderBeforeTrackRelease]);
+
+  const handleCameraBaruStream = useCallback((st: MediaStream | null) => {
+    streamRef.current = st;
+    if (st) {
+      setRawCameraError(null);
+      setCameraPermissionState('granted');
+      setIsStreamPlaying(true);
+    } else {
+      setIsStreamPlaying(false);
+    }
+  }, []);
+
+  const handleCameraBaruError = useCallback(
+    (err: unknown) => {
+      setCameraPermissionState('denied');
+      setIsStreamPlaying(false);
+      setRawCameraError(err instanceof Error && err.message ? err.message : t.live.cameraPermFallback);
+    },
+    [t.live.cameraPermFallback]
+  );
+
+  const startCamera = useCallback(
+    async (nextFacing?: CameraBaruFacing): Promise<{ stream: MediaStream } | null> => {
+      if (nextFacing) setFacingMode(nextFacing);
+      setRawCameraError(null);
+      setCameraPermissionState('requesting');
+      setIsStreamPlaying(false);
+      setCameraRetryKey((k) => k + 1);
+      return streamRef.current ? { stream: streamRef.current } : null;
+    },
+    []
+  );
+
+  const flipCamera = useCallback(() => {
+    setFacingMode((prev) => (prev === 'user' ? 'environment' : 'user'));
+  }, []);
+
+  const attachStreamToVideo = useCallback(() => undefined, []);
+  const updateAutoFraming = useCallback(() => undefined, []);
+  const handleVideoLoadedMetadata = useCallback(() => {
+    setIsStreamPlaying(true);
+  }, []);
+  const markStreamPlaying = useCallback(() => {
+    setIsStreamPlaying(true);
+  }, []);
 
   const cameraActive = cameraPermissionState === 'granted' && Boolean(streamRef.current);
   const cameraError = rawCameraError ? translateError(rawCameraError) : null;
@@ -652,7 +658,6 @@ export const LivePage: React.FC<LivePageProps> = ({
     setShowViewersSheet(false);
     setShowGuestsSheet(false);
     setShowPkSheet(false);
-    setShowEffectsSheet(false);
     setShowMoreMenu(false);
     setShowDiscoverRooms(false);
     setShowChestStageModal(false);
@@ -674,7 +679,6 @@ export const LivePage: React.FC<LivePageProps> = ({
     setShowPrepRoomsSheet(false);
     const nowOpen = toggleGiftDrawer();
     if (nowOpen) {
-      preloadCrystalPalaceStage();
       void refreshWalletBalance();
     }
   };
@@ -900,7 +904,7 @@ export const LivePage: React.FC<LivePageProps> = ({
     const presentationMode = resolveUniversalGiftPresentationMode(catalogDef);
 
     // Horizontal TikTok LIVE slide notifications: non-colliding per-sender rows + 1.5s combo window
-    if (presentationMode === 'slide_sticker' && gift.giftCode !== 'crystal_palace') {
+    if (presentationMode === 'slide_sticker') {
       const result = upsertSlideGiftNotification(
         slideNotificationsRef.current,
         gift,
@@ -926,16 +930,6 @@ export const LivePage: React.FC<LivePageProps> = ({
         activeGiftRef.current = merged.gift;
         setActiveGiftBanner(merged.gift);
         scheduleComboDismiss(merged.gift);
-        return;
-      }
-
-      // Immediate showcase for 25,000-Star Istana Kristal when interrupting an idle lightweight sticker
-      if (
-        gift.giftCode === 'crystal_palace' &&
-        activeGiftRef.current.giftCode !== 'crystal_palace' &&
-        isComboTapGiftCode(activeGiftRef.current.giftCode)
-      ) {
-        playNextGiftFromQueue(gift);
         return;
       }
 
@@ -1132,10 +1126,6 @@ export const LivePage: React.FC<LivePageProps> = ({
       }
     }
 
-    if (activeStream.filterPreset) setFilterPreset(activeStream.filterPreset);
-    if (activeStream.effectPreset) setEffectPreset(activeStream.effectPreset);
-    if (activeStream.virtualBg) setVirtualBg(activeStream.virtualBg);
-    if (typeof activeStream.beautyEnabled === 'boolean') setBeautyEnabled(activeStream.beautyEnabled);
     if (typeof activeStream.allowComments === 'boolean') setAllowComments(activeStream.allowComments);
     if (typeof activeStream.allowGuests === 'boolean') setAllowGuests(activeStream.allowGuests);
     if (activeStream.privacy) setPrivacy(activeStream.privacy);
@@ -1856,11 +1846,10 @@ export const LivePage: React.FC<LivePageProps> = ({
           prev
             ? {
                 ...prev,
-                filterPreset: data.filterPreset || prev.filterPreset,
-                effectPreset: data.effectPreset || prev.effectPreset,
-                virtualBg: data.virtualBg || prev.virtualBg,
-                beautyEnabled:
-                  typeof data.beautyEnabled === 'boolean' ? data.beautyEnabled : prev.beautyEnabled,
+                filterPreset: 'none',
+                effectPreset: 'none',
+                virtualBg: 'none',
+                beautyEnabled: false,
                 allowComments:
                   typeof data.allowComments === 'boolean' ? data.allowComments : prev.allowComments,
                 allowGuests: typeof data.allowGuests === 'boolean' ? data.allowGuests : prev.allowGuests,
@@ -1868,10 +1857,6 @@ export const LivePage: React.FC<LivePageProps> = ({
               }
             : prev
         );
-        if (typeof data.filterPreset === 'string') setFilterPreset(data.filterPreset);
-        if (typeof data.effectPreset === 'string') setEffectPreset(data.effectPreset);
-        if (typeof data.virtualBg === 'string') setVirtualBg(data.virtualBg);
-        if (typeof data.beautyEnabled === 'boolean') setBeautyEnabled(data.beautyEnabled);
         if (typeof data.allowComments === 'boolean') setAllowComments(data.allowComments);
         if (typeof data.allowGuests === 'boolean') setAllowGuests(data.allowGuests);
       },
@@ -2156,9 +2141,7 @@ export const LivePage: React.FC<LivePageProps> = ({
 
   const hasLiveCameraAndMic = (mediaStream: MediaStream | null | undefined): boolean => {
     if (!mediaStream) return false;
-    const hasLiveVideo = mediaStream.getVideoTracks().some((track) => track.readyState === 'live');
-    const hasLiveAudio = mediaStream.getAudioTracks().some((track) => track.readyState === 'live');
-    return hasLiveVideo && hasLiveAudio;
+    return mediaStream.getVideoTracks().some((track) => track.readyState === 'live');
   };
 
   const handleStartLive = async () => {
@@ -2202,10 +2185,10 @@ export const LivePage: React.FC<LivePageProps> = ({
           allowGuests,
           multiGuestEnabled: multiGuestPrepEnabled,
           multiGuestBoxCount: multiGuestPrepBoxCount,
-          filterPreset,
-          effectPreset,
-          virtualBg,
-          beautyEnabled,
+          filterPreset: 'none',
+          effectPreset: 'none',
+          virtualBg: 'none',
+          beautyEnabled: false,
         }),
       });
       setHostCamOff(false);
@@ -2386,10 +2369,6 @@ export const LivePage: React.FC<LivePageProps> = ({
     allowGuests?: boolean;
     privacy?: 'public' | 'followers' | 'private';
   }) => {
-    if (patch.filterPreset !== undefined) setFilterPreset(patch.filterPreset);
-    if (patch.effectPreset !== undefined) setEffectPreset(patch.effectPreset);
-    if (patch.virtualBg !== undefined) setVirtualBg(patch.virtualBg);
-    if (patch.beautyEnabled !== undefined) setBeautyEnabled(patch.beautyEnabled);
     if (patch.allowComments !== undefined) setAllowComments(patch.allowComments);
     if (patch.allowGuests !== undefined) setAllowGuests(patch.allowGuests);
     if (patch.privacy !== undefined) setPrivacy(patch.privacy);
@@ -2648,7 +2627,7 @@ export const LivePage: React.FC<LivePageProps> = ({
       const flashTimer = window.setTimeout(() => {
         magicLexTimersRef.current.delete(flashTimer);
         setTapFlashes((prev) => prev.filter((item) => item.id !== flashId));
-      }, 470);
+      }, 165);
       magicLexTimersRef.current.add(flashTimer);
     }
 
@@ -2658,11 +2637,11 @@ export const LivePage: React.FC<LivePageProps> = ({
     tapArchetypeIdxRef.current = (seqIdx + 1) % archetypes.length;
     const kind = archetypes[seqIdx];
 
-    // Smooth, steady upward floating capped strictly below Top Bar buttons (no jumping)
+    // Smooth, steady upward floating capped strictly below Top Bar buttons (no jumping), 3x faster
     const swayDir = seqIdx % 2 === 0 ? 1 : -1;
     const maxSafeRise = Math.max(68, localY - 16);
     const risePx = Math.min(maxSafeRise, 300);
-    const durationMs = Math.max(1650, Math.min(2650, Math.round((risePx / 115) * 1000)));
+    const durationMs = Math.max(550, Math.min(883, Math.round((risePx / 345) * 1000)));
     const sprite: MagicLexTapParticle = {
       id: ++magicLexIdSeqRef.current,
       kind,
@@ -2680,11 +2659,11 @@ export const LivePage: React.FC<LivePageProps> = ({
     const cleanupTimer = window.setTimeout(() => {
       magicLexTimersRef.current.delete(cleanupTimer);
       setMagicLexParticles((prev) => prev.filter((item) => item.id !== sprite.id));
-    }, durationMs + 80);
+    }, durationMs + 60);
     magicLexTimersRef.current.add(cleanupTimer);
 
     // Keep generous ordered queue so active rising sprites finish fading out smoothly without mid-flight cutoffs
-    setMagicLexParticles((prev) => [...prev.slice(-21), sprite]);
+    setMagicLexParticles((prev) => [...prev.slice(-59), sprite]);
   };
 
   const scheduleNextQueuedTap = () => {
@@ -2699,18 +2678,18 @@ export const LivePage: React.FC<LivePageProps> = ({
       if (tapAnimQueueRef.current.length > 0) {
         scheduleNextQueuedTap();
       }
-    }, 135);
+    }, 45);
   };
 
   const spawnMagicLexBurst = (clientX: number, clientY: number) => {
     const now = performance.now();
-    if (now - lastTapEmitAtRef.current >= 135 && tapAnimQueueRef.current.length === 0) {
+    if (now - lastTapEmitAtRef.current >= 45 && tapAnimQueueRef.current.length === 0) {
       lastTapEmitAtRef.current = now;
       emitSingleMagicLexSprite(clientX, clientY, true);
       return;
     }
-    // Queue rapid taps in strict FIFO order so animations float up evenly and sequentially
-    if (tapAnimQueueRef.current.length < 16) {
+    // Queue rapid taps in strict FIFO order so animations float up evenly and sequentially without drops
+    if (tapAnimQueueRef.current.length < 60) {
       tapAnimQueueRef.current.push({ x: clientX, y: clientY });
       scheduleNextQueuedTap();
     }
@@ -2813,7 +2792,6 @@ export const LivePage: React.FC<LivePageProps> = ({
       showViewersSheet ||
       showGuestsSheet ||
       showPkSheet ||
-      showEffectsSheet ||
       showMoreMenu ||
       showDiscoverRooms
     ) {
@@ -3519,9 +3497,6 @@ export const LivePage: React.FC<LivePageProps> = ({
 
     // Cancel pending auto-close timer and arm/reset fresh 1-second timer only when a gift actually sends
     markGiftInteraction();
-    if (item.catalogGift.code === 'crystal_palace') {
-      preloadCrystalPalaceStage();
-    }
 
     if (lastTappedGiftTimerRef.current !== null) {
       window.clearTimeout(lastTappedGiftTimerRef.current);
@@ -4557,7 +4532,6 @@ export const LivePage: React.FC<LivePageProps> = ({
     if (!showGifts) {
       toggleGiftDrawer();
     }
-    preloadCrystalPalaceStage();
     void refreshWalletBalance();
   };
 
@@ -4814,16 +4788,13 @@ export const LivePage: React.FC<LivePageProps> = ({
   });
   rtcSignalHandlerRef.current = handleIncomingRtcSignal;
 
-  const currentFilterCss = LIVE_FILTERS[filterPreset]?.css || '';
   const liveVideoStyle = useMemo<React.CSSProperties>(
     () => ({
-      filter: currentFilterCss || undefined,
-      transform: actualFacingMode === 'user' ? 'scaleX(-1)' : undefined,
-      backfaceVisibility: 'hidden',
+      transform: actualFacingMode === 'user' ? 'scaleX(-1)' : 'none',
     }),
-    [currentFilterCss, actualFacingMode]
+    [actualFacingMode]
   );
-  const liveVideoFitClass = liveFitMode === 'contain' ? 'object-contain' : 'object-cover';
+  const liveVideoFitClass = 'object-cover';
 
   const resolvedDrawerRecipientId = resolveSafeGiftRecipientId(
     activeStream,
@@ -5345,51 +5316,8 @@ export const LivePage: React.FC<LivePageProps> = ({
     );
   };
 
-  // Render Perimeter-Only 3D Hologram / Virtual Background + Zero-Shader Beauty Glaze
-  const renderVisualFXOverlay = () => (
-    <>
-      {beautyEnabled && (
-        <div
-          className="pointer-events-none absolute inset-0 z-[2]"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 40%, rgba(255,244,248,0.06), rgba(255,228,240,0.02) 60%, transparent 100%)',
-          }}
-        />
-      )}
-      {virtualBg !== 'none' && (
-        <div
-          className={`pointer-events-none absolute inset-0 z-[5] transition-opacity ${
-            virtualBg === 'nebula'
-              ? 'shadow-[inset_0_0_90px_rgba(34,211,238,0.42),inset_0_0_140px_rgba(168,85,247,0.36)]'
-              : virtualBg === 'crystal'
-              ? 'border-4 border-cyan-300/35 shadow-[inset_0_0_65px_rgba(56,189,248,0.4)]'
-              : 'shadow-[inset_0_0_80px_rgba(244,114,182,0.42),inset_0_0_120px_rgba(34,211,238,0.32)]'
-          }`}
-        />
-      )}
-      {effectPreset === 'halo' && (
-        <div className="pointer-events-none absolute inset-2 z-[6] rounded-3xl border border-cyan-300/45 shadow-[0_0_32px_rgba(34,211,238,0.28)]" />
-      )}
-      {effectPreset === 'prism3d' && (
-        <div className="pointer-events-none absolute inset-0 z-[6]">
-          <div className="absolute top-16 left-3 w-12 h-12 rounded-xl border border-cyan-300/50 bg-cyan-400/10 rotate-12" />
-          <div className="absolute top-24 right-4 w-10 h-10 rounded-full border border-pink-400/55 bg-pink-400/10" />
-          <div className="absolute bottom-36 right-4 w-14 h-14 rounded-2xl border border-purple-400/50 bg-purple-500/10 -rotate-12" />
-        </div>
-      )}
-      {effectPreset === 'starlight' && (
-        <div className="pointer-events-none absolute inset-0 z-[6]">
-          <Sparkles className="absolute top-20 left-4 w-5 h-5 text-cyan-300/75" />
-          <Star className="absolute top-28 right-5 w-4 h-4 text-pink-300/80 fill-current" />
-          <Sparkles className="absolute bottom-40 right-5 w-6 h-6 text-purple-300/75" />
-        </div>
-      )}
-      {effectPreset === 'hologrid' && (
-        <div className="pointer-events-none absolute inset-3 z-[6] rounded-2xl border border-dashed border-cyan-300/40" />
-      )}
-    </>
-  );
+  // Camera renders 100% natural without beauty glaze or overlay filters
+  const renderVisualFXOverlay = () => null;
 
   // =========================================================================
   // 1. POST-LIVE SUMMARY SCREEN (100% × 100% Fullscreen Aurora Glass)
@@ -5490,7 +5418,7 @@ export const LivePage: React.FC<LivePageProps> = ({
     return (
       <div
         onClick={handleViewportFullscreen}
-        className="fixed inset-0 z-40 w-[100vw] h-[100dvh] m-0 p-0 aurora-canvas-dark flex items-center justify-center overflow-hidden select-none"
+        className="fixed inset-0 z-40 w-full h-[100dvh] m-0 p-0 bg-black flex items-center justify-center overflow-hidden select-none"
       >
         <div
           ref={liveStageRef}
@@ -5511,36 +5439,22 @@ export const LivePage: React.FC<LivePageProps> = ({
           }}
           className="relative w-full h-full m-0 p-0 overflow-hidden flex flex-col justify-between"
         >
-          {/* Fullscreen Edge-to-Edge Live Camera Preview — Creative Video Pipeline */}
+          {/* Fullscreen Edge-to-Edge Live Camera Preview — CameraBaru */}
           {cameraPermissionState === 'denied' ? (
-            <div className="absolute inset-0 z-[1] aurora-canvas-dark pointer-events-none" />
+            <div className="absolute inset-0 z-[1] bg-black pointer-events-none" />
           ) : (
-            <>
-              <video
-                ref={videoRef}
-                autoPlay
-                muted
-                playsInline
-                disablePictureInPicture
-                disableRemotePlayback
-                onLoadedMetadata={handleVideoLoadedMetadata}
-                onLoadedData={markStreamPlaying}
-                onCanPlay={markStreamPlaying}
-                onPlaying={markStreamPlaying}
-                style={liveVideoStyle}
-                className={`absolute inset-0 z-[1] w-full h-full ${liveVideoFitClass} object-center pointer-events-none`}
-              />
-              {(!isStreamPlaying || cameraPermissionState === 'requesting' || isSwitchingCamera) && (
-                <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 pointer-events-none">
-                  <div className="w-12 h-12 rounded-full aurora-studio-ring flex items-center justify-center animate-spin">
-                    <Aperture className="w-6 h-6 text-cyan-300" />
-                  </div>
-                  <p className="text-xs font-semibold text-white/90 drop-shadow">
-                    {t.live.activatingCamera}
-                  </p>
-                </div>
-              )}
-            </>
+            <CameraBaru
+              facing={facingMode}
+              onToggleFacing={handleFlipCamera}
+              hideDefaultFlipButton
+              retryKey={cameraRetryKey}
+              onVideoRef={(el) => {
+                videoRef.current = el;
+              }}
+              onStreamChange={handleCameraBaruStream}
+              onError={handleCameraBaruError}
+              onDoubleClick={handleFlipCamera}
+            />
           )}
 
           {renderVisualFXOverlay()}
@@ -5595,19 +5509,6 @@ export const LivePage: React.FC<LivePageProps> = ({
                   className="min-h-[40px] min-w-[40px] rounded-full aurora-studio-ring bg-slate-950/35 text-white flex items-center justify-center"
                 >
                   {micMuted ? <MicOff className="w-4 h-4 text-rose-300" /> : <Mic className="w-4 h-4 text-cyan-300" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBeautyEnabled((b) => !b)}
-                  aria-label={t.live.beautyAria}
-                  className={`min-h-[40px] px-2.5 rounded-full text-[11px] font-semibold flex items-center gap-1 transition ${
-                    beautyEnabled
-                      ? 'bg-gradient-to-r from-pink-500/80 to-purple-500/80 text-white border border-pink-300/50'
-                      : 'aurora-studio-ring bg-slate-950/35 text-slate-200'
-                  }`}
-                >
-                  <Wand2 className="w-3.5 h-3.5" />
-                  <span>{t.live.beautyLabel}</span>
                 </button>
               </div>
             </div>
@@ -5870,66 +5771,6 @@ export const LivePage: React.FC<LivePageProps> = ({
                   </div>
                 )}
               </div>
-
-              {/* Row 3: Studio Tabs (Filter / Efek 3D / Latar) */}
-              <div className="space-y-1.5 pt-1 border-t border-white/10">
-                <div className="flex items-center gap-2">
-                  {(['filter', 'efek', 'latar'] as const).map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setPrepStudioTab(tab)}
-                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg transition ${
-                        prepStudioTab === tab ? 'bg-white/20 text-white' : 'text-slate-300'
-                      }`}
-                    >
-                      {tab === 'filter' ? t.live.tabFilter : tab === 'efek' ? t.live.tabEffect : t.live.tabBg}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                  {prepStudioTab === 'filter' &&
-                    Object.entries(LIVE_FILTERS).map(([key, cfg]) => (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setFilterPreset(key)}
-                        className={`min-h-[32px] px-3 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 ${
-                          filterPreset === key ? 'crystal-btn text-slate-950' : 'bg-white/10 text-slate-200'
-                        }`}
-                      >
-                        {translateFilterLabel(cfg.label)}
-                      </button>
-                    ))}
-                  {prepStudioTab === 'efek' &&
-                    HOLO_EFFECTS.map((ef) => (
-                      <button
-                        key={ef.id}
-                        type="button"
-                        onClick={() => setEffectPreset(ef.id)}
-                        className={`min-h-[32px] px-3 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 ${
-                          effectPreset === ef.id ? 'crystal-btn text-slate-950' : 'bg-white/10 text-slate-200'
-                        }`}
-                      >
-                        {translateFilterLabel(ef.label)}
-                      </button>
-                    ))}
-                  {prepStudioTab === 'latar' &&
-                    VIRTUAL_BACKGROUNDS.map((bg) => (
-                      <button
-                        key={bg.id}
-                        type="button"
-                        onClick={() => setVirtualBg(bg.id)}
-                        className={`min-h-[32px] px-3 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 ${
-                          virtualBg === bg.id ? 'crystal-btn text-slate-950' : 'bg-white/10 text-slate-200'
-                        }`}
-                      >
-                        {translateFilterLabel(bg.label)}
-                      </button>
-                    ))}
-                </div>
-              </div>
             </div>
 
             {/* Primary CTA: MULAI LIVE */}
@@ -6075,7 +5916,7 @@ export const LivePage: React.FC<LivePageProps> = ({
   return (
     <div
       onClick={handleViewportFullscreen}
-      className="fixed inset-0 z-40 w-[100vw] h-[100dvh] m-0 p-0 aurora-canvas-dark flex items-center justify-center overflow-hidden select-none"
+      className="fixed inset-0 z-40 w-full h-[100dvh] m-0 p-0 bg-black flex items-center justify-center overflow-hidden select-none"
     >
       <div
         ref={liveStageRef}
@@ -6099,23 +5940,20 @@ export const LivePage: React.FC<LivePageProps> = ({
               <div className="relative w-full h-full overflow-hidden aurora-canvas-dark">
                 {isHost && cameraPermissionState !== 'denied' ? (
                   <>
-                    <video
-                      ref={videoRef}
-                      autoPlay
-                      muted
-                      playsInline
-                      disablePictureInPicture
-                      disableRemotePlayback
-                      onLoadedMetadata={handleVideoLoadedMetadata}
-                      onLoadedData={markStreamPlaying}
-                      onCanPlay={markStreamPlaying}
-                      onPlaying={markStreamPlaying}
-                      style={liveVideoStyle}
-                      className={`w-full h-full ${liveVideoFitClass} object-center pointer-events-none ${
-                        hostCamOff ? 'opacity-0' : 'opacity-100'
-                      }`}
+                    <CameraBaru
+                      embedded
+                      hidden={hostCamOff}
+                      facing={facingMode}
+                      onToggleFacing={handleFlipCamera}
+                      hideDefaultFlipButton
+                      retryKey={cameraRetryKey}
+                      onVideoRef={(el) => {
+                        videoRef.current = el;
+                      }}
+                      onStreamChange={handleCameraBaruStream}
+                      onError={handleCameraBaruError}
                     />
-                    {hostCamOff ? (
+                    {hostCamOff && (
                       <div className="absolute inset-0 flex flex-col items-center justify-center p-2 text-center pointer-events-none">
                         <img
                           src={activeStream.host.avatarUrl}
@@ -6127,14 +5965,6 @@ export const LivePage: React.FC<LivePageProps> = ({
                           {activeStream.host.displayName}
                         </p>
                       </div>
-                    ) : (
-                      (!isStreamPlaying || cameraPermissionState === 'requesting' || isSwitchingCamera) && (
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                          <div className="w-9 h-9 rounded-full aurora-studio-ring flex items-center justify-center animate-spin">
-                            <Aperture className="w-4 h-4 text-cyan-300" />
-                          </div>
-                        </div>
-                      )
                     )}
                   </>
                 ) : isHost ? (
@@ -6367,6 +6197,21 @@ export const LivePage: React.FC<LivePageProps> = ({
             hostVideoRef={videoRef}
             hostVideoStyle={liveVideoStyle}
             hostVideoFitClass={liveVideoFitClass}
+            hostCameraNode={
+              <CameraBaru
+                embedded
+                hidden={hostCamOff}
+                facing={facingMode}
+                onToggleFacing={handleFlipCamera}
+                hideDefaultFlipButton
+                retryKey={cameraRetryKey}
+                onVideoRef={(el) => {
+                  videoRef.current = el;
+                }}
+                onStreamChange={handleCameraBaruStream}
+                onError={handleCameraBaruError}
+              />
+            }
             onHostVideoLoadedMetadata={handleVideoLoadedMetadata}
             onHostVideoPlaying={markStreamPlaying}
             onRetryHostCamera={() => void startCamera(facingMode)}
@@ -6418,26 +6263,22 @@ export const LivePage: React.FC<LivePageProps> = ({
             onDisableMultiGuest={() => void handleConfigureMultiGuest({ enabled: false })}
           />
         ) : isHost && cameraPermissionState !== 'denied' ? (
-          /* NORMAL VERTICAL 9:16 CAMERA STAGE — Always-Mounted Creative Video Pipeline */
+          /* NORMAL VERTICAL CAMERA STAGE — CameraBaru */
           <>
-            <video
-              ref={videoRef}
-              autoPlay
-              muted
-              playsInline
-              disablePictureInPicture
-              disableRemotePlayback
-              onLoadedMetadata={handleVideoLoadedMetadata}
-              onLoadedData={markStreamPlaying}
-              onCanPlay={markStreamPlaying}
-              onPlaying={markStreamPlaying}
-              style={liveVideoStyle}
-              className={`absolute inset-0 z-[1] w-full h-full ${liveVideoFitClass} object-center pointer-events-none ${
-                hostCamOff ? 'opacity-0' : 'opacity-100'
-              }`}
+            <CameraBaru
+              hidden={hostCamOff}
+              facing={facingMode}
+              onToggleFacing={handleFlipCamera}
+              hideDefaultFlipButton
+              retryKey={cameraRetryKey}
+              onVideoRef={(el) => {
+                videoRef.current = el;
+              }}
+              onStreamChange={handleCameraBaruStream}
+              onError={handleCameraBaruError}
             />
-            {hostCamOff ? (
-              <div className="absolute inset-0 z-[2] aurora-canvas-dark flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+            {hostCamOff && (
+              <div className="absolute inset-0 z-[2] bg-black flex flex-col items-center justify-center p-6 text-center pointer-events-none">
                 <img
                   src={activeStream.host.avatarUrl}
                   alt={activeStream.host.displayName}
@@ -6446,14 +6287,6 @@ export const LivePage: React.FC<LivePageProps> = ({
                 />
                 <p className="mt-3 text-sm font-bold text-white">{activeStream.host.displayName}</p>
               </div>
-            ) : (
-              (!isStreamPlaying || cameraPermissionState === 'requesting' || isSwitchingCamera) && (
-                <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 pointer-events-none">
-                  <div className="w-12 h-12 rounded-full aurora-studio-ring flex items-center justify-center animate-spin">
-                    <Aperture className="w-6 h-6 text-cyan-300" />
-                  </div>
-                </div>
-              )
             )}
           </>
         ) : isHost ? (
@@ -7625,93 +7458,6 @@ export const LivePage: React.FC<LivePageProps> = ({
           </div>
         )}
 
-        {/* DRAWER: Efek 3D, Filter, Beauty & Virtual BG */}
-        {showEffectsSheet && (
-          <div
-            data-no-tap
-            className="absolute inset-x-3 bottom-16 z-30 rounded-2xl holo-glass holo-border p-3.5 space-y-3"
-          >
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-                <span>{t.live.effectsSheetTitle}</span>
-              </p>
-              <button
-                type="button"
-                onClick={() => setShowEffectsSheet(false)}
-                aria-label={t.common.close}
-                className="text-white/75 hover:text-white p-1"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-200">{t.live.visualFilterLabel}</span>
-              <button
-                type="button"
-                onClick={() => void handleSyncRoomSettings({ beautyEnabled: !beautyEnabled })}
-                className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold ${
-                  beautyEnabled ? 'bg-pink-500/35 border border-pink-300/50 text-pink-100' : 'bg-white/10 text-slate-300'
-                }`}
-              >
-                {fmt(t.live.beautyStatusLabel, { status: beautyEnabled ? t.live.statusOn : t.live.statusOff })}
-              </button>
-            </div>
-
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-              {Object.entries(LIVE_FILTERS).map(([key, cfg]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => void handleSyncRoomSettings({ filterPreset: key })}
-                  className={`min-h-[32px] px-3 rounded-lg text-[11px] font-semibold shrink-0 ${
-                    filterPreset === key ? 'crystal-btn text-slate-950' : 'bg-white/10 text-slate-200'
-                  }`}
-                >
-                  {translateFilterLabel(cfg.label)}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-1">
-              <span className="text-[11px] font-semibold text-slate-200">{t.live.holoEffectsLabel}</span>
-              <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-                {HOLO_EFFECTS.map((ef) => (
-                  <button
-                    key={ef.id}
-                    type="button"
-                    onClick={() => void handleSyncRoomSettings({ effectPreset: ef.id })}
-                    className={`min-h-[32px] px-3 rounded-lg text-[11px] font-semibold shrink-0 ${
-                      effectPreset === ef.id ? 'crystal-btn text-slate-950' : 'bg-white/10 text-slate-200'
-                    }`}
-                  >
-                    {translateFilterLabel(ef.label)}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <span className="text-[11px] font-semibold text-slate-200">{t.live.virtualFrameLabel}</span>
-              <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-                {VIRTUAL_BACKGROUNDS.map((bg) => (
-                  <button
-                    key={bg.id}
-                    type="button"
-                    onClick={() => void handleSyncRoomSettings({ virtualBg: bg.id })}
-                    className={`min-h-[32px] px-3 rounded-lg text-[11px] font-semibold shrink-0 ${
-                      virtualBg === bg.id ? 'crystal-btn text-slate-950' : 'bg-white/10 text-slate-200'
-                    }`}
-                  >
-                    {translateFilterLabel(bg.label)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
         {renderUnifiedGiftDrawer()}
 
         {/* DRAWER: Pengaturan LIVE & Kontrol Tambahan */}
@@ -7776,15 +7522,6 @@ export const LivePage: React.FC<LivePageProps> = ({
                   </button>
                 </>
               )}
-
-              <button
-                type="button"
-                onClick={() => setLiveFitMode((m) => (m === 'contain' ? 'cover' : 'contain'))}
-                className="rounded-xl bg-white/10 hover:bg-white/15 py-2.5 px-2 flex flex-col items-center gap-1 text-[11px] text-white"
-              >
-                <Maximize2 className="w-4 h-4 text-purple-300" />
-                <span>{liveFitMode === 'contain' ? t.live.ratioOriginalLabel : t.live.ratioFullscreenLabel}</span>
-              </button>
 
               <button
                 type="button"
@@ -7892,19 +7629,6 @@ export const LivePage: React.FC<LivePageProps> = ({
               >
                 <Swords className="w-4 h-4 text-pink-300" />
                 <span className="truncate max-w-full text-center">{t.live.pkBtnAria}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  closeAllSheets();
-                  setShowEffectsSheet(true);
-                }}
-                aria-label={t.live.effectsBtnAria}
-                className="rounded-xl bg-white/10 hover:bg-white/15 py-2.5 px-2 flex flex-col items-center gap-1 text-[11px] text-white"
-              >
-                <Sparkles className="w-4 h-4 text-purple-200" />
-                <span className="truncate max-w-full text-center">{t.live.effectsBtnAria}</span>
               </button>
 
               {isHost && (

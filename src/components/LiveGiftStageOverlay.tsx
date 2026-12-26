@@ -23,15 +23,6 @@ const LazyLegendaryLionStage = React.lazy(() =>
   import('./LegendaryLionStage').then((m) => ({ default: m.LegendaryLionStage }))
 );
 
-const loadCrystalPalaceStage = () =>
-  import('./CrystalPalaceStage').then((m) => ({ default: m.CrystalPalaceStage }));
-
-const LazyCrystalPalaceStage = React.lazy(loadCrystalPalaceStage);
-
-export function preloadCrystalPalaceStage(): void {
-  void loadCrystalPalaceStage();
-}
-
 export { GiftIconWithSenderIdentity };
 
 interface LiveGiftStageOverlayProps {
@@ -222,14 +213,6 @@ export function inferGiftVisualAndCategory(
   if (lower.includes('royal_coffee') || lower.includes('royal coffee')) {
     return { visualKey: 'royal_coffee', category: 'Futuristic Drinks' };
   }
-  if (
-    lower.includes('crystal_palace') ||
-    lower.includes('crystal palace') ||
-    lower.includes('istana_kristal') ||
-    lower.includes('istana kristal')
-  ) {
-    return { visualKey: 'crystal_palace', category: 'Fantasy & Magic' };
-  }
   if (lower.includes('strawberry') || lower.includes('stroberi')) {
     return { visualKey: 'crystal_strawberry', category: 'Futuristic Fruits' };
   }
@@ -346,48 +329,7 @@ export const LiveGiftStageOverlay: React.FC<LiveGiftStageOverlayProps> = ({
   );
   const handleSelectSender = onSelectSender ? () => onSelectSender(specialGift) : undefined;
 
-  // 0. JIVLO VISUAL ENGINE 1.0 FULLSCREEN CRYSTAL PALACE (25,000 Star, 5s 9:16, no text)
-  if (visualKey === 'crystal_palace') {
-    return (
-      <>
-        {renderSlideNotificationStack()}
-        <div
-          key={specialGift.id}
-          data-visual-engine-level={effectConfig.level}
-          data-testid="crystal-palace-stage"
-          className="pointer-events-none fixed inset-0 z-[50]"
-        >
-          <React.Suspense
-            fallback={
-              <div className="pointer-events-none fixed inset-0 flex items-center justify-center bg-[#060918]/90 overflow-hidden select-none">
-                <div
-                  style={{
-                    width: 'min(100vw, calc(100dvh * 9 / 16))',
-                    height: 'min(100dvh, calc(100vw * 16 / 9))',
-                  }}
-                  className="relative overflow-hidden"
-                >
-                  <img
-                    src="/assets/aistudio/Screenshot_20261212-192237_5a00d71f.png"
-                    alt="Istana Kristal"
-                    draggable={false}
-                    className="w-full h-full object-contain select-none"
-                  />
-                </div>
-              </div>
-            }
-          >
-            <LazyCrystalPalaceStage
-              muted={soundMuted}
-              lightweightMode={lightweightMode}
-            />
-          </React.Suspense>
-        </div>
-      </>
-    );
-  }
-
-  // 0b. JIVLO VISUAL ENGINE 1.0 LEGENDARY 3D LION SHOWCASE (explicitly requested via visualKey)
+  // 0. JIVLO VISUAL ENGINE 1.0 LEGENDARY 3D LION SHOWCASE (explicitly requested via visualKey)
   if (visualKey === 'legendary_lion_demo') {
     return (
       <>

@@ -114,6 +114,7 @@ export interface MultiGuestStageGridProps {
   hostVideoRef: React.RefObject<HTMLVideoElement | null>;
   hostVideoStyle: React.CSSProperties;
   hostVideoFitClass: string;
+  hostCameraNode?: React.ReactNode;
   onHostVideoLoadedMetadata: (e: React.SyntheticEvent<HTMLVideoElement>) => void;
   onHostVideoPlaying: () => void;
   onRetryHostCamera: () => void;
@@ -167,6 +168,7 @@ export const MultiGuestStageGrid: React.FC<MultiGuestStageGridProps> = ({
   hostVideoRef,
   hostVideoStyle,
   hostVideoFitClass,
+  hostCameraNode,
   onHostVideoLoadedMetadata,
   onHostVideoPlaying,
   onRetryHostCamera,
@@ -545,29 +547,35 @@ export const MultiGuestStageGrid: React.FC<MultiGuestStageGridProps> = ({
         {/* Real-time Video / Avatar Layer */}
         {isLocalHostTile ? (
           cameraPermissionState !== 'denied' && !participant.camOff ? (
-            <>
-              <video
-                ref={hostVideoRef}
-                autoPlay
-                muted
-                playsInline
-                disablePictureInPicture
-                disableRemotePlayback
-                onLoadedMetadata={onHostVideoLoadedMetadata}
-                onLoadedData={onHostVideoPlaying}
-                onCanPlay={onHostVideoPlaying}
-                onPlaying={onHostVideoPlaying}
-                style={hostVideoStyle}
-                className={`w-full h-full ${hostVideoFitClass} object-center pointer-events-none`}
-              />
-              {(!isStreamPlaying || cameraPermissionState === 'requesting' || isSwitchingCamera) && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="w-7 h-7 rounded-full aurora-studio-ring flex items-center justify-center animate-spin">
-                    <Aperture className="w-3.5 h-3.5 text-cyan-300" />
+            hostCameraNode ? (
+              <div className="relative w-full h-full overflow-hidden">
+                {hostCameraNode}
+              </div>
+            ) : (
+              <>
+                <video
+                  ref={hostVideoRef}
+                  autoPlay
+                  muted
+                  playsInline
+                  disablePictureInPicture
+                  disableRemotePlayback
+                  onLoadedMetadata={onHostVideoLoadedMetadata}
+                  onLoadedData={onHostVideoPlaying}
+                  onCanPlay={onHostVideoPlaying}
+                  onPlaying={onHostVideoPlaying}
+                  style={hostVideoStyle}
+                  className={`w-full h-full ${hostVideoFitClass} object-center pointer-events-none`}
+                />
+                {(!isStreamPlaying || cameraPermissionState === 'requesting' || isSwitchingCamera) && (
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="w-7 h-7 rounded-full aurora-studio-ring flex items-center justify-center animate-spin">
+                      <Aperture className="w-3.5 h-3.5 text-cyan-300" />
+                    </div>
                   </div>
-                </div>
-              )}
-            </>
+                )}
+              </>
+            )
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center gap-1.5">
               <img

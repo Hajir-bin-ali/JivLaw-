@@ -22,7 +22,6 @@ import {
   type TrackingState,
   type Vec3,
 } from './faceTrackingCore';
-import { drawFunnyClownEffect } from './funnyClownRenderer';
 
 export {
   AdaptiveFaceFilter,
@@ -1561,12 +1560,10 @@ export function drawFaceEffectsOnCanvas(
     drawLandmarkLips(ctx, m, ratio, '236, 72, 128', '244, 114, 152', 0.34, 0.12);
   }
 
-  // 5. Face Tracking AR Effects (funny-clown | aurora-crown | cyber-glasses | cat-ears | starlight-eyes | prism-halo)
+  // 5. Face Tracking AR Effects (aurora-crown | cyber-glasses | cat-ears | starlight-eyes | prism-halo)
   if (effects.faceTracking && effects.faceTracking !== 'none') {
     const arAlphaRatio = Math.max(0.05, Math.min(1, Math.max(0.55, intensityPercent / 100) * faceOpacity));
-    if (effects.faceTracking === 'funny-clown') {
-      drawFunnyClownEffect(ctx, width, height, m, arAlphaRatio);
-    } else if (effects.faceTracking === 'aurora-crown') {
+    if (effects.faceTracking === 'aurora-crown') {
       drawAuroraCrownEffect(ctx, m, arAlphaRatio, timeSec);
     } else if (effects.faceTracking === 'cyber-glasses') {
       drawCyberGlassesEffect(ctx, m, arAlphaRatio);

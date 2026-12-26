@@ -6,7 +6,7 @@ import type {
 } from '../types/google-gsi';
 
 export const GOOGLE_GIS_CLIENT_ID =
-  '893751392079-di50a66ot5e6rooi3qv51079aq6oueip.apps.googleusercontent.com';
+'116143034183-vnli825du7q6i7sm80keuksutui9oqrd.apps.googleusercontent.com';
 
 export interface GoogleGisUserProfile {
   sub?: string;

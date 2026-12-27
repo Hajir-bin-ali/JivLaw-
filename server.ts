@@ -5594,8 +5594,8 @@ async function startServer() {
       return;
     }
     const targetPost = state.posts[idx];
-    if (!isPostOwner(targetPost, req.user)) {
-      res.status(403).json({ error: 'Kamu hanya dapat menghapus video milikmu sendiri.' });
+    if (!isPostOwner(targetPost, req.user) && !isAdminUser(req.user)) {
+      res.status(403).json({ error: 'Hanya pemilik video atau admin yang dapat menghapus video ini.' });
       return;
     }
 
@@ -7066,11 +7066,25 @@ async function startServer() {
 
   app.post('/api/profiles/:id/block', requireAuth, (req: AuthedRequest, res) => {
     const me = req.user!;
-    const targetId = req.params.id;
-    const isBlocked = me.blockedUsers.includes(targetId);
-    me.blockedUsers = isBlocked ? me.blockedUsers.filter((id) => id !== targetId) : [...me.blockedUsers, targetId];
+    const targetId = String(req.params.id || '').trim();
+    if (!targetId) {
+      res.status(400).json({ error: 'ID pengguna tidak valid.' });
+      return;
+    }
+    if (targetId === me.id) {
+      res.status(400).json({ error: 'Kamu tidak dapat memblokir akunmu sendiri.' });
+      return;
+    }
+    const alreadyBlocked = me.blockedUsers.includes(targetId);
+    const forceBlock = req.body?.forceBlock === true;
+    const nextBlocked = forceBlock ? true : !alreadyBlocked;
+    me.blockedUsers = nextBlocked
+      ? alreadyBlocked
+        ? me.blockedUsers
+        : [...me.blockedUsers, targetId]
+      : me.blockedUsers.filter((id) => id !== targetId);
     store.persist();
-    res.json({ isBlocked: !isBlocked, blockedUsers: me.blockedUsers });
+    res.json({ isBlocked: nextBlocked, blockedUsers: me.blockedUsers });
   });
 
   app.post('/api/profiles/:id/report', requireAuth, (req: AuthedRequest, res) => {

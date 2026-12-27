@@ -305,50 +305,6 @@ export async function exchangeSupabaseAccessToken(
   return reqPromise;
 }
 
-export async function exchangeGoogleGisAuth(payload: {
-  idToken?: string;
-  accessToken?: string;
-}): Promise<{
-  token: string;
-  refreshToken?: string;
-  user: UserProfile;
-  googleProfile?: { name: string; email: string; picture: string };
-} | null> {
-  const res = await fetch('/api/auth/google-gis', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const data = (await res.json().catch(() => ({}))) as {
-    token?: string;
-    refreshToken?: string;
-    user?: UserProfile;
-    googleProfile?: { name: string; email: string; picture: string };
-    error?: string;
-    code?: string;
-  };
-  if (!res.ok) {
-    throw new ApiError(
-      data.error || `Gagal memverifikasi login Google (${res.status})`,
-      res.status,
-      data.code
-    );
-  }
-  if (!data.token || !data.user) return null;
-  saveAuthSession({
-    token: data.token,
-    refreshToken: data.refreshToken,
-    user: data.user,
-  });
-  jivlawSocket.authenticate();
-  return {
-    token: data.token,
-    refreshToken: data.refreshToken,
-    user: data.user,
-    googleProfile: data.googleProfile,
-  };
-}
-
 function shouldSkipAutoRefresh(path: string): boolean {
   return (
     path.startsWith('/api/auth/login') ||
@@ -356,7 +312,6 @@ function shouldSkipAutoRefresh(path: string): boolean {
     path.startsWith('/api/auth/refresh') ||
     path.startsWith('/api/auth/logout') ||
     path.startsWith('/api/auth/supabase-session') ||
-    path.startsWith('/api/auth/google-gis') ||
     path.startsWith('/api/auth/facebook/') ||
     path.startsWith('/api/auth/whatsapp/') ||
     path.startsWith('/api/auth/forgot-password') ||

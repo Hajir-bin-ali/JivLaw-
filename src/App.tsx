@@ -656,6 +656,23 @@ export default function App() {
               activeSession = (await getOrRefreshSupabaseSession()) || activeSession;
               if (!active) return;
             }
+            const isGoogleSession =
+              activeSession.user?.app_metadata?.provider === 'google' ||
+              Boolean(
+                Array.isArray(activeSession.user?.identities) &&
+                  activeSession.user.identities.some((id) => id?.provider === 'google')
+              );
+            if (isGoogleSession && activeSession.user) {
+              lastSyncedSupaTokenRef.current = activeSession.access_token;
+              initialSessionCheckDoneRef.current = true;
+              applyAuthenticatedUser(
+                mapSupabaseUserToProfile(activeSession.user),
+                null,
+                null,
+                { redirectToFeed: hadOAuthRedirectParams }
+              );
+              return;
+            }
             try {
               lastSyncedSupaTokenRef.current = activeSession.access_token;
               const exchanged = await exchangeSupabaseAccessToken(activeSession.access_token);
@@ -733,10 +750,29 @@ export default function App() {
         session?.access_token
       ) {
         const hadToken = Boolean(getAuthToken());
-        if (lastSyncedSupaTokenRef.current === session.access_token && hadToken) {
+        if (
+          lastSyncedSupaTokenRef.current === session.access_token &&
+          (hadToken || initialSessionCheckDoneRef.current)
+        ) {
           return;
         }
         lastSyncedSupaTokenRef.current = session.access_token;
+        const isGoogleSession =
+          session.user?.app_metadata?.provider === 'google' ||
+          Boolean(
+            Array.isArray(session.user?.identities) &&
+              session.user.identities.some((id) => id?.provider === 'google')
+          );
+        if (isGoogleSession && session.user) {
+          initialSessionCheckDoneRef.current = true;
+          applyAuthenticatedUser(
+            mapSupabaseUserToProfile(session.user),
+            null,
+            null,
+            { redirectToFeed: event === 'SIGNED_IN' }
+          );
+          return;
+        }
         try {
           const exchanged = await exchangeSupabaseAccessToken(session.access_token);
           if (!active) return;

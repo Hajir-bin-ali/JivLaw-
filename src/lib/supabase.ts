@@ -243,47 +243,19 @@ export async function signInWithGoogleOAuth(options?: {
   if (!supabase) {
     throw new Error('Konfigurasi Supabase OAuth belum aktif pada environment.');
   }
-  const browserCallback =
-    typeof window !== 'undefined' && !isLocalhostUrl(window.location.origin)
-      ? `${window.location.origin}/api/auth/supabase-callback`
-      : undefined;
-  const optionCallback =
-    options?.redirectTo && !isLocalhostUrl(options.redirectTo) ? options.redirectTo : undefined;
   const effectiveRedirectTo =
-    optionCallback ||
-    browserCallback ||
     options?.redirectTo ||
-    (typeof window !== 'undefined'
-      ? `${window.location.origin}/api/auth/supabase-callback`
-      : undefined);
+    (typeof window !== 'undefined' ? window.location.origin : undefined);
 
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
       redirectTo: effectiveRedirectTo,
-      skipBrowserRedirect: options?.skipBrowserRedirect ?? true,
-      queryParams: {
-        prompt: options?.promptSelectAccount === false ? 'consent' : 'select_account',
-        access_type: 'offline',
-      },
+      skipBrowserRedirect: options?.skipBrowserRedirect ?? false,
     },
   });
   if (error) throw error;
-  if (!data?.url) return null;
-
-  if (effectiveRedirectTo && !isLocalhostUrl(effectiveRedirectTo)) {
-    try {
-      const parsedAuthUrl = new URL(data.url);
-      const currentRedirectTo = parsedAuthUrl.searchParams.get('redirect_to');
-      if (!currentRedirectTo || isLocalhostUrl(currentRedirectTo)) {
-        parsedAuthUrl.searchParams.set('redirect_to', effectiveRedirectTo);
-        return parsedAuthUrl.toString();
-      }
-    } catch {
-      // Return data.url as-is if URL parsing fails
-    }
-  }
-  return data.url;
+  return data?.url || null;
 }
 
 export async function signInWithSupabaseGoogleIdToken(idToken: string): Promise<string | null> {

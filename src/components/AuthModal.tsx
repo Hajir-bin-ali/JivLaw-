@@ -21,7 +21,6 @@ import {
   ApiError,
   apiFetch,
   clearAuthSession,
-  exchangeGoogleGisAuth,
   exchangeSupabaseAccessToken,
   jivlawSocket,
   saveAuthSession,
@@ -32,13 +31,10 @@ import {
   verifyWhatsAppOtpViaServer,
 } from '../lib/integrations';
 import {
-  ensureGoogleGisLoaded,
   GOOGLE_GIS_CLIENT_ID,
   isGoogleGisReady,
-  registerGoogleCallbacks,
   renderOfficialGoogleButton,
   revokeGoogleGisSession,
-  startGoogleOAuthPopup,
   type GoogleGisUserProfile,
 } from '../lib/googleGis';
 import {
@@ -47,7 +43,7 @@ import {
   isSupabaseConfigured,
   resolveSupabaseFacebookCallback,
   signInWithFacebookOAuth,
-  signInWithSupabaseGoogleIdToken,
+  supabase,
 } from '../lib/supabase';
 import {
   formatPhoneInputOnCountrySelect,
@@ -344,8 +340,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       )
       .catch(() => undefined);
 
-    void ensureGoogleGisLoaded();
-
     return () => {
       isMountedRef.current = false;
     };
@@ -357,114 +351,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       fbPollTimerRef.current = null;
     }
   }, []);
-
-  const completeGoogleGisLogin = useCallback(
-    async (payload: {
-      idToken?: string;
-      accessToken?: string;
-      decodedProfile?: GoogleGisUserProfile | null;
-    }) => {
-      if (googleCompletedRef.current) return;
-      googleCompletedRef.current = true;
-      setGoogleLoading(true);
-      setError(null);
-      try {
-        // Optional Supabase ID token sync when an ID token is available (no redirect_uri)
-        if (payload.idToken && isSupabaseConfigured) {
-          void signInWithSupabaseGoogleIdToken(payload.idToken);
-        }
-
-        const exchanged = await exchangeGoogleGisAuth({
-          idToken: payload.idToken,
-          accessToken: payload.accessToken,
-        });
-
-        if (!exchanged?.user) {
-          throw new Error('GOOGLE_LOGIN_FAILED');
-        }
-
-        const resolvedProfile: GoogleGisUserProfile = {
-          name:
-            exchanged.googleProfile?.name ||
-            payload.decodedProfile?.name ||
-            exchanged.user.displayName ||
-            'Google User',
-          email:
-            exchanged.googleProfile?.email ||
-            payload.decodedProfile?.email ||
-            exchanged.user.email ||
-            '',
-          picture:
-            exchanged.googleProfile?.picture ||
-            payload.decodedProfile?.picture ||
-            exchanged.user.avatarUrl ||
-            '',
-          accessToken: payload.accessToken,
-          idToken: payload.idToken,
-        };
-
-        if (isMountedRef.current) {
-          setGooglePopupBlocked(false);
-          setGoogleAuthSuccess({
-            profile: resolvedProfile,
-            user: exchanged.user,
-          });
-        }
-      } catch (err) {
-        googleCompletedRef.current = false;
-        const msg = (err as Error).message || '';
-        setError(translateError(msg) || t.auth.googleFailedError || 'Gagal masuk dengan Google.');
-      } finally {
-        if (isMountedRef.current) {
-          setGoogleLoading(false);
-        }
-      }
-    },
-    [t.auth.googleFailedError, translateError]
-  );
-
-  useEffect(() => {
-    let active = true;
-    const wireCallbacks = () => {
-      if (!active || !isGoogleGisReady()) return;
-      registerGoogleCallbacks({
-        onCredential: (credential, decoded) => {
-          void completeGoogleGisLogin({ idToken: credential, decodedProfile: decoded });
-        },
-        onAccessToken: (accessToken) => {
-          void completeGoogleGisLogin({ accessToken });
-        },
-        onError: (code, message) => {
-          if (!isMountedRef.current) return;
-          setGoogleLoading(false);
-          if (code === 'GOOGLE_LOGIN_CANCELLED') {
-            setError(t.auth.googleCancelledError || 'Pemilihan akun Google dibatalkan.');
-          } else if (code === 'GOOGLE_POPUP_BLOCKED') {
-            setGooglePopupBlocked(true);
-            setError(
-              t.auth.googlePopupBlockedError ||
-                message ||
-                'Popup login Google diblokir oleh browser. Gunakan tombol Google resmi di bawah atau izinkan popup.'
-            );
-          } else {
-            setError(message || t.auth.googleFailedError || 'Gagal masuk dengan Google.');
-          }
-        },
-      });
-    };
-
-    if (isGoogleGisReady()) {
-      wireCallbacks();
-    } else {
-      void ensureGoogleGisLoaded().then((ready) => {
-        if (ready) wireCallbacks();
-      });
-    }
-
-    return () => {
-      active = false;
-    };
-  }, [completeGoogleGisLogin, t.auth.googleCancelledError, t.auth.googleFailedError, t.auth.googlePopupBlockedError]);
 
   useEffect(() => {
     if (!googlePopupBlocked || !googleFallbackBtnRef.current) return;
@@ -615,58 +501,35 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     };
   }, [clearFbPolling, onSuccess, t, translateError]);
 
-  const handleGoogleGisSignIn = () => {
+  const handleGoogleGisSignIn = async () => {
     setError(null);
     setInfo(null);
     setGooglePopupBlocked(false);
     googleCompletedRef.current = false;
 
-    if (!isGoogleGisReady()) {
-      setGoogleLoading(true);
-      void ensureGoogleGisLoaded().then((ready) => {
-        if (!isMountedRef.current) return;
-        setGoogleLoading(false);
-        if (!ready) {
-          setError(
-            t.auth.googleGisNotReadyError ||
-              'Library Google Identity Services (accounts.google.com/gsi/client) gagal dimuat. Periksa koneksi lalu coba lagi.'
-          );
-          return;
-        }
-        setInfo(
-          t.auth.googleGisReadyInfo ||
-            'Layanan Google sudah siap. Silakan klik tombol "Sign in with Google" sekali lagi.'
-        );
-      });
+    if (!supabase || !isSupabaseConfigured) {
+      setError(
+        t.auth.googleFailedError ||
+          'Konfigurasi Supabase OAuth belum aktif pada environment.'
+      );
       return;
     }
 
-    // Call synchronously inside user click stack (zero await before window.open)
     setGoogleLoading(true);
-    startGoogleOAuthPopup({
-      onCredential: (credential, decoded) => {
-        void completeGoogleGisLogin({ idToken: credential, decodedProfile: decoded });
-      },
-      onAccessToken: (accessToken) => {
-        void completeGoogleGisLogin({ accessToken });
-      },
-      onError: (code, message) => {
-        if (!isMountedRef.current) return;
-        setGoogleLoading(false);
-        if (code === 'GOOGLE_LOGIN_CANCELLED') {
-          setError(t.auth.googleCancelledError || 'Pemilihan akun Google dibatalkan.');
-        } else if (code === 'GOOGLE_POPUP_BLOCKED') {
-          setGooglePopupBlocked(true);
-          setError(
-            t.auth.googlePopupBlockedError ||
-              message ||
-              'Popup login Google diblokir oleh browser. Gunakan tombol Google resmi di bawah atau izinkan popup.'
-          );
-        } else {
-          setError(message || t.auth.googleFailedError || 'Gagal masuk dengan Google.');
-        }
-      },
-    });
+    try {
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin,
+        },
+      });
+      if (oauthError) throw oauthError;
+    } catch (err) {
+      if (!isMountedRef.current) return;
+      const msg = (err as Error)?.message || '';
+      setError(translateError(msg) || t.auth.googleFailedError || 'Gagal masuk dengan Google.');
+      setGoogleLoading(false);
+    }
   };
 
   const handleGoogleGisSignOut = () => {

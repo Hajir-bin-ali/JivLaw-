@@ -135,8 +135,13 @@ export const ShareActionSheet: React.FC<ShareActionSheetProps> = ({
   const isOwner = Boolean(
     currentUser &&
       (currentUser.id === post.authorId ||
-        (post.author?.id && currentUser.id === post.author.id))
+        (post.author?.id && currentUser.id === post.author.id) ||
+        (currentUser.supabaseUserId && post.authorId === currentUser.supabaseUserId))
   );
+  const isAdmin = Boolean(
+    currentUser && (currentUser.isAdmin === true || currentUser.role === 'admin')
+  );
+  const canDelete = isOwner || isAdmin;
 
   const [entered, setEntered] = useState(false);
   const [subView, setSubView] = useState<SheetSubView>('menu');
@@ -373,7 +378,7 @@ export const ShareActionSheet: React.FC<ShareActionSheetProps> = ({
   };
 
   const handleConfirmDelete = async () => {
-    if (!isOwner) return;
+    if (!canDelete) return;
     setBusyAction('delete');
     try {
       const res = await apiFetch<{
@@ -382,14 +387,18 @@ export const ShareActionSheet: React.FC<ShareActionSheetProps> = ({
         deletedStoragePath?: string;
       }>(`/api/posts/${post.id}`, { method: 'DELETE' });
       if (isSupabaseConfigured) {
-        await deletePostFromSupabase(
-          post.id,
-          res.deletedVideoUrl || post.videoUrl,
-          res.deletedStoragePath || post.storagePath
-        );
+        try {
+          await deletePostFromSupabase(
+            post.id,
+            res.deletedVideoUrl || post.videoUrl,
+            res.deletedStoragePath || post.storagePath
+          );
+        } catch {
+          // Server-side service role deletion already runs inside DELETE /api/posts/:id
+        }
       }
       onPostDeleted(post.id);
-      onNotify('Video berhasil dihapus');
+      onNotify('Video terhapus');
       animateClose();
     } catch (err) {
       const msg = (err as Error).message;
@@ -684,20 +693,6 @@ export const ShareActionSheet: React.FC<ShareActionSheetProps> = ({
                         Edit
                       </span>
                     </button>
-
-                    {/* Hapus */}
-                    <button
-                      type="button"
-                      onClick={() => setSubView('confirm-delete')}
-                      className="w-[64px] shrink-0 flex flex-col items-center gap-2 active:scale-95 transition-transform"
-                    >
-                      <span className="w-[52px] h-[52px] rounded-full bg-[#2A2A2D] hover:bg-[#343438] flex items-center justify-center transition-colors">
-                        <Trash2 className="w-[22px] h-[22px] text-white" strokeWidth={1.6} />
-                      </span>
-                      <span className="text-[11px] leading-[1.2] text-white/85 text-center">
-                        Hapus
-                      </span>
-                    </button>
                   </>
                 ) : (
                   <>
@@ -787,6 +782,22 @@ export const ShareActionSheet: React.FC<ShareActionSheetProps> = ({
                     Kode QR
                   </span>
                 </button>
+
+                {/* Hapus (Pemilik Video atau Admin) */}
+                {canDelete && (
+                  <button
+                    type="button"
+                    onClick={() => setSubView('confirm-delete')}
+                    className="w-[64px] shrink-0 flex flex-col items-center gap-2 active:scale-95 transition-transform"
+                  >
+                    <span className="w-[52px] h-[52px] rounded-full bg-[#2A2A2D] hover:bg-[#343438] flex items-center justify-center transition-colors">
+                      <Trash2 className="w-[22px] h-[22px] text-red-500" strokeWidth={1.8} />
+                    </span>
+                    <span className="text-[11px] leading-[1.2] text-red-400 text-center">
+                      Hapus
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -956,13 +967,13 @@ export const ShareActionSheet: React.FC<ShareActionSheetProps> = ({
             </div>
           )}
 
-          {/* SUB-VIEW: Konfirmasi Hapus (Pemilik Video) */}
-          {subView === 'confirm-delete' && isOwner && (
+          {/* SUB-VIEW: Konfirmasi Hapus (Pemilik Video atau Admin) */}
+          {subView === 'confirm-delete' && canDelete && (
             <div className="px-4 pt-1 pb-5 space-y-4">
               <div className="rounded-xl bg-[#222225] p-4 flex items-start gap-3">
-                <Trash2 className="w-5 h-5 text-[#FE2C55] shrink-0 mt-0.5" />
-                <p className="text-sm text-white/80 leading-relaxed">
-                  Video ini akan dihapus permanen dari feed dan penyimpanan. Tindakan ini tidak dapat dibatalkan.
+                <Trash2 className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                <p className="text-sm text-white/85 leading-relaxed">
+                  Hapus video ini? Video akan terhapus permanen.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2.5">

@@ -328,7 +328,7 @@ export default function GeoNamesImportPage() {
 
   return (
     <div className="min-h-screen aurora-canvas-dark text-slate-100 pb-14">
-      <header className="sticky top-0 z-20 border-b border-white/10 holo-glass px-4 py-3">
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-transparent jivlaw-transparent-bar px-4 py-3">
         <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
           <a
             href="/"

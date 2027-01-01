@@ -360,7 +360,7 @@ export const VisualEngineLabModal: React.FC<VisualEngineLabModalProps> = ({
       aria-label="JIVLO 3D STUDIO"
     >
       {!hudHidden && (
-        <header className="relative z-20 shrink-0 px-3 sm:px-5 pt-safe py-2.5 bg-[#07122a]/92 border-b border-cyan-400/25 flex items-center justify-between gap-2">
+        <header className="relative z-20 shrink-0 px-3 sm:px-5 pt-safe py-2.5 bg-transparent jivlaw-transparent-bar border-b border-cyan-400/25 flex items-center justify-between gap-2">
           <div className="min-w-0 flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-amber-400 flex items-center justify-center text-slate-950 shrink-0">
               <Sparkles className="w-4 h-4" />

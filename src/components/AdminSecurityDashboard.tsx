@@ -1092,7 +1092,7 @@ export default function AdminSecurityDashboard() {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* 3-Zone Top Utility Header */}
-        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-[#111827] px-4 lg:px-6">
+        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-transparent jivlaw-transparent-bar px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"

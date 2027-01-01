@@ -118,7 +118,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
   return (
     <div className="jivlaw-viewport-shell w-full m-0 p-0 flex flex-col overflow-hidden">
-      <div className="shrink-0 pt-safe px-3 py-2 border-b border-white/10 flex items-center justify-between">
+      <div className="shrink-0 pt-safe px-3 py-2 border-b border-white/10 bg-transparent jivlaw-transparent-bar flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}
@@ -140,7 +140,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       </div>
 
       {/* Navigation Tabs */}
-      <div className="shrink-0 grid grid-cols-4 gap-1 px-2 py-1.5 holo-glass border-b border-white/10">
+      <div className="shrink-0 grid grid-cols-4 gap-1 px-2 py-1.5 bg-transparent jivlaw-transparent-bar border-b border-white/10">
         {(
           [
             { id: 'catalog', label: t.shop.tabProducts },

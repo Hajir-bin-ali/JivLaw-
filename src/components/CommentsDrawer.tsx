@@ -306,7 +306,7 @@ export const CommentsDrawer: React.FC<CommentsDrawerProps> = ({
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 border-t border-white/10 bg-slate-950/35 pb-safe">
+        <form onSubmit={handleSubmit} className="p-4 border-t border-white/10 bg-transparent jivlaw-transparent-bar pb-safe">
           {replyTo && (
             <div className="mb-2 flex items-center justify-between text-xs text-cyan-200 bg-cyan-500/10 px-3 py-1.5 rounded-lg">
               <span>{fmt(t.comments.replyingTo, { username: replyTo.author.username })}</span>

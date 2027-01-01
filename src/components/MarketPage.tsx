@@ -1246,7 +1246,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
   return (
     <div className="jivlaw-viewport-shell w-full m-0 p-0 flex flex-col overflow-hidden pb-safe">
       {/* 1. HEADER ATAS: 1 baris (< Kembali - Profil - Jual - Cari di Jivlo Market... - GPS pin lokasi) */}
-      <header className="shrink-0 w-full pt-safe px-2.5 sm:px-3.5 pt-2.5 pb-2 border-b border-slate-200/70 dark:border-white/10 holo-glass z-10">
+      <header className="shrink-0 w-full pt-safe px-2.5 sm:px-3.5 pt-2.5 pb-2 border-b border-slate-200/70 dark:border-white/10 bg-transparent jivlaw-transparent-bar z-10">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Back to Home / Video Feed */}
@@ -1502,7 +1502,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
             aria-label={detailListing.title}
           >
             {/* Compact Top Nav */}
-            <div className="shrink-0 pt-safe px-3 py-2 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-2 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md z-10">
+            <div className="shrink-0 pt-safe px-3 py-2 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-2 bg-transparent jivlaw-transparent-bar z-10">
               <button
                 type="button"
                 onClick={() => setDetailListing(null)}

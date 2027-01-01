@@ -169,7 +169,7 @@ export const MarketLightbox: React.FC<MarketLightboxProps> = ({
       aria-label={title}
     >
       {/* Top Bar: X + "2 dari 3" + Zoom button */}
-      <div className="shrink-0 pt-safe px-4 py-3 flex items-center justify-between gap-2 bg-black/80 z-10">
+      <div className="shrink-0 pt-safe px-4 py-3 flex items-center justify-between gap-2 bg-transparent jivlaw-transparent-bar z-10">
         <button
           type="button"
           onClick={onClose}
@@ -242,7 +242,7 @@ export const MarketLightbox: React.FC<MarketLightboxProps> = ({
       </div>
 
       {/* Bottom Bar: Product Name, Price, Chat Seller */}
-      <div className="shrink-0 pb-safe px-4 py-3.5 bg-gradient-to-t from-black via-black/90 to-transparent border-t border-white/10 flex items-center justify-between gap-3">
+      <div className="shrink-0 pb-safe px-4 py-3.5 bg-transparent jivlaw-transparent-bar border-t border-white/10 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-bold text-white truncate">{title}</p>
           <p className="text-base font-extrabold text-cyan-300 tabular-nums truncate">

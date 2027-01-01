@@ -1095,7 +1095,7 @@ export const CreativeTemplatesStudio: React.FC<CreativeTemplatesStudioProps> = (
   if (!selectedTemplate) {
     return (
       <div className="jivlaw-viewport-shell w-full flex flex-col overflow-hidden bg-slate-950">
-        <header className="shrink-0 pt-safe px-3 py-2.5 border-b border-white/10 flex items-center justify-between gap-2">
+        <header className="shrink-0 pt-safe px-3 py-2.5 border-b border-white/10 bg-transparent jivlaw-transparent-bar flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onBack}
@@ -1182,7 +1182,7 @@ export const CreativeTemplatesStudio: React.FC<CreativeTemplatesStudioProps> = (
         playsInline
       />
 
-      <header className="shrink-0 pt-safe px-3 py-2 border-b border-white/10 flex items-center justify-between gap-2">
+      <header className="shrink-0 pt-safe px-3 py-2 border-b border-white/10 bg-transparent jivlaw-transparent-bar flex items-center justify-between gap-2">
         <button
           type="button"
           disabled={busyMode !== 'none'}

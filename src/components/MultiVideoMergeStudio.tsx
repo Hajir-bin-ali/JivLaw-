@@ -552,7 +552,7 @@ export const MultiVideoMergeStudio: React.FC<MultiVideoMergeStudioProps> = ({
       />
 
       {/* Top Bar */}
-      <header className="shrink-0 pt-safe px-4 py-2.5 flex items-center justify-between gap-3 border-b border-white/10">
+      <header className="shrink-0 pt-safe px-4 py-2.5 flex items-center justify-between gap-3 border-b border-white/10 bg-transparent jivlaw-transparent-bar">
         <button
           type="button"
           onClick={() => {
@@ -1054,7 +1054,7 @@ export const MultiVideoMergeStudio: React.FC<MultiVideoMergeStudioProps> = ({
 
       {/* Bottom Sticky Action Deck when editing */}
       {!mergedResult && (
-        <div className="shrink-0 px-3 pt-2 pb-2.5 pb-safe border-t border-white/10 bg-slate-950/45 backdrop-blur-md">
+        <div className="shrink-0 px-3 pt-2 pb-2.5 pb-safe border-t border-white/10 bg-transparent jivlaw-transparent-bar">
           <div className="w-full">
             {merging ? (
               <div className="space-y-2">

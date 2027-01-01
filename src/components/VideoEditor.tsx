@@ -836,7 +836,7 @@ export const VideoEditor: React.FC<VideoEditorProps> = ({
       />
 
       {/* Pinned Top Header */}
-      <header className="shrink-0 w-full pt-safe border-b border-slate-900/10 dark:border-white/10">
+      <header className="shrink-0 w-full pt-safe border-b border-slate-900/10 dark:border-white/10 bg-transparent jivlaw-transparent-bar">
         <div className="w-full px-3 py-2.5 flex items-center justify-between gap-2">
           <button
             type="button"

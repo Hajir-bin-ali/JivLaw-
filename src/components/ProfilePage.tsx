@@ -455,7 +455,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       )}
 
       {onBack ? (
-        <header className="shrink-0 pt-safe holo-glass border-b border-white/15 px-3 py-2.5 flex items-center gap-3 z-20">
+        <header className="shrink-0 pt-safe bg-transparent border-b border-white/15 px-3 py-2.5 flex items-center gap-3 z-20 jivlaw-transparent-bar">
           <button
             type="button"
             onClick={onBack}
@@ -484,7 +484,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           )}
         </header>
       ) : (
-        <header className="shrink-0 pt-safe holo-glass border-b border-white/15 px-3.5 py-2 flex items-center justify-between gap-2 z-20">
+        <header className="shrink-0 pt-safe bg-transparent border-b border-white/15 px-3.5 py-2 flex items-center justify-between gap-2 z-20 jivlaw-transparent-bar">
           <span className="font-display text-sm font-bold text-white truncate">
             {profile ? `@${profile.username}` : t.nav.profile}
           </span>

@@ -125,7 +125,7 @@ export const DiscoverPage: React.FC<DiscoverPageProps> = ({
   return (
     <div className="jivlaw-viewport-shell w-full m-0 p-0 flex flex-col overflow-hidden">
       {/* Pinned Flush Search & Filter Header */}
-      <div className="shrink-0 w-full pt-safe border-b border-white/10">
+      <div className="shrink-0 w-full pt-safe border-b border-white/10 bg-transparent jivlaw-transparent-bar">
         <div className="px-3 pt-2.5 pb-2 space-y-2.5">
           {/* Search Bar */}
           <form onSubmit={handleSubmitSearch} className="flex items-center gap-2">

@@ -5,17 +5,15 @@ import {
   BookOpen,
   Check,
   ChevronRight,
-  Globe,
   HelpCircle,
   History,
+  Image as ImageIcon,
   Info,
   Languages,
   Lock,
   LogOut,
-  Moon,
   Shield,
   Sparkles,
-  Sun,
   Trash2,
   UserX,
   Volume2,
@@ -31,16 +29,23 @@ import type { UserProfile, UserSettings, VideoPost } from '../types/jivlaw';
 import { getDefaultWhatsAppCountryForLanguage, JIVLAW_WHATSAPP_COUNTRY_STORAGE_KEY } from './AuthModal';
 import { CommunityGuidelinesView } from './CommunityGuidelinesView';
 import { PWAInstallButton } from './PWAInstallButton';
+import { WallpaperSettingsView } from './WallpaperSettingsView';
+import type { WallpaperConfig } from '../lib/wallpaper';
 
 const LazyVisualEngineLabModal = React.lazy(() =>
   import('./VisualEngineLabModal').then((m) => ({ default: m.VisualEngineLabModal }))
 );
 
-export type SettingsSubView = 'main' | 'language' | 'community_guidelines';
+export type SettingsSubView = 'main' | 'language' | 'community_guidelines' | 'wallpaper';
 
 interface SettingsPageProps {
   currentUser: UserProfile | null;
   settings: UserSettings;
+  wallpaperConfig?: WallpaperConfig | null;
+  customWallpaperUrl?: string | null;
+  effectiveTheme?: 'aurora-dark' | 'pearl-light';
+  onApplyWallpaper?: (config: WallpaperConfig, customUrl?: string | null) => void;
+  onResetWallpaper?: () => void;
   initialSubView?: SettingsSubView;
   returnDirectlyOnInitialSubView?: boolean;
   onUpdateSettings: (next: UserSettings) => void;
@@ -56,6 +61,11 @@ const stripLeadingFlags = (text: string) =>
 export const SettingsPage: React.FC<SettingsPageProps> = ({
   currentUser,
   settings,
+  wallpaperConfig = null,
+  customWallpaperUrl = null,
+  effectiveTheme = 'aurora-dark',
+  onApplyWallpaper,
+  onResetWallpaper,
   initialSubView = 'main',
   returnDirectlyOnInitialSubView = false,
   onUpdateSettings,
@@ -254,11 +264,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   return (
     <div
       className={`relative jivlaw-viewport-shell w-full flex flex-col overflow-hidden ${
-        settings.theme === 'pearl-light' ? 'aurora-canvas-light light-surface' : 'aurora-canvas-dark'
+        effectiveTheme === 'pearl-light' ? 'aurora-canvas-light light-surface' : 'aurora-canvas-dark'
       }`}
     >
       {/* Ambient Aurora 3D Lighting Layers (Blue, Purple, Cyan, Pink) */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="jivlaw-settings-ambient-orbs pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl" />
         <div className="absolute top-12 -right-20 w-80 h-80 rounded-full bg-purple-500/20 blur-3xl" />
         <div className="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl" />
@@ -266,7 +276,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       </div>
 
       {/* Header tetap terlihat rapi di atas tanpa menutupi konten */}
-      <header className="relative z-10 shrink-0 w-full pt-safe holo-glass border-b border-white/15 backdrop-blur-2xl">
+      <header className="relative z-10 shrink-0 w-full pt-safe bg-transparent border-b border-white/15 jivlaw-transparent-bar">
         <div className="max-w-2xl mx-auto w-full px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -280,9 +290,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           <h2 className="font-display text-base sm:text-lg font-bold text-white truncate min-w-0 text-center">
             {subView === 'language'
               ? t.settings.switchLanguageBtn
-              : subView === 'community_guidelines'
-                ? t.settings.communityGuidelinesTitle || t.communityGuidelines.heroTitle
-                : t.settings.headerTitle}
+              : subView === 'wallpaper'
+                ? 'Background / Wallpaper'
+                : subView === 'community_guidelines'
+                  ? t.settings.communityGuidelinesTitle || t.communityGuidelines.heroTitle
+                  : t.settings.headerTitle}
           </h2>
           <div className="w-20 shrink-0" />
         </div>
@@ -293,9 +305,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         ref={scrollContainerRef}
         className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y"
       >
-        <div className="max-w-2xl mx-auto w-full px-3 sm:px-4 pt-3 pb-20 pb-safe space-y-3">
+        <div className="max-w-2xl mx-auto w-full px-0 pt-0 pb-20 pb-safe space-y-0 jivlaw-unified-list">
           {notice && (
-            <div className="rounded-2xl bg-cyan-500/25 border border-cyan-300/45 px-4 py-2.5 text-xs font-medium text-cyan-50 shadow-[0_8px_24px_-8px_rgba(34,211,238,0.4)] backdrop-blur-xl">
+            <div className="mx-3 my-2 rounded-2xl bg-cyan-500/25 border border-cyan-300/45 px-4 py-2.5 text-xs font-medium text-cyan-50 shadow-[0_8px_24px_-8px_rgba(34,211,238,0.4)] backdrop-blur-xl">
               {notice}
             </div>
           )}
@@ -402,43 +414,32 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 <PWAInstallButton />
               </div>
 
-              {/* Theme */}
-              <div className="rounded-3xl holo-glass holo-border p-4 sm:p-5 space-y-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_36px_-16px_rgba(56,189,248,0.24)]">
-                <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-cyan-300" />
-                  {t.settings.sectionTheme}
-                </h3>
-
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs text-slate-200">{t.settings.themeLabel}</span>
-                  <div className="inline-flex p-1 rounded-xl bg-white/10 border border-white/10 gap-1">
-                    <button
-                      type="button"
-                      onClick={() => void patchSetting({ theme: 'aurora-dark' })}
-                      className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition ${
-                        settings.theme === 'aurora-dark'
-                          ? 'crystal-btn text-slate-950'
-                          : 'text-slate-200 hover:bg-white/10'
-                      }`}
-                    >
-                      <Moon className="w-3.5 h-3.5" />
-                      {t.settings.themeDark}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void patchSetting({ theme: 'pearl-light' })}
-                      className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition ${
-                        settings.theme === 'pearl-light'
-                          ? 'crystal-btn text-slate-950'
-                          : 'text-slate-200 hover:bg-white/10'
-                      }`}
-                    >
-                      <Sun className="w-3.5 h-3.5" />
-                      {t.settings.themeLight}
-                    </button>
+              {/* Menu Baru: Background / Wallpaper */}
+              <button
+                type="button"
+                onClick={() => navigateSubView('wallpaper')}
+                data-testid="settings-wallpaper-btn"
+                className="w-full rounded-3xl holo-glass holo-border p-4 sm:p-5 text-start flex items-center justify-between gap-3 transition-all duration-200 hover:brightness-110 active:scale-[0.99] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_18px_38px_-14px_rgba(168,85,247,0.28)] group"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500/35 via-purple-500/30 to-cyan-400/30 border border-fuchsia-300/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(192,38,211,0.24)] flex items-center justify-center shrink-0">
+                    <ImageIcon className="w-5 h-5 text-fuchsia-200" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm sm:text-[15px] font-bold text-white truncate">
+                      Background / Wallpaper
+                    </p>
+                    <p className="text-xs text-slate-300 truncate mt-0.5">
+                      {wallpaperConfig
+                        ? wallpaperConfig.scope === 'all'
+                          ? 'Aktif di seluruh halaman'
+                          : 'Aktif di Halaman Profil'
+                        : 'Pilih wallpaper bawaan atau dari galeri HP'}
+                    </p>
                   </div>
                 </div>
-              </div>
+                <ChevronRight className="w-4 h-4 text-fuchsia-300 rtl:rotate-180 shrink-0 transition-transform group-hover:translate-x-0.5" />
+              </button>
 
               {/* Video, Audio, Download, Privacy & Notifications */}
               <div className="rounded-3xl holo-glass holo-border p-4 sm:p-5 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_36px_-16px_rgba(244,114,182,0.24)]">
@@ -592,7 +593,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               </div>
 
               {/* Logout / Login */}
-              <div className="pt-1">
+              <div className="px-3 py-3">
                 {currentUser ? (
                   <button
                     type="button"
@@ -613,6 +614,22 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 )}
               </div>
             </>
+          ) : subView === 'wallpaper' ? (
+            <div className="px-3 py-3">
+              <WallpaperSettingsView
+                theme={effectiveTheme}
+                activeConfig={wallpaperConfig}
+                customImageUrl={customWallpaperUrl}
+                onApply={(cfg, customUrl) => {
+                  onApplyWallpaper?.(cfg, customUrl);
+                }}
+                onReset={() => {
+                  onResetWallpaper?.();
+                }}
+                onNotify={showNotice}
+                onBack={() => navigateSubView('main')}
+              />
+            </div>
           ) : subView === 'community_guidelines' ? (
             /* Sub-Halaman Khusus: Panduan Komunitas JivLaw */
             <CommunityGuidelinesView
@@ -625,7 +642,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             />
           ) : (
             /* Sub-Halaman Pilihan Bahasa */
-            <div className="space-y-3">
+            <div className="space-y-0 jivlaw-unified-list">
               <div className="rounded-3xl holo-glass holo-border p-4 sm:p-5 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_18px_40px_-14px_rgba(34,211,238,0.28)]">
                 <div className="flex items-start justify-between gap-3">
                   <div>

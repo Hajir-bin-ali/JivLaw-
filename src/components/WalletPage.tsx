@@ -418,7 +418,7 @@ export const WalletPage: React.FC<WalletPageProps> = ({
   return (
     <div className="jivlaw-viewport-shell w-full m-0 p-0 flex flex-col overflow-hidden">
       {/* Header */}
-      <header className="shrink-0 pt-safe px-3 py-2.5 border-b border-white/10 holo-glass flex items-center justify-between gap-2">
+      <header className="shrink-0 pt-safe px-3 py-2.5 border-b border-white/10 bg-transparent jivlaw-transparent-bar flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBack}
@@ -442,7 +442,7 @@ export const WalletPage: React.FC<WalletPageProps> = ({
       </header>
 
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-12 pb-safe">
-        <div className="max-w-3xl mx-auto px-3 sm:px-4 pt-3 space-y-4">
+        <div className="max-w-3xl mx-auto px-0 pt-0 space-y-0 jivlaw-unified-list">
           {/* Saldo Card */}
           <section className="rounded-3xl holo-glass holo-border p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>

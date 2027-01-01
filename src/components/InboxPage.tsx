@@ -302,7 +302,7 @@ export const InboxPage: React.FC<InboxPageProps> = ({
 
   return (
     <div className="jivlaw-viewport-shell w-full m-0 p-0 flex flex-col overflow-hidden pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))]">
-      <div className="shrink-0 w-full pt-safe px-3 py-2.5 border-b border-white/10 holo-glass flex flex-wrap items-center justify-between gap-2">
+      <div className="shrink-0 w-full pt-safe px-3 py-2.5 border-b border-white/10 bg-transparent jivlaw-transparent-bar flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">{t.inbox.headerTitle}</h2>
           {onOpenWallet && (
@@ -358,8 +358,8 @@ export const InboxPage: React.FC<InboxPageProps> = ({
       )}
 
       {tab === 'notifications' ? (
-        <div className="flex-1 min-h-0 w-full overflow-y-auto overscroll-contain holo-glass p-3.5 space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="flex-1 min-h-0 w-full overflow-y-auto overscroll-contain bg-transparent p-0 space-y-0 jivlaw-unified-list">
+          <div className="flex items-center justify-between px-3.5 py-2.5">
             <h3 className="text-sm font-semibold text-white">{t.inbox.recentActivityTitle}</h3>
             <button
               type="button"
@@ -378,8 +378,8 @@ export const InboxPage: React.FC<InboxPageProps> = ({
               return (
                 <div
                   key={n.id}
-                  className={`rounded-2xl p-3.5 flex items-start gap-3 ${
-                    n.isRead ? 'bg-white/5' : 'bg-cyan-400/15 border border-cyan-300/30'
+                  className={`px-3.5 py-3 flex items-start gap-3 ${
+                    n.isRead ? 'bg-transparent' : 'bg-cyan-400/10'
                   }`}
                 >
                   <img
@@ -494,7 +494,7 @@ export const InboxPage: React.FC<InboxPageProps> = ({
             })}
           </div>
 
-          <div className="p-3 border-t border-white/10 bg-slate-950/35 space-y-2">
+          <div className="p-3 border-t border-white/10 bg-transparent jivlaw-transparent-bar space-y-2">
             {replyTo && (
               <div className="flex items-center justify-between text-xs text-cyan-200 bg-cyan-500/10 px-3 py-1 rounded-lg">
                 <span className="truncate">{fmt(t.inbox.replyingPrefix, { content: replyTo.content })}</span>

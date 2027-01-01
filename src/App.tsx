@@ -53,6 +53,17 @@ import { AuthModal, type AuthMethod } from './components/AuthModal';
 import type { SettingsSubView } from './components/SettingsPage';
 import { HomeFeed } from './components/HomeFeed';
 import { JivloMarketIcon } from './components/JivloMarketIcon';
+import {
+  getOverlayStyleForWallpaper,
+  getWallpaperEffectiveTheme,
+  getWallpaperPreset,
+  loadCustomGalleryWallpaperUrl,
+  loadWallpaperConfig,
+  measureImageTone,
+  saveWallpaperConfig,
+  shouldShowWallpaperOnPage,
+  type WallpaperConfig,
+} from './lib/wallpaper';
 
 const AudioSourceModal = React.lazy(() =>
   import('./components/AudioSourceModal').then((m) => ({ default: m.AudioSourceModal }))
@@ -141,6 +152,13 @@ export default function App() {
   const [authModalInitialMethod, setAuthModalInitialMethod] = useState<AuthMethod>('chooser');
   const [authModalInitialError, setAuthModalInitialError] = useState<string | null>(null);
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
+  const [wallpaperConfig, setWallpaperConfig] = useState<WallpaperConfig | null>(() =>
+    loadWallpaperConfig()
+  );
+  const [customWallpaperUrl, setCustomWallpaperUrl] = useState<string | null>(null);
+  const [galleryWallpaperTone, setGalleryWallpaperTone] = useState<'light' | 'dark'>(
+    () => wallpaperConfig?.tone ?? 'dark'
+  );
   const [settingsInitialSubView, setSettingsInitialSubView] = useState<SettingsSubView>('main');
   const [settingsReturnDirect, setSettingsReturnDirect] = useState(false);
   const [sounds, setSounds] = useState<SoundTrack[]>([]);
@@ -814,15 +832,100 @@ export default function App() {
     };
   }, [applyAuthenticatedUser]);
 
-  // Apply Aurora Dark / Pearl Light theme cleanly
+  // Hydrate persisted custom gallery wallpaper from IndexedDB on startup & auto-detect brightness tone
+  useEffect(() => {
+    if (wallpaperConfig?.source !== 'gallery') return;
+    let active = true;
+    void loadCustomGalleryWallpaperUrl().then(async (url) => {
+      if (!active || !url) return;
+      setCustomWallpaperUrl(url);
+      if (wallpaperConfig.tone === 'light' || wallpaperConfig.tone === 'dark') {
+        setGalleryWallpaperTone(wallpaperConfig.tone);
+        return;
+      }
+      const tone = await measureImageTone(url);
+      if (active) setGalleryWallpaperTone(tone);
+    });
+    return () => {
+      active = false;
+    };
+  }, [wallpaperConfig?.source, wallpaperConfig?.tone, wallpaperConfig?.updatedAt]);
+
+  const activeWallpaperPreset =
+    wallpaperConfig?.source === 'preset' ? getWallpaperPreset(wallpaperConfig.presetId) : null;
+  const activeWallpaperUrl =
+    wallpaperConfig?.source === 'gallery'
+      ? customWallpaperUrl
+      : activeWallpaperPreset?.fullUrl ?? null;
+  const isWallpaperVisible = Boolean(
+    activeWallpaperUrl &&
+      shouldShowWallpaperOnPage(wallpaperConfig, page, nestedOverlayVideoOpen || showDemo3D)
+  );
+  // Single Wallpaper Mode: appearance automatically follows the selected wallpaper brightness
+  const effectiveTheme = getWallpaperEffectiveTheme(
+    activeWallpaperPreset,
+    wallpaperConfig?.source === 'gallery' ? wallpaperConfig.tone ?? galleryWallpaperTone : null
+  );
+  const activeWallpaperOverlay = getOverlayStyleForWallpaper(
+    activeWallpaperPreset,
+    effectiveTheme
+  );
+
+  // Sync dark/light rendering strictly from the active wallpaper tone
   useEffect(() => {
     const html = document.documentElement;
-    if (settings.theme === 'pearl-light') {
+    if (effectiveTheme === 'pearl-light') {
       html.classList.remove('dark');
     } else {
       html.classList.add('dark');
     }
-  }, [settings.theme]);
+  }, [effectiveTheme]);
+
+  // Toggle wallpaper readability classes strictly when wallpaper is visible
+  useEffect(() => {
+    const html = document.documentElement;
+    if (isWallpaperVisible) {
+      html.classList.add('jivlaw-has-wallpaper');
+      if (effectiveTheme === 'pearl-light') {
+        html.classList.add('jivlaw-wallpaper-light');
+        html.classList.remove('jivlaw-wallpaper-dark');
+      } else {
+        html.classList.add('jivlaw-wallpaper-dark');
+        html.classList.remove('jivlaw-wallpaper-light');
+      }
+    } else {
+      html.classList.remove(
+        'jivlaw-has-wallpaper',
+        'jivlaw-wallpaper-light',
+        'jivlaw-wallpaper-dark'
+      );
+    }
+    return () => {
+      html.classList.remove(
+        'jivlaw-has-wallpaper',
+        'jivlaw-wallpaper-light',
+        'jivlaw-wallpaper-dark'
+      );
+    };
+  }, [isWallpaperVisible, effectiveTheme]);
+
+  const handleApplyWallpaper = useCallback(
+    (nextConfig: WallpaperConfig, nextCustomUrl?: string | null) => {
+      saveWallpaperConfig(nextConfig);
+      setWallpaperConfig(nextConfig);
+      if (nextConfig.source === 'gallery') {
+        if (nextCustomUrl) setCustomWallpaperUrl(nextCustomUrl);
+        if (nextConfig.tone) setGalleryWallpaperTone(nextConfig.tone);
+      }
+    },
+    []
+  );
+
+  const handleResetWallpaper = useCallback(() => {
+    saveWallpaperConfig(null);
+    setWallpaperConfig(null);
+    setCustomWallpaperUrl(null);
+  }, []);
 
   useEffect(() => {
     if (isSupportedLanguage(settings.language)) {
@@ -953,12 +1056,32 @@ export default function App() {
 
   return (
     <div
-      className={`jivlaw-viewport-shell fixed inset-0 w-[100vw] h-[100dvh] min-h-[100dvh] flex flex-col m-0 p-0 overflow-hidden transition-colors duration-300 ${
-        settings.theme === 'pearl-light'
+      className={`isolate jivlaw-viewport-shell fixed inset-0 w-[100vw] h-[100dvh] min-h-[100dvh] flex flex-col m-0 p-0 overflow-hidden transition-colors duration-300 ${
+        effectiveTheme === 'pearl-light'
           ? 'aurora-canvas-light light-surface text-slate-900'
           : 'aurora-canvas-dark text-slate-50'
       }`}
     >
+      {/* Full-Screen Portrait Wallpaper Layer (automatically hidden during video playback) */}
+      {isWallpaperVisible && activeWallpaperUrl && (
+        <>
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 w-full h-full -z-20 pointer-events-none"
+            style={{
+              backgroundImage: `url("${activeWallpaperUrl}")`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 w-full h-full -z-10 pointer-events-none transition-colors duration-200"
+            style={{ backgroundColor: activeWallpaperOverlay }}
+          />
+        </>
+      )}
       {/* Offline Indicator */}
       {!isOnline && (
         <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 shadow-lg">
@@ -1354,6 +1477,11 @@ export default function App() {
         <SettingsPage
           currentUser={currentUser}
           settings={settings}
+          wallpaperConfig={wallpaperConfig}
+          customWallpaperUrl={customWallpaperUrl}
+          effectiveTheme={effectiveTheme}
+          onApplyWallpaper={handleApplyWallpaper}
+          onResetWallpaper={handleResetWallpaper}
           initialSubView={settingsInitialSubView}
           returnDirectlyOnInitialSubView={settingsReturnDirect}
           onUpdateSettings={setSettings}
@@ -1373,7 +1501,7 @@ export default function App() {
       {showBottomNav && (
         <nav
           aria-label={t.nav.navLabel}
-          className="fixed bottom-0 left-0 right-0 z-30 pb-safe bg-transparent border-0 shadow-none backdrop-blur-none"
+          className="fixed bottom-0 left-0 right-0 z-30 pb-safe bg-transparent border-0 shadow-none backdrop-blur-none jivlaw-transparent-bar"
         >
           <div className="w-full grid grid-cols-5 items-center h-14 px-1">
             <button
